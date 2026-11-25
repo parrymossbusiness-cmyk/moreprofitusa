@@ -40,3 +40,6 @@
 /lead-sprint.css
   Cache-Control: no-cache
   X-Content-Type-Options: nosniff
+
+/archive/*
+  X-Robots-Tag: noindex, nofollow, noarchive
