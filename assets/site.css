@@ -369,3 +369,51 @@ html{scroll-padding-top:116px}
 .faErr{color:#b42318;font-weight:600}
 .btn.big{min-height:56px;padding:0 30px;font-size:18px}
 .faDone{background:var(--mist)}.faDone h2{font-size:clamp(24px,3vw,34px);line-height:1.25}
+
+/* agent proof (replaces media stats) */
+.stats.two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.stats a{color:var(--ink);font-weight:700;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:3px}
+.stats a:hover{color:var(--green-deep)}
+@media(max-width:520px){.stats.two{grid-template-columns:minmax(0,1fr)}}
+.heroProof a{color:#fff;font-weight:700;text-decoration-color:#7dffbf;text-decoration-thickness:2px;text-underline-offset:3px}
+.heroProof a:hover{color:#7dffbf}
+
+/* guides library: clickable cards */
+.gIndex{background:var(--paper)}
+.gIndex .gCard{display:flex;flex-direction:column;background:#fff;color:var(--ink);border:1.5px solid #c9ced5;border-top:5px solid var(--green);border-radius:18px;padding:24px 28px 26px;box-shadow:0 1px 0 rgba(11,11,16,.05),0 10px 26px rgba(11,11,16,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.gIndex .gCard:hover,.gIndex .gCard:focus-visible{transform:translateY(-4px);border-color:var(--green);box-shadow:0 20px 44px rgba(0,80,45,.18)}
+.gIndex .gCard:focus-visible{outline:3px solid var(--green-deep);outline-offset:3px}
+.gIndex .gCard h3{margin:10px 0 6px}
+.gDate{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:12px}
+.gIndex .gCard p{flex:1}
+.gRead{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:20px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:9px 18px;transition:background .18s ease}
+.gRead span{display:inline-block;transition:transform .18s ease}
+.gIndex .gCard:hover .gRead,.gIndex .gCard:focus-visible .gRead{background:var(--green-deep)}
+.gIndex .gCard:hover .gRead span,.gIndex .gCard:focus-visible .gRead span{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.gIndex .gCard,.gRead,.gRead span{transition:none}.gIndex .gCard:hover,.gIndex .gCard:focus-visible{transform:none}}
+
+/* checklist download panel */
+.dlPanel{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-top:32px;background:var(--night);color:#eafff3;border-radius:20px;padding:clamp(22px,3vw,32px)}
+.dlText{flex:1 1 380px}
+.dlTag{font-size:12px;font-weight:800;letter-spacing:.1em;color:#7dffbf;margin:0 0 8px}
+.dlPanel h2{font-size:clamp(24px,2.8vw,32px);color:#fff;margin:0 0 8px}
+.dlPanel p:not(.dlTag){margin:0;color:#bfe8d2;font-size:17px}
+.dlBtn{background:var(--green);border-color:var(--green)}
+.dlBtn:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* pricing: one wide card per tier */
+.tiers{grid-template-columns:minmax(0,1fr);gap:24px;max-width:none}
+.tier{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"head list" "buy list" "act list";column-gap:clamp(28px,4vw,56px);align-items:start;width:100%;max-width:940px;margin-inline:auto}
+.tierHead{grid-area:head}.tierBuy{grid-area:buy}.tier ul.ticks{grid-area:list}.tierAct{grid-area:act}
+.tier ul.ticks{margin:0;columns:2;column-gap:32px;align-self:center}
+.tier ul.ticks li{break-inside:avoid;margin:0 0 14px}
+.tier .btn{margin-top:20px}
+.tierAct .terms{margin:14px 0 0}
+.tier.best{max-width:none;grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"head buy" "list list" "act act";padding:clamp(26px,3.4vw,44px)}
+.tier.best ul.ticks{columns:3;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+.tier.best .tierBuy .price{margin-top:0}
+.tier.best h3{font-size:clamp(26px,3vw,34px)}
+@media(max-width:980px){.tier.best ul.ticks{columns:2}}
+@media(max-width:820px){.tier,.tier.best{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "buy" "list" "act"}.tier ul.ticks{margin-top:18px}.tier.best .tierBuy .price{margin-top:18px}}
+@media(max-width:560px){.tier ul.ticks,.tier.best ul.ticks{columns:1}}
+.tierHead .flag{display:block;width:fit-content}
