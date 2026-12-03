@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>Clark's Electronic Solutions Growth Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: same MoreProfitUSA proposal shell as the Isaiah Morris brand strategy, one column of labeled sections, set in Profit Navy with Profit Gold as the accent. */
+:root{
+  --ink:#0e1b33;          /* Profit Navy, page */
+  --panel:#16284a;        /* raised blocks */
+  --panel-2:#12223f;
+  --line:#2a3d63;         /* hairlines */
+  --text:#f6f4ee;         /* primary type */
+  --soft:#d9deea;         /* lede type */
+  --muted:#a7b2c8;        /* secondary type */
+  --gold:#c9a227;         /* Profit Gold */
+  --gold-dim:#c9a22724;
+  --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--text);text-decoration-color:var(--gold);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+section{border-top:1px solid var(--line);padding-block:72px}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(38px,6.6vw,74px);font-weight:900;line-height:1.03}
+h2{font-size:clamp(28px,4.2vw,46px);font-weight:800;line-height:1.1;max-width:24ch}
+h3{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+p{margin:0}
+.lede{font-size:clamp(18px,2.1vw,21px);color:var(--soft);max-width:60ch;line-height:1.55}
+.body p{max-width:66ch;color:var(--soft)}
+.body p+p{margin-top:18px}
+.mt-l{margin-top:44px}.mt-m{margin-top:28px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:26px;min-width:0}
+.callout{border-left:3px solid var(--gold);padding:4px 0 4px 22px;max-width:66ch}
+.callout p+p{margin-top:16px}
+.fine{font-size:13.5px;color:var(--muted);line-height:1.5}
+b.hi{color:var(--gold);font-weight:700}
+
+/* top + hero */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand span{color:var(--gold)}
+.hero{padding-block:44px 72px;border-top:0}
+.kicker{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:56px 0 0}
+.hero h1{margin-top:18px;max-width:18ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:48px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:760px}
+.facts div{padding:20px 22px;border-right:1px solid var(--line);min-width:0}
+.facts div:last-child{border-right:0}
+.facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:6px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+
+/* why now */
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.why .card{background:linear-gradient(160deg,var(--panel),var(--panel-2));border-color:#c9a22755}
+.why .card p{color:var(--soft)}
+.why .card p+p{margin-top:16px}
+.why .card .close{color:var(--text);font-weight:600;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+
+/* case study */
+.case{max-width:66ch}
+.case .qs{margin:18px 0;max-width:60ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.qs{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}
+.qs .label{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+.qs p{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.35;letter-spacing:-.01em}
+.qs p+p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.source{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);max-width:66ch}
+
+/* relocation overhaul items */
+.item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:start}
+.item .n{font-family:var(--display);font-weight:900;font-size:clamp(64px,9vw,104px);line-height:.85;color:var(--gold);letter-spacing:-.05em}
+.item h2{max-width:26ch}
+.item .body{margin-top:20px}
+.item.alt{background:linear-gradient(90deg,#c9a22712,transparent 70%)}
+.overhaul-intro{margin-top:28px}
+
+/* deliverables */
+.deliver{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:d}
+.deliver li{counter-increment:d;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;min-width:0;font-size:16.5px;line-height:1.5}
+.deliver li::before{content:counter(d,decimal-leading-zero);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+.deliver li{border-top:3px solid var(--gold)}
+@media (max-width:1000px) and (min-width:861px){.deliver{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* close */
+.next{padding-block:56px 64px}
+.next p{font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.25;max-width:34ch}
+.next p::before{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--gold);margin-bottom:22px}
+footer{border-top:2px solid var(--gold);padding-block:24px 40px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .tag{font-family:var(--display);font-weight:800;color:var(--gold);letter-spacing:-.01em}
+
+@media (max-width:860px){
+  section{padding-block:56px}
+  .why,.deliver{grid-template-columns:minmax(0,1fr)}
+  .item{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .facts div{border-right:0;border-top:1px solid var(--line)}
+  .facts div:first-child{border-top:0}
+  .card,.qs{padding:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1{animation:rise .7s ease-out both}
+  @keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+}
+</style>
+</head><body>
+
+<div class="wrap">
+<header class="topbar">
+  <div class="brand">MoreProfit<span>USA</span></div>
+</header>
+
+<section class="hero">
+  <p class="kicker">Case Study &amp; Relocation Growth Plan</p>
+  <h1>Turning Bench Interruptions &amp; a Storefront Move into <em>Booked Jobs</em></h1>
+  <dl class="facts">
+    <div><dt>Prepared for</dt><dd>Clark's Electronic Solutions (Pine Bluff, AR)</dd></div>
+    <div><dt>Presented by</dt><dd>MoreProfitUSA</dd></div>
+  </dl>
+</section>
+
+<section id="why-now">
+  <p class="eyebrow">Why now</p>
+  <div class="why">
+    <h2>The move is the opportunity and the risk <em>in the same week.</em></h2>
+    <div class="card">
+      <p>The new storefront puts you in front of more people. More foot traffic means more walk-ins, more drop-offs, and more questions at the counter and on the phone, right when your team needs its hands on the bench.</p>
+      <p>At the same time, everything online still points to the old address. Your regulars only know you moved if they hear it from you, and everyone else finds whatever address Google, Yelp, Apple Maps, and the AI assistants have on file. Every week those listings disagree, some of your old business drives to an empty storefront, and some of your new business never learns your name.</p>
+      <p class="close">This plan is built to capture both sides of the move. The new traffic gets a shop that answers instantly and books the drop-off, and the old traffic gets told, everywhere it looks, exactly where you went.</p>
+    </div>
+  </div>
+</section>
+
+<section id="case-study">
+  <p class="eyebrow">Part 1: Peer Case Study</p>
+  <h2>The Phone Repair Shop That Stopped Interrupting <em>Its Own Bench</em></h2>
+  <div class="case mt-l body">
+    <div>
+      <p>Bob Brennan owns a phone repair business, the same kind of counter business as yours, and a refurbished copier business alongside it. He also builds AI chat and voice assistants for other local businesses, and he runs the same system in his own shop.</p>
+      <p>His customers ask the same questions yours do.</p>
+      <div class="qs">
+        <p>I have this model of phone, I need a screen repaired, what does it cost, and how fast can I get it back?</p>
+        <p>And am I going to lose any of my data?</p>
+      </div>
+      <p>Every one of those questions used to pull someone off a repair to answer the phone, or send a website visitor away without an answer.</p>
+      <p>Bob placed an AI guide at the top of his shop's website, in text and in voice, trained strictly on his shop's services, turnaround rules, and pricing, with booking built in. The questions now get answered the moment they are asked, and visitors book the drop-off on the spot instead of leaving. He has since built the same setup for other local businesses, and one of his clients, an engine shop, generated <b class="hi">50 leads in a single month</b> on engine work the interview prices at $13,000.</p>
+    </div>
+  </div>
+  <p class="fine source">Source: Chris Koerner, The Koerner Office, interview with Bob Brennan (YouTube).</p>
+</section>
+
+<section id="relocation">
+  <p class="eyebrow">Part 2: Solving the Relocation Risk</p>
+  <h2>Protecting Every Walk-In and Search <em>During Your Move</em></h2>
+  <div class="body mt-m">
+    <p class="lede">Moving down the street to a higher-traffic storefront is a major upgrade—but during a move, address confusion is the #1 silent killer of local repair revenue. When longtime customers drive to the old Pine Bluff location or look up Clark's Electronic Solutions on their phone, inconsistent online listings cost you jobs before customers ever reach your counter.</p>
+  </div>
+  <div class="callout overhaul-intro">
+    <p>To capture both your existing repeat customers and the new drive-by traffic at the new storefront, MoreProfitUSA pairs your new website and 24/7 AI Shop Guide with a complete <b class="hi">Relocation Trust &amp; AI Visibility Overhaul</b>:</p>
+  </div>
+</section>
+
+<section class="item" id="overhaul-1">
+  <div class="n" aria-hidden="true">1</div>
+  <div>
+    <h2><span class="sr">1. </span>Unified Relocation Sync Across Every Directory</h2>
+    <div class="body"><p>Updating your new address, pin drop, hours, and storefront photos simultaneously across Google Business Profile, Facebook, Yelp, Apple Maps, Bing, and local directories. When someone searches for your shop—or searches for the old address—every platform confirms your new location and shows that you are open and active.</p></div>
+  </div>
+</section>
+
+<section class="item alt" id="overhaul-2">
+  <div class="n" aria-hidden="true">2</div>
+  <div>
+    <h2><span class="sr">2. </span>Instant "We Moved" Answers on Your Website &amp; Phone</h2>
+    <div class="body"><p>Your new AI Shop Guide and booking system automatically inform every visitor and caller of the new address down the street, share landmarks/directions, and lock in their repair appointment with a direct online booking incentive—turning "Where did they go?" into a confirmed drop-off.</p></div>
+  </div>
+</section>
+
+<section class="item" id="overhaul-3">
+  <div class="n" aria-hidden="true">3</div>
+  <div>
+    <h2><span class="sr">3. </span>Local Trust &amp; AI Search Recommendation</h2>
+    <div class="body"><p>Today, customers don't just scroll through ten blue links—they ask Google, Siri, and AI assistants "Who fixes TVs, electronics, or devices near me in Pine Bluff?" AI search engines only recommend businesses whose location data, services, and reviews match cleanly across the web. Syncing your profiles and structuring your site data makes Clark's Electronic Solutions the default, trusted recommendation in Pine Bluff.</p></div>
+  </div>
+</section>
+
+<section id="what-you-get">
+  <p class="eyebrow">What you get</p>
+  <h2>What you get when you work with <em>MoreProfitUSA:</em></h2>
+  <ol class="deliver mt-l">
+    <li>A new storefront website built to turn searches and drive-by visibility into booked drop-offs, carrying your new address, hours, services, and directions with landmarks.</li>
+    <li>A 24/7 AI Shop Guide on the site, in text and voice, trained on your services, prices, and turnaround rules, answering the questions that pull your team off the bench and booking drop-offs onto your calendar.</li>
+    <li>A "We Moved" layer across the site and the guide, so every visitor and caller hears the new address first.</li>
+    <li>A complete relocation sync of your Google Business Profile, Facebook, Yelp, Apple Maps, Bing, and local directory listings, with the new address, map pin, hours, and storefront photos all matching.</li>
+    <li>Structured site data and aligned profiles, so AI assistants recommend your shop when Pine Bluff customers ask who fixes their electronics.</li>
+    <li>A monthly written check of what AI says about your shop, so you can watch the recommendation grow.</li>
+  </ol>
+</section>
+
+<section class="next">
+  <p>The next step is a short call to walk through the plan and set the start date.</p>
+</section>
+
+<footer><span class="tag">Trusted by Clients. Recommended by AI.</span><span>MoreProfitUSA</span></footer>
+</div>
+
+</body></html>
