@@ -497,3 +497,9 @@ html{scroll-padding-top:116px}
 .scStand,.scBuilt{padding:52px 0}
 .scOpt{padding:56px 0}
 }
+.scPdf{display:flex;align-items:center;gap:16px;margin-top:28px;padding:18px 20px;border:2px solid var(--gold);border-radius:4px;color:#fff;text-decoration:none;max-width:460px;transition:background .15s}
+.scPdf:hover,.scPdf:focus-visible{background:rgba(222,181,64,.14)}
+.scPdf:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.scPdfTag{flex:none;font:900 14px/1 Archivo,sans-serif;letter-spacing:.08em;color:var(--navy);background:var(--gold);padding:12px 10px;border-radius:3px}
+.scPdf b{display:block;font:800 18px/1.25 Archivo,sans-serif;color:#fff}
+.scPdf small{display:block;font-size:14px;color:#d7e1f0;margin-top:4px}
