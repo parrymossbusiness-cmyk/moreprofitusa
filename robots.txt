@@ -1,5 +1,4 @@
 User-agent: *
 Disallow: /archive/
-Disallow: /scorecard/guide/
 
 Sitemap: https://moreprofitusa.com/sitemap.xml

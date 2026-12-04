@@ -673,3 +673,7 @@ html{scroll-padding-top:116px}
 .gNext{grid-column:1}
 }
 .gCoverUrl{margin:12px 0 0!important;font:700 14px/1.3 Inter,sans-serif!important;letter-spacing:.04em}
+.scGo{align-self:center}
+.scGoBtn{display:block;text-align:center;text-decoration:none;padding:20px;font-size:19px}
+.scGo p{margin:16px 0 0;text-align:center}
+.scGo p a{color:#fff;font-weight:700;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}

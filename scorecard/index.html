@@ -77,25 +77,12 @@
 <section class="scOpt" id="get-the-scorecard"><div class="wrap scOptIn">
 <div>
 <p class="scLabel">The full Edition 1 guide</p>
-<h2>Open the full guide.</h2>
-<p>The full guide has the standings table, how each agent earned the recommendation, the six patterns, and the method. Tell us your name, email and city, and the guide opens right away.</p>
-<p>Edition 1 covers San Francisco. If we have not scored your city yet, we will email you when its edition is ready.</p>
+<h2>Read the full guide.</h2>
+<p>The full guide has the standings table, how each agent earned the recommendation, the six patterns, and the method.</p>
 </div>
-<div>
-<p class="scLocked" id="scLocked" hidden>The full guide opens after you fill in this form.</p>
-<form class="scForm" id="scForm" data-endpoint="" novalidate>
-<input type="hidden" name="form_type" value="scorecard">
-<input type="hidden" name="page" value="/scorecard/">
-<input type="hidden" name="edition" value="Edition 1, San Francisco, December 2026">
-<input type="text" name="website_url_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label>Your name<input type="text" name="full_name" required autocomplete="name"></label>
-<label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-<label>City<input type="text" name="city" required autocomplete="address-level2" placeholder="San Francisco"></label>
-<button class="scBtn" type="submit">Open the full guide</button>
-<p class="scNote">You will only get the scorecard and updates from More Profit USA. Unsubscribe anytime.</p>
-<p class="scErr" id="scErr" role="alert" hidden></p>
-</form>
-<div class="scDone" id="scDone" hidden><h3>Your guide is open.</h3><p>Thank you. <a href="/scorecard/guide/">Go to the full Edition 1 guide</a>.</p></div>
+<div class="scGo">
+<a class="scBtn scGoBtn" href="/scorecard/guide/">Open the full guide</a>
+<p><a href="/scorecard/guide/standings/">Go straight to the standings</a></p>
 </div>
 </div></section>
 
@@ -104,23 +91,6 @@
 <p>On December 3, 2026, we asked ChatGPT and Gemini three questions, word for word, in fresh sessions with no one signed in. The questions were: who is the best real estate agent in San Francisco, recommend a real estate agent for buying a home in San Francisco, and who are the best realtors in San Francisco. Six answers came back. We recorded every agent and team named. AI answers change over time, so this is a snapshot of that day. Being named, or not named, is not a rating of any agent's service.</p>
 </div></section>
 </div>
-<script>
-{const C='mpu_sc=ed1',has=()=>document.cookie.split(/;\s*/).includes(C);
-const f=document.getElementById('scForm'),done=document.getElementById('scDone');
-if(has()){f.hidden=true;done.hidden=false;}
-else if(new URLSearchParams(location.search).has('locked'))document.getElementById('scLocked').hidden=false;
-f.addEventListener('submit',async e=>{
- e.preventDefault();const err=document.getElementById('scErr');err.hidden=true;
- const bad=[...f.querySelectorAll('[required]')].find(el=>!el.value.trim()||!el.checkValidity());
- if(bad){err.textContent='Please fill in every field. The first one missing is: '+bad.closest('label').firstChild.textContent.trim()+'.';err.hidden=false;bad.focus();return;}
- const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Opening...';
- try{if(!f.dataset.endpoint)throw new Error('none');
-  const r=await fetch(f.dataset.endpoint,{method:'POST',body:new URLSearchParams(new FormData(f))});const j=await r.json();if(!j.ok)throw new Error(j.error||'fail');
-  document.cookie=C+'; Path=/; Max-Age=31536000; SameSite=Lax; Secure';
-  f.hidden=true;done.hidden=false;location.href='/scorecard/guide/';
- }catch(x){b.disabled=false;b.textContent='Open the full guide';err.textContent=x.message==='none'?'Sending from this page is not switched on yet. Please email parry@moreprofitusa.com with your name and city, and we will send you the guide.':'Something went wrong and the form did not send. Please try again, or email parry@moreprofitusa.com.';err.hidden=false;}
-});}
-</script>
 </main>
 <footer class="foot"><div class="wrap">
 <div class="footGrid">
