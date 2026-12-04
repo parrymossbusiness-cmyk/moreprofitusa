@@ -139,7 +139,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppBar{display:block;height:14px;background:var(--pp-paper);border:1px solid var(--pp-line);overflow:hidden}
 .ppFill{display:block;height:100%;background:var(--pp-navy);transform-origin:left;transform:scaleX(var(--s))}
 .js .ppStand.isArmed .ppFill{transform:scaleX(0)}
-.ppStand.isRun .ppFill{transform:scaleX(var(--s));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.js .ppStand.isArmed.isRun .ppFill{transform:scaleX(var(--s));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .ppScore{text-align:right;font:900 24px/1 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
 .ppScore b{font-weight:900}
 .ppTable tfoot tr.ppMe th,.ppTable tfoot tr.ppMe td{background:var(--pp-gold);border-top:3px solid var(--pp-navy);border-bottom:0}
@@ -266,5 +266,5 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 }
 @media (prefers-reduced-motion:reduce){
   .ppCaret,.isFilm .ppTrack,.ppCountN b.tick{animation:none}
-  .isFilm .ppScene,.isFilm .ppSlot,.isFilm .ppMinor li,.isFilm .ppEnd,.isFilm .ppTrackWrap,.ppStand.isRun .ppFill,.ppBrkFill{transition:none}
+  .isFilm .ppScene,.isFilm .ppSlot,.isFilm .ppMinor li,.isFilm .ppEnd,.isFilm .ppTrackWrap,.js .ppStand.isArmed.isRun .ppFill,.ppBrkFill{transition:none}
 }
