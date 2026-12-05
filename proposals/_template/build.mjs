@@ -23,7 +23,7 @@ const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'lon
 
 // ---------- 1. Hero film ----------
 const slots = engines.flatMap((e) => d.test.questions.map((_, i) => `<li class="ppSlot"><b>${esc(e)}</b><span>Question ${i + 1}</span><em>Not named</em></li>`)).join('');
-const cards = others.map((r) => `<li class="ppCard"><span class="ppCardMark" aria-hidden="true"></span><b>${esc(r.name)}</b><span>Named in the answers</span></li>`).join('');
+const cards = others.map((r) => `<li class="ppCard"><b>${esc(r.name)}</b></li>`).join('');
 const [lead, ...rest] = d.finding;
 const hero = `
 <section class="ppHero" id="film" aria-labelledby="ppHeroH">
@@ -94,6 +94,84 @@ const evidence = `
 </div>
 </section>`;
 
+// ---------- 3b. Content: where it runs ----------
+const C = d.content;
+const content = !C ? '' : `
+<section class="ppSec ppRuns" id="distribution" aria-labelledby="ppRunsH">
+<div class="wrap">
+<div class="ppHead ppHeadWide"><h2 id="ppRunsH">${esc(C.heading)}</h2></div>
+<div class="ppRunsPart">
+<p class="ppLead">${esc(C.creditLead)}</p>
+<dl class="ppCredits">${C.credits.map((c) => `<div><dt>${esc(c.k)}</dt><dd>${esc(c.v)}</dd></div>`).join('')}</dl>
+<p class="ppLead">${esc(C.creditClose)}</p>
+</div>
+<div class="ppRunsPart">
+<p class="ppLead">${esc(C.gapLead)}</p>
+<div class="ppSplit">
+<div class="ppSplitOn"><h3>${esc(C.runs.label)}</h3><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
+<div class="ppSplitOff"><h3>Where almost nothing runs</h3><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
+</div>
+</div>
+<div class="ppRunsPart ppBuyerNote">
+<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<p class="ppResult">${esc(C.buyerResult)}</p>
+</div>
+<div class="ppRunsPart">
+<dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
+<p class="ppLead">${esc(C.synthesisClose)}</p>
+<p class="ppMethod">${esc(C.method)}</p>
+</div>
+</div>
+</section>`;
+
+// ---------- 3c. Buyer chapter: one number per screen ----------
+const B = d.buyerChapter;
+const buyer = !B ? '' : `
+<section class="ppChapter" id="buyers" aria-labelledby="ppBuyH">
+<h2 id="ppBuyH" class="sr">${esc(B.label)}</h2>
+${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
+<p class="ppMega">${esc(x.n)}</p>
+<p class="ppMegaLine">${esc(x.line)}</p>
+<p class="ppSource">Source: ${esc(x.source)}</p>
+</div></div>`).join('\n')}
+</section>`;
+
+// ---------- 3d. Field map ----------
+const M = d.fieldMap;
+const stateWord = { lit: 'Lit', dim: 'Dim', dark: 'Dark' };
+const map = !M ? '' : `
+<section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
+<div class="wrap">
+<div class="ppHead"><h2 id="ppMapH">${esc(M.heading)}</h2><p>${esc(M.sub)}</p></div>
+<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>
+<div class="ppMapWrap" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
+<table class="ppMapT">
+<caption class="sr">${esc(M.sub)}</caption>
+<thead><tr><th scope="col">Agent or team</th>${M.channels.map((c) => `<th scope="col"><span>${esc(c)}</span></th>`).join('')}</tr></thead>
+<tbody>${M.rows.map((r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}</th>${r.cells.map((c, ci) => {
+    const bright = r.bright === ci;
+    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
+  }).join('')}</tr>`).join('')}</tbody>
+</table>
+</div>
+</div>
+</section>`;
+
+// ---------- 3e. Luxury ----------
+const X = d.luxury;
+const luxury = !X ? '' : `
+<section class="ppSec ppLux" id="luxury" aria-labelledby="ppLuxH">
+<div class="wrap">
+<div class="ppHead"><h2 id="ppLuxH">${esc(X.heading)}</h2><p>${esc(X.segment)}</p></div>
+<div class="ppLuxGrid">${X.engines.map((e) => `<div class="ppLuxCol"><h3>${esc(e.name)} named</h3><ol>${e.named.map((n) => `<li>${esc(n)}</li>`).join('')}</ol><p class="ppLuxMiss">${esc(P.name)}: not named</p></div>`).join('')}</div>
+<div class="ppLuxRead">
+<p class="ppLead">${esc(X.absent)}</p>
+<dl class="ppReadDl">${X.read.map((r) => `<div><dd>${esc(r.n)}</dd><dt>${esc(r.k)}</dt></div>`).join('')}</dl>
+<p class="ppLuxNote">${esc(X.note)}</p>
+</div>
+</div>
+</section>`;
+
 // ---------- 4. Simulator ----------
 const lineById = Object.fromEntries(d.rubric.lines.map((l) => [l.id, l]));
 const ctrl = (c, ci) => {
@@ -107,7 +185,7 @@ const ctrl = (c, ci) => {
 const controlled = new Set(d.controls.map((c) => c.line).filter(Boolean));
 const brk = [
   `<li class="ppLock"><div class="ppBrkT"><b>${esc(d.rubric.engines.label)}</b><span>${esc(d.rubric.engines.locked)}. ${esc(d.rubric.engines.rule)}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${d.current.engines / d.rubric.engines.max}"></span></span><span class="ppBrkV"><b>${d.current.engines}</b> of ${d.rubric.engines.max}</span></li>`,
-  ...d.rubric.lines.map((l) => `<li${controlled.has(l.id) ? '' : ' class="ppFixed"'} data-brk="${l.id}"><div class="ppBrkT"><b>${esc(l.label)}</b><span>${controlled.has(l.id) ? esc(d.controls.find((c) => c.line === l.id).work) : 'Not one of the five deliverables'}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${(d.current[l.id] ?? 0) / l.max}"></span></span><span class="ppBrkV"><b>${d.current[l.id] ?? 0}</b> of ${l.max}</span></li>`),
+  ...d.rubric.lines.map((l) => `<li${controlled.has(l.id) ? '' : ' class="ppFixed"'} data-brk="${l.id}"><div class="ppBrkT"><b>${esc(l.label)}</b><span>${controlled.has(l.id) ? esc(d.controls.find((c) => c.line === l.id).work) : 'Not on this roadmap'}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${(d.current[l.id] ?? 0) / l.max}"></span></span><span class="ppBrkV"><b>${d.current[l.id] ?? 0}</b> of ${l.max}</span></li>`),
 ].join('');
 const startTotal = ['engines', ...d.rubric.lines.map((l) => l.id)].reduce((s, k) => s + (d.current[k] ?? 0), 0);
 const sim = `
@@ -126,12 +204,35 @@ const sim = `
 </div>
 </section>`;
 
-// ---------- 5. Work ----------
+// ---------- 5. Roadmap ----------
 const work = `
-<section class="ppSec ppWork" id="work" aria-labelledby="ppWorkH">
+<section class="ppSec ppWork" id="roadmap" aria-labelledby="ppWorkH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppWorkH">The work, in order</h2></div>
+<div class="ppHead"><h2 id="ppWorkH">${esc(d.roadmap?.heading || 'The work, in order')}</h2></div>
 <ol class="ppSteps">${d.work.map((w, i) => `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p></div></li>`).join('')}</ol>
+</div>
+</section>`;
+
+// ---------- 5b. White Glove Recommendation Service ----------
+const W = d.whiteGlove;
+const glove = !W ? '' : `
+<section class="ppSec ppGlove" id="white-glove" aria-labelledby="ppGloveH">
+<div class="wrap">
+<div class="ppHead"><h2 id="ppGloveH">${esc(W.heading)}</h2><p>${esc(W.inspection.lead)}</p></div>
+<dl class="ppInspect">
+<div><dt>Points checked</dt><dd>${W.inspection.checked}</dd></div>
+<div><dt>In good shape</dt><dd>${W.inspection.good}</dd></div>
+<div class="ppInspectAttn"><dt>Need attention</dt><dd>${W.inspection.attention}</dd></div>
+</dl>
+<div class="ppGloveGrid">
+<div><h3>${esc(W.stepsHead)}</h3>
+<ol class="ppGloveSteps">${W.steps.map((t) => `<li>${esc(t)}</li>`).join('')}</ol></div>
+<div><h3>${esc(W.outcomeHead)}</h3>
+<p class="ppOutcome">${esc(W.outcome)}</p>
+<dl class="ppDl ppOutDl">${W.outcomeLines.map((o) => `<div><dt>${esc(o.k)}</dt><dd>${esc(o.v)}</dd></div>`).join('')}</dl>
+<p class="ppGloveEngines">${esc(W.engines)}</p></div>
+</div>
+<p class="ppAssure">${esc(W.assurance)}</p>
 </div>
 </section>`;
 
@@ -154,14 +255,14 @@ const close = `
 <div class="wrap ppCloseIn">
 <div><h2 id="ppCloseH">${esc(T.plan)}</h2>
 <p class="ppPrice">${esc(T.monthly)}, ${esc(T.upfront)}.</p>
-<p>${esc(T.setup)}</p></div>
+<p>${esc(T.setup)}</p>${T.proof ? `\n<p class="ppProof">${esc(T.proof)}</p>` : ''}</div>
 <div class="ppAskBox"><p>${esc(T.ask)}</p>
 <a class="ppBtn" href="${esc(mail)}">${esc(T.askButton)}</a>
 <p class="ppGuide"><a href="${esc(T.guide)}">${esc(T.guideLabel)}</a></p></div>
 </div>
 </section>`;
 
-const body = [hero, standings, evidence, sim, work, timing, close].join('\n');
+const body = [hero, standings, evidence, content, buyer, map, luxury, sim, work, glove, timing, close].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))

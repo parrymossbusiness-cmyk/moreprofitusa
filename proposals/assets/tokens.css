@@ -1,0 +1,48 @@
+/* More Profit USA proposal system: tokens. The source of truth for every proposal page.
+   Read proposals/DESIGN.md for the roles and the components built on them. */
+:root{
+  /* colour: two brand values and the tints they need, nothing else */
+  --pp-navy:#063978;          /* Profit Navy: ink, primary surface */
+  --pp-navy-deep:#04285a;     /* navy, one step down: cells and wells on navy */
+  --pp-night:#03193a;         /* the darkest surface: hero, chapters */
+  --pp-gold:#DEB540;          /* Profit Gold: the one signal */
+  --pp-gold-deep:#8a6a12;     /* gold as text on light surfaces (AA on paper) */
+  --pp-gold-soft:#f8efd2;     /* gold as a wash behind a highlighted row */
+  --pp-gold-dim:rgba(222,181,64,.34); /* the dim state of a field map cell */
+  --pp-paper:#f7f8fb;
+  --pp-card:#ffffff;
+  --pp-text:#14192a;
+  --pp-soft:#4b5468;
+  --pp-line:#dde3ec;
+  --pp-on-navy:#e6edf7;
+  --pp-on-navy-soft:#a9bbd6;
+  --pp-navy-line:rgba(222,181,64,.26);
+  --pp-night-line:rgba(230,237,247,.14);
+  --pp-shadow:rgba(3,25,58,.5);
+
+  /* type: two faces, one scale */
+  --pp-display:Archivo,Inter,-apple-system,"Segoe UI",sans-serif;
+  --pp-body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --t-xs:14px;                          /* sources, captions, table heads */
+  --t-sm:16px;                          /* secondary body */
+  --t-base:18px;                        /* body */
+  --t-md:22px;                          /* lead text, small heads */
+  --t-lg:clamp(24px,2.2vw,28px);        /* item heads */
+  --t-xl:clamp(32px,3.8vw,48px);        /* section heads */
+  --t-2xl:clamp(44px,6vw,80px);         /* chapter heads, the close */
+  --t-3xl:clamp(72px,10vw,136px);       /* the score, the tally */
+  --t-mega:clamp(150px,28vw,400px);     /* one number per screen */
+
+  /* space: a 4px scale */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:144px;
+  --pp-col:clamp(24px,4vw,48px);
+  --pp-sec:clamp(80px,11vw,152px);      /* section padding: generous by rule */
+  --pp-measure:62ch;
+
+  /* shape and motion */
+  --r-ctl:8px;
+  --r-cell:4px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --d-fast:.15s;
+  --d-slow:.6s;
+}

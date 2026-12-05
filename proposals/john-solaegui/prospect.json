@@ -10,7 +10,7 @@
   },
   "page": {
     "title": "John Solaegui, Haven Group",
-    "description": "A private cut of the AI Recommended Real Estate Scorecard, Edition 1, prepared for John Solaegui of the Haven Group at Compass.",
+    "description": "The AI Recommended Real Estate Scorecard, Edition 1, read for John Solaegui of the Haven Group at Compass.",
     "heroHead": "Who the engines name in San Francisco",
     "heroSentence": "Six buyer answers, read word for word, and where John stands in them.",
     "tagline": "Trusted by Clients. Recommended by AI."
@@ -359,7 +359,364 @@
     "email": "parry@moreprofitusa.com",
     "emailSubject": "Thirty minute review, John Solaegui",
     "guide": "/scorecard/guide/",
-    "guideLabel": "Read the public Edition 1 guide"
+    "guideLabel": "Read the public Edition 1 guide",
+    "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers and recommended in search. He is not new to this, he is true to this. Now he is doing the same work for professionals."
   },
-  "evidenceMore": "Beyond these five exhibits, a checklist of 20 other areas, corrected, will move John into AI Recommended."
+  "evidenceMore": "Beyond these five exhibits, a checklist of 20 other areas, corrected, will move John into AI Recommended.",
+  "content": {
+    "heading": "Your content is not the problem. Where it runs is.",
+    "creditLead": "Your production is real, and it is steady.",
+    "credits": [
+      {
+        "k": "Daily video",
+        "v": "Published every day"
+      },
+      {
+        "k": "Instagram",
+        "v": "44,691 followers, the largest audience in this study"
+      },
+      {
+        "k": "Blog",
+        "v": "Current"
+      },
+      {
+        "k": "Facebook",
+        "v": "Regular video"
+      },
+      {
+        "k": "Reviews",
+        "v": "Nearly perfect wherever they exist"
+      }
+    ],
+    "creditClose": "Your content team is doing its job.",
+    "gapLead": "The gap is distribution.",
+    "runs": {
+      "label": "Where nearly everything runs",
+      "channels": "Instagram and Facebook",
+      "why": "Where agents compete with each other."
+    },
+    "missing": [
+      {
+        "k": "LinkedIn",
+        "v": "Almost nothing. LinkedIn is where AI professionals spend their working day, and even the one agent holding a perfect score in this study built a presence there and let it lapse about ten months ago."
+      },
+      {
+        "k": "YouTube",
+        "v": "Your channel sits unclaimed."
+      },
+      {
+        "k": "Google",
+        "v": "You have no profile at all."
+      }
+    ],
+    "buyer": [
+      "San Francisco is minting a new class of buyer from AI wealth.",
+      "Anthropic went public in November in the largest IPO on record.",
+      "Some of your own clients work in AI.",
+      "Buyers like that ask an AI assistant who to hire."
+    ],
+    "buyerResult": "Across twelve answers from ChatGPT, Gemini, and Perplexity, your name came up zero times.",
+    "synthesis": [
+      {
+        "k": "Trusted by Clients",
+        "v": "is what your content already earns with people."
+      },
+      {
+        "k": "Recommended by AI",
+        "v": "is what the same content earns when it is distributed where the engines read, kept current on a steady cadence, and measured every month."
+      }
+    ],
+    "synthesisClose": "One content engine, doing both jobs.",
+    "method": "The exhibits are the diagnosis. The 20 point checklist behind them, and the monthly system that works through it, are the engagement itself."
+  },
+  "buyerChapter": {
+    "label": "What buyers already do",
+    "screens": [
+      {
+        "n": "50%",
+        "line": "About half of buyers already used AI while buying a home.",
+        "source": "Zillow Consumer Housing Trends Report 2026"
+      },
+      {
+        "n": "2 in 3",
+        "line": "Two of three buyers who used an AI assistant used it to find or check an agent they were considering.",
+        "source": "1000WATT"
+      },
+      {
+        "n": "1%",
+        "line": "Only one percent of buyers found their agent through AI search. That is the window, and it will not stay open.",
+        "source": "National Association of Realtors 2026 Profile"
+      }
+    ]
+  },
+  "fieldMap": {
+    "heading": "The field map",
+    "sub": "Every named agent, and John, across nine channels, from the Edition 1 audit.",
+    "legend": {
+      "lit": "Lit: claimed and current",
+      "dim": "Dim: present but thin, dormant, unclaimed, or lapsed",
+      "dark": "Dark: not found, or not recorded in the audit"
+    },
+    "channels": [
+      "Own site",
+      "Portal",
+      "Google profile",
+      "Google reviews",
+      "YouTube",
+      "LinkedIn",
+      "Instagram",
+      "Blog",
+      "Third party profiles"
+    ],
+    "rows": [
+      {
+        "name": "Ruth Krishnan",
+        "cells": [
+          "lit",
+          "lit",
+          "lit",
+          "lit",
+          "lit",
+          "dim",
+          "lit",
+          "lit",
+          "lit"
+        ]
+      },
+      {
+        "name": "Danielle Lazier",
+        "cells": [
+          "lit",
+          "dim",
+          "lit",
+          "lit",
+          "lit",
+          "dark",
+          "dark",
+          "lit",
+          "lit"
+        ]
+      },
+      {
+        "name": "Bellings Brothers",
+        "cells": [
+          "lit",
+          "dark",
+          "lit",
+          "lit",
+          "lit",
+          "dark",
+          "lit",
+          "lit",
+          "lit"
+        ]
+      },
+      {
+        "name": "Michelle Kim",
+        "cells": [
+          "lit",
+          "dark",
+          "lit",
+          "lit",
+          "dim",
+          "lit",
+          "dark",
+          "dark",
+          "lit"
+        ]
+      },
+      {
+        "name": "Neal Ward",
+        "cells": [
+          "lit",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "lit"
+        ]
+      },
+      {
+        "name": "Todd Montgomery",
+        "cells": [
+          "lit",
+          "dim",
+          "dim",
+          "dim",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "lit"
+        ]
+      },
+      {
+        "name": "Gullicksen Group",
+        "cells": [
+          "lit",
+          "dark",
+          "lit",
+          "lit",
+          "dark",
+          "dark",
+          "dark",
+          "lit",
+          "lit"
+        ]
+      },
+      {
+        "name": "Carrie Goodman",
+        "cells": [
+          "lit",
+          "dark",
+          "dark",
+          "dark",
+          "dim",
+          "dark",
+          "lit",
+          "lit",
+          "lit"
+        ]
+      },
+      {
+        "name": "Calvin Kam",
+        "cells": [
+          "lit",
+          "dark",
+          "lit",
+          "lit",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "lit"
+        ]
+      },
+      {
+        "name": "Janet Feinberg Schindler",
+        "cells": [
+          "lit",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "dark",
+          "lit"
+        ]
+      },
+      {
+        "name": "John Solaegui",
+        "prospect": true,
+        "cells": [
+          "dim",
+          "dark",
+          "dark",
+          "dark",
+          "dim",
+          "dim",
+          "lit",
+          "lit",
+          "dim"
+        ],
+        "bright": 6,
+        "brightNote": "44,691"
+      }
+    ]
+  },
+  "luxury": {
+    "heading": "The luxury question",
+    "segment": "John’s verified average sale is about two million dollars. Luxury is his home segment, so the luxury question was put to all three engines.",
+    "engines": [
+      {
+        "name": "Gemini",
+        "named": [
+          "Gregg Lynn Team",
+          "Nina Hatvany Team",
+          "Max Armour",
+          "Joel Goodrich",
+          "The Lurie Group",
+          "Philip Farr",
+          "Helena Zaludova"
+        ]
+      },
+      {
+        "name": "ChatGPT",
+        "named": [
+          "Gregg Lynn Team",
+          "Colleen Cotter Group",
+          "Charles Jacob",
+          "Mia Takami",
+          "Philip Farr"
+        ]
+      },
+      {
+        "name": "Perplexity",
+        "named": [
+          "Helena Zaludova",
+          "Philip Farr",
+          "Frank Nolan"
+        ]
+      }
+    ],
+    "absent": "John Solaegui was named in none of them.",
+    "read": [
+      {
+        "n": "0 of 9",
+        "k": "on the core questions"
+      },
+      {
+        "n": "0 of 3",
+        "k": "on luxury"
+      },
+      {
+        "n": "0",
+        "k": "mentions in twelve answers"
+      }
+    ],
+    "note": "This wider read sits beside the published score, not inside it. His Edition 1 score stays 0 of 6 and 0 of 100, unchanged."
+  },
+  "roadmap": {
+    "heading": "Your road from 0 to named"
+  },
+  "whiteGlove": {
+    "heading": "The White Glove Recommendation Service",
+    "inspection": {
+      "lead": "The inspection checked 20 points.",
+      "checked": 20,
+      "good": 4,
+      "attention": 16
+    },
+    "stepsHead": "What the service does",
+    "steps": [
+      "Your Google profile, built completely.",
+      "A simple review system that sends reviews to Google first and Zillow second.",
+      "Every fact brought up to date.",
+      "Every profile telling the same story.",
+      "YouTube claimed, and your profiles connected.",
+      "A check every month, in writing."
+    ],
+    "outcomeHead": "What to expect",
+    "outcome": "From 0 into the 30s and 40s on the buildable record.",
+    "outcomeLines": [
+      {
+        "k": "Google reviews",
+        "v": "Growing toward their full 20 points"
+      },
+      {
+        "k": "YouTube",
+        "v": "Adds 10"
+      },
+      {
+        "k": "Google top results",
+        "v": "Appearing there adds 10"
+      }
+    ],
+    "engines": "The 35 points for being named are earned by the record the service builds.",
+    "assurance": "If a monthly check ever shows your name still out of the answers after a fair runway, More Profit USA keeps working at no additional charge until it is in."
+  }
 }
