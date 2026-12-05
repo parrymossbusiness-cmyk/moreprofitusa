@@ -61,7 +61,7 @@ const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${es
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppStandH">The agents the engines name</h2>
+<div class="ppHead"><h2 id="ppStandH">The agents the AI engines name</h2>
 <p>${esc(d.edition.scoreName)} out of ${d.rubric.max}, from the public ${esc(d.edition.name)} scorecard. The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
 <div class="ppTableWrap" data-standings>
 <table class="ppTable">
