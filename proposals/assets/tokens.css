@@ -38,6 +38,7 @@
   --pp-col:clamp(24px,4vw,48px);
   --pp-sec:clamp(80px,11vw,152px);      /* section padding: generous by rule */
   --pp-measure:62ch;
+  --pp-hdr:120px;                       /* clearance under the site's sticky header (107px at phone width) */
 
   /* shape and motion */
   --r-ctl:8px;

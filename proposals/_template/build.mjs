@@ -29,20 +29,20 @@ const hero = `
 <section class="ppHero" id="film" aria-labelledby="ppHeroH">
 <div class="wrap ppHeroIn">
 <div class="ppHeroTop">
-<h1 id="ppHeroH">${esc(d.page.heroHead)}</h1>
+<div class="ppHeadBlock"><h1 id="ppHeroH">${esc(d.page.heroHead)}</h1><span class="ppRule" aria-hidden="true"></span></div>
 <div class="ppHeroAct">
 <p class="ppSentence">${esc(d.page.heroSentence)}</p>
 <div class="ppActs"><a class="ppBtn" href="#standings">See the standings</a><button class="ppGhost" type="button" data-film-btn hidden>Skip the film</button></div>
 </div>
 </div>
-<div class="ppStage" data-film>
+<div class="ppStage isFilm" data-film>
 <p class="sr">On ${esc(d.test.dateLabel)}, ${esc(engines.join(' and '))} were asked three buyer questions in ${esc(d.test.sessions)}. ${esc(P.name)} was named in ${lead.count} of ${N} answers, the ${esc(P.team)} in ${rest[0]?.count ?? 0} of ${N}, and his site was cited in ${rest[1]?.count ?? 0} of ${N}.</p>
-<div class="ppScene ppSlate" data-scene="slate" aria-hidden="true">
+<div class="ppScene ppSlate on" data-scene="slate" aria-hidden="true">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
 <p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(engines.join(' and '))}.</p>
 </div>
 <div class="ppScene ppAsk" data-scene="ask" aria-hidden="true">
-<div class="ppPrompt"><span class="ppPromptN" data-qn>Question 1 of 3</span><p class="ppPromptQ"><span data-qtext></span><i class="ppCaret"></i></p></div>
+<div class="ppPrompt"><span class="ppPromptN" data-qn>Question 1 of 3</span><p class="ppPromptQ"><span data-qtyped></span><i class="ppCaret"></i><span class="ppQRest" data-qrest>${esc(d.test.questions[0])}</span></p></div>
 <ol class="ppQs">${d.test.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
 <div class="ppTrackWrap"><ul class="ppTrack" data-track>${cards}${cards.replace(/<li class="ppCard">/g, '<li class="ppCard" aria-hidden="true">')}</ul></div>
 </div>

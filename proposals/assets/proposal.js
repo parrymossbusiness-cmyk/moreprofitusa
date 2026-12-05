@@ -9,18 +9,34 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   // ---------- 1. the film ----------
+  // The first frame (the title card) is in the HTML with .on, and the head script sets html.film,
+  // so the stage paints with content before this file loads. Each new card fades in over the
+  // previous one, which stays on screen (.was) until the new card is fully in.
   const stage = $('[data-film]');
-  if (stage && !reduced) {
+  const filmOn = () => document.documentElement.classList.contains('film');
+  if (stage && !reduced && filmOn()) {
+    window.ppFilm = true;
     const scenes = Object.fromEntries($$('[data-scene]', stage).map((s) => [s.dataset.scene, s]));
     const btn = $('[data-film-btn]');
-    const qn = $('[data-qn]', stage), qt = $('[data-qtext]', stage);
+    const qn = $('[data-qn]', stage), qTyped = $('[data-qtyped]', stage), qRest = $('[data-qrest]', stage);
     const track = $('.ppTrackWrap', stage);
     const count = $('[data-count]', stage), of = $('[data-of]', stage);
     const slots = $$('.ppSlot', stage), minor = $$('.ppMinor li', stage), end = $('.ppEnd', stage);
     const qs = d.test.questions, total = d.test.answers;
+    const FADE = 520;
     let run = 0;
+    let cur = Object.keys(scenes).find((k) => scenes[k].classList.contains('on')) || 'slate';
     const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
-    const show = (name) => Object.entries(scenes).forEach(([k, s]) => s.classList.toggle('on', k === name));
+    const show = (name) => {
+      if (name === cur) return;
+      const prev = scenes[cur], next = scenes[name];
+      prev.classList.add('was');
+      prev.classList.remove('on');
+      next.classList.add('on');
+      cur = name;
+      setTimeout(() => { if (!prev.classList.contains('on')) prev.classList.remove('was'); }, FADE + 80);
+    };
+    const card = (i) => { qn.textContent = `Question ${i + 1} of ${qs.length}`; qTyped.textContent = ''; qRest.textContent = qs[i]; };
     const finish = () => {
       run++;
       show('tally');
@@ -35,28 +51,26 @@
     };
     const play = async () => {
       const id = ++run;
-      stage.classList.remove('isDone');
       stage.dataset.state = 'playing';
       btn.hidden = false;
-      track.classList.remove('on');
-      slots.concat(minor).forEach((x) => x.classList.remove('on'));
-      end.classList.remove('on');
       count.textContent = '0';
       of.textContent = '0';
       try {
-        show('slate');
+        // beat 1: the title card, already on screen from the HTML
         await sleep(2600, id);
-        show('ask');
+        // beat 2: each question card arrives complete, then types over itself
         for (let i = 0; i < qs.length; i++) {
-          qn.textContent = `Question ${i + 1} of ${qs.length}`;
-          qt.textContent = '';
-          await sleep(350, id);
-          for (const ch of qs[i]) { qt.textContent += ch; await sleep(36, id); }
+          card(i);
+          if (i === 0) show('ask');
+          await sleep(i === 0 ? FADE + 200 : 450, id);
+          const q = qs[i];
+          for (let c = 1; c <= q.length; c++) { qTyped.textContent = q.slice(0, c); qRest.textContent = q.slice(c); await sleep(36, id); }
           if (i === 0) track.classList.add('on');
           await sleep(1700, id);
         }
+        // beat 3: the tally
         show('tally');
-        await sleep(500, id);
+        await sleep(FADE, id);
         for (let k = 0; k < slots.length; k++) {
           slots[k].classList.add('on');
           of.textContent = k + 1;
@@ -68,7 +82,6 @@
         finish();
       } catch (_) { /* cancelled */ }
     };
-    stage.classList.add('isFilm');
     btn.addEventListener('click', () => { if (stage.dataset.state === 'playing') finish(); });
     play();
   }
