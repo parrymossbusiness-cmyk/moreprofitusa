@@ -12,7 +12,7 @@
     "title": "John Solaegui, Haven Group",
     "description": "The AI Recommended Real Estate Scorecard, Edition 1, read for John Solaegui of the Haven Group at Compass.",
     "heroHead": "Who the AI engines name in San Francisco",
-    "heroSentence": "Six buyer answers, read word for word, and where John Solaegui stands in them.",
+    "heroSentence": "On December 3, 2026, ChatGPT and Gemini were each asked three buyer questions, cold. John Solaegui was named in none of the six answers. Neither was the Haven Group, and his site was not cited once.",
     "tagline": "Trusted by Clients. Recommended by AI."
   },
   "test": {
@@ -187,8 +187,8 @@
     "engines": {
       "label": "Named by the engines",
       "max": 35,
-      "rule": "One engine 12. Both engines 25. Named in every answer from one engine adds 10.",
-      "locked": "Earned, not built"
+      "rule": "Named by one engine, 12 points. Named by both, 25 points. Named in every answer from one engine adds 10 points.",
+      "locked": "Being named cannot be built, only earned"
     },
     "lines": [
       {
@@ -305,7 +305,7 @@
     {
       "work": "Profile alignment pass",
       "line": null,
-      "says": "Scores no rubric line by itself. It puts one set of facts behind every other line."
+      "says": "This step earns no points on its own. It puts the same facts behind every other line, so the whole record agrees."
     },
     {
       "work": "YouTube claimed and built",
@@ -341,7 +341,7 @@
     },
     {
       "title": "White Glove Service",
-      "body": "Optimize your content distribution onto platforms AI searches before it recommends."
+      "body": "Your existing content, placed on the platforms AI reads before it names an agent."
     }
   ],
   "timing": {
@@ -351,6 +351,9 @@
   },
   "terms": {
     "plan": "Done For You",
+    "priceFigure": "$850",
+    "pricePer": "a month",
+    "priceAlt": "or $2,250 up front",
     "monthly": "Eight hundred fifty dollars a month on a three month term",
     "upfront": "or two thousand two hundred fifty dollars paid up front",
     "setup": "The five hundred dollar setup fee is waived for signings by December 21, 2026.",
@@ -360,9 +363,9 @@
     "emailSubject": "Thirty minute review, John Solaegui",
     "guide": "/scorecard/guide/",
     "guideLabel": "Read the public Edition 1 guide",
-    "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers and recommended in search. He is not new to this, he is true to this. Now he is doing the same work for professionals."
+    "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers, and named when customers ask search who to hire. He is not new to this, he is true to this. Now he is doing the same work for professionals."
   },
-  "evidenceMore": "Beyond these five citations, a checklist of 20 other areas, corrected, will move John into AI Recommended.",
+  "evidenceMore": "Fix these five, and the 20 point checklist behind them, and the engines start finding a record they can recommend.",
   "content": {
     "heading": "Your content is not the problem. Where it's placed is.",
     "creditLead": "Your production is real, and it is consistent.",
@@ -398,7 +401,7 @@
     "missing": [
       {
         "k": "LinkedIn",
-        "v": "Almost nothing. LinkedIn is where AI professionals spend their working day, and even the one agent holding a perfect score in this study built a presence there and let it lapse about ten months ago."
+        "v": "Almost nothing. LinkedIn is where AI professionals spend their working day, and even Ruth Krishnan, who holds the only perfect score in this study, built a presence there and let it lapse about ten months ago."
       },
       {
         "k": "YouTube",
@@ -427,7 +430,7 @@
       }
     ],
     "synthesisClose": "One content engine, doing both jobs.",
-    "method": "The citations are the diagnosis. The 20 point checklist behind them, and the monthly system that works through it, are the engagement itself."
+    "method": "The citations show what is wrong. The 20 point checklist is the fix list, and the monthly work through it is the service."
   },
   "buyerChapter": {
     "label": "What buyers already do",
@@ -457,6 +460,7 @@
       "dim": "Dim: present but thin, dormant, unclaimed, or lapsed",
       "dark": "Dark: not found, or not recorded in the audit"
     },
+    "darkLabel": "Not found",
     "channels": [
       "Own site",
       "Portal",
@@ -717,6 +721,6 @@
       }
     ],
     "engines": "The 35 points for being named are earned by the record the service builds.",
-    "assurance": "If a monthly check ever shows your name still out of the answers after a fair runway, More Profit USA keeps working at no additional charge until it is in."
+    "assurance": "If a monthly check still does not find your name in the answers after the work has had time to take hold, More Profit USA keeps working at no charge until your name is there."
   }
 }

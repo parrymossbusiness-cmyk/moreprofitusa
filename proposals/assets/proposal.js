@@ -8,24 +8,51 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
+  // ---------- 0. sticky header clearance ----------
+  // Anchor jumps stop below the site's sticky header plus 24px. tokens.css sets the header height per breakpoint;
+  // this measures the real header so a wrapped nav or a zoomed font cannot put a heading under it.
+  const hdr = $('header.top');
+  if (hdr) {
+    const setH = () => document.documentElement.style.setProperty('--pp-hdr-h', `${Math.round(hdr.getBoundingClientRect().height)}px`);
+    setH();
+    if ('ResizeObserver' in window) new ResizeObserver(setH).observe(hdr); else window.addEventListener('resize', setH);
+  }
+
+  // ---------- 0b. the gold rule spans the headline's longest line ----------
+  const h1 = $('.ppHero h1'), rule = $('.ppRule');
+  if (h1 && rule) {
+    const fit = () => {
+      const r = document.createRange();
+      r.selectNodeContents(h1);
+      const left = h1.getBoundingClientRect().left;
+      const w = Math.max(0, ...Array.from(r.getClientRects(), (x) => x.right - left));
+      if (w) rule.style.setProperty('--pp-rule-w', `${Math.ceil(w)}px`);
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(h1); else window.addEventListener('resize', fit);
+  }
+
   // ---------- 1. the film ----------
   // The first frame (the title card) is in the HTML with .on, and the head script sets html.film,
   // so the stage paints with content before this file loads. Each new card fades in over the
-  // previous one, which stays on screen (.was) until the new card is fully in.
+  // previous one, which stays on screen (.was) until the new card is fully in. The names ticker sits
+  // under the stage, arrives after the first question, and settles there when the film ends.
   const stage = $('[data-film]');
   const filmOn = () => document.documentElement.classList.contains('film');
   if (stage && !reduced && filmOn()) {
     window.ppFilm = true;
     const scenes = Object.fromEntries($$('[data-scene]', stage).map((s) => [s.dataset.scene, s]));
     const qn = $('[data-qn]', stage), qTyped = $('[data-qtyped]', stage), qRest = $('[data-qrest]', stage);
-    const track = $('.ppTrackWrap', stage);
+    const ticker = $('[data-ticker]');
+    const replay = $('[data-replay]', stage);
     const count = $('[data-count]', stage), of = $('[data-of]', stage);
     const slots = $$('.ppSlot', stage), minor = $$('.ppMinor li', stage), end = $('.ppEnd', stage);
     const qs = d.test.questions, total = d.test.answers;
-    const FADE = 520;
-    let run = 0;
+    const FADE = 520, HOLD = 800, AFTER = 1100, TYPE = 36;
+    let run = 0, t0 = 0, tick = 0;
     let cur = Object.keys(scenes).find((k) => scenes[k].classList.contains('on')) || 'slate';
-    const sleep = (ms, id) => new Promise((res, rej) => setTimeout(() => (id === run ? res() : rej()), ms));
+    const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => (id === run ? ok() : no()), ms));
     const show = (name) => {
       if (name === cur) return;
       const prev = scenes[cur], next = scenes[name];
@@ -38,42 +65,48 @@
     const card = (i) => { qn.textContent = `Question ${i + 1} of ${qs.length}`; qTyped.textContent = ''; qRest.textContent = qs[i]; };
     const finish = () => {
       run++;
+      clearInterval(tick);
       show('tally');
-      track.classList.add('on');
+      if (ticker) ticker.classList.add('on', 'isSettled');
       slots.concat(minor).forEach((x) => x.classList.add('on'));
       end.classList.add('on');
       count.textContent = d.finding[0].count;
       of.textContent = total;
       stage.classList.add('isDone');
       stage.dataset.state = 'done';
+      if (replay) replay.hidden = false;
     };
     // The film ends on the wall clock, not only on its chain of timers. Phone browsers delay or throttle timers
     // (scrolling, low power, a backgrounded tab), which would stretch the film.
-    const LEN = 2600 + qs.reduce((t, q, i) => t + (i === 0 ? FADE + 200 : 450) + q.length * 36 + 1700, 0)
+    const LEN = HOLD + qs.reduce((t, q, i) => t + (i === 0 ? FADE + 200 : 450) + q.length * TYPE + AFTER, 0)
       + FADE + slots.length * 420 + minor.length * 500 + 300;
-    const t0 = performance.now();
     const due = () => { if (stage.dataset.state === 'playing' && performance.now() - t0 > LEN + 1000) finish(); };
-    const tick = setInterval(() => { due(); if (stage.dataset.state !== 'playing') clearInterval(tick); }, 500);
     document.addEventListener('visibilitychange', () => { if (document.hidden && stage.dataset.state === 'playing') finish(); else due(); });
     window.addEventListener('pageshow', (e) => { if (e.persisted && stage.dataset.state === 'playing') finish(); });
     window.addEventListener('scroll', due, { passive: true });
     const play = async () => {
       const id = ++run;
+      t0 = performance.now();
+      clearInterval(tick);
+      tick = setInterval(due, 500);
       stage.dataset.state = 'playing';
+      stage.classList.remove('isDone');
+      if (ticker) ticker.classList.remove('isSettled');
+      if (replay) replay.hidden = true;
       count.textContent = '0';
       of.textContent = '0';
       try {
         // beat 1: the title card, already on screen from the HTML
-        await sleep(2600, id);
+        await sleep(HOLD, id);
         // beat 2: each question card arrives complete, then types over itself
         for (let i = 0; i < qs.length; i++) {
           card(i);
           if (i === 0) show('ask');
           await sleep(i === 0 ? FADE + 200 : 450, id);
           const q = qs[i];
-          for (let c = 1; c <= q.length; c++) { qTyped.textContent = q.slice(0, c); qRest.textContent = q.slice(c); await sleep(36, id); }
-          if (i === 0) track.classList.add('on');
-          await sleep(1700, id);
+          for (let c = 1; c <= q.length; c++) { qTyped.textContent = q.slice(0, c); qRest.textContent = q.slice(c); await sleep(TYPE, id); }
+          if (i === 0 && ticker) ticker.classList.add('on');
+          await sleep(AFTER, id);
         }
         // beat 3: the tally
         show('tally');
@@ -89,29 +122,18 @@
         finish();
       } catch (_) { /* cancelled */ }
     };
+    if (replay) {
+      replay.addEventListener('click', () => {
+        run++;
+        slots.concat(minor).forEach((x) => x.classList.remove('on'));
+        end.classList.remove('on');
+        card(0);
+        show('slate');
+        stage.focus({ preventScroll: true });
+        play();
+      });
+    }
     play();
-  }
-
-  // ---------- 2. standings count-up ----------
-  const stand = $('.ppStand');
-  if (stand && !reduced && 'IntersectionObserver' in window) {
-    stand.classList.add('isArmed');
-    const nums = $$('[data-to]', stand);
-    nums.forEach((n) => (n.textContent = '0'));
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      void stand.offsetWidth;
-      stand.classList.add('isRun');
-      const t0 = performance.now(), dur = 1400;
-      const step = (t) => {
-        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        nums.forEach((n) => (n.textContent = Math.round(+n.dataset.to * e)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.2 });
-    io.observe($('[data-standings]', stand));
   }
 
   // ---------- 4. simulator ----------

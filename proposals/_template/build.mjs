@@ -35,7 +35,8 @@ const hero = `
 <div class="ppActs"><a class="ppBtn" href="#standings">See the standings</a></div>
 </div>
 </div>
-<div class="ppStage isFilm" data-film>
+<div class="ppReel">
+<div class="ppStage isFilm" data-film tabindex="-1">
 <p class="sr">On ${esc(d.test.dateLabel)}, ${esc(engines.join(' and '))} were asked three buyer questions in ${esc(d.test.sessions)}. ${esc(P.name)} was named in ${lead.count} of ${N} answers, the ${esc(P.team)} in ${rest[0]?.count ?? 0} of ${N}, and his site was cited in ${rest[1]?.count ?? 0} of ${N}.</p>
 <div class="ppScene ppSlate on" data-scene="slate" aria-hidden="true">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
@@ -44,7 +45,6 @@ const hero = `
 <div class="ppScene ppAsk" data-scene="ask" aria-hidden="true">
 <div class="ppPrompt"><span class="ppPromptN" data-qn>Question 1 of 3</span><p class="ppPromptQ"><span data-qtyped></span><i class="ppCaret"></i><span class="ppQRest" data-qrest>${esc(d.test.questions[0])}</span></p></div>
 <ol class="ppQs">${d.test.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
-<div class="ppTrackWrap"><ul class="ppTrack" data-track>${cards}${cards.replace(/<li class="ppCard">/g, '<li class="ppCard" aria-hidden="true">')}</ul></div>
 </div>
 <div class="ppScene ppTally" data-scene="tally" aria-hidden="true">
 <div class="ppCount"><p class="ppCountN"><b data-count>${lead.count}</b> of <span data-of>${N}</span></p><p class="ppCountL">${esc(lead.label)}</p></div>
@@ -52,12 +52,15 @@ const hero = `
 <ul class="ppMinor">${rest.map((f) => `<li><span>${esc(f.label)}</span><b>${f.count} of ${N}</b></li>`).join('')}</ul>
 <div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p>${d.page.privateNote ? `<p class="ppNote">${esc(d.page.privateNote)}</p>` : ''}</div>
 </div>
+<button class="ppReplay" type="button" data-replay hidden>Replay</button>
+</div>
+<div class="ppTrackWrap" data-ticker><ul class="ppTrack">${cards}${cards.replace(/<li class="ppCard">/g, '<li class="ppCard" aria-hidden="true">')}</ul></div>
 </div>
 </div>
 </section>`;
 
 // ---------- 2. Standings ----------
-const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b data-to="${r.score}">${r.score}</b></td></tr>`;
+const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b>${r.score}</b></td></tr>`;
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
@@ -76,12 +79,12 @@ const standings = `
 
 // ---------- 3. Evidence ----------
 const fig = (e) => {
-  if (e.kind === 'status') return `<dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd>${esc(i.v)}</dd></div>`).join('')}</dl>`;
+  if (e.kind === 'status') return `<dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd class="ppVerdict">${esc(i.v)}</dd></div>`).join('')}</dl>`;
   if (e.kind === 'reviews') {
     const total = e.items.reduce((s, i) => s + i.count, 0);
     return `<div class="ppRev"><dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd><b>${i.count}</b> reviews at ${esc(i.stars)} stars</dd></div>`).join('')}</dl><p class="ppRevSum"><b>${total}</b> ${esc(e.note)}</p></div>`;
   }
-  if (e.kind === 'compare') return `<div class="ppCmp"><div><span>${esc(e.left.k)}</span><b>${esc(e.left.v)}</b></div><i aria-hidden="true">vs</i><div><span>${esc(e.right.k)}</span><b>${esc(e.right.v)}</b></div></div>`;
+  if (e.kind === 'compare') return `<div class="ppCmp"><div><span>${esc(e.left.k)}</span><b class="ppVerdict">${esc(e.left.v)}</b></div><i aria-hidden="true">vs</i><div><span>${esc(e.right.k)}</span><b class="ppVerdict">${esc(e.right.v)}</b></div></div>`;
   return '';
 };
 const evidence = `
@@ -139,6 +142,20 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 // ---------- 3d. Field map ----------
 const M = d.fieldMap;
 const stateWord = { lit: 'Lit', dim: 'Dim', dark: 'Dark' };
+// Platform marks for the field map header, drawn inline so they need no request. Colours come from tokens.css.
+const gMark = '<svg class="ppMark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mkGr" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path class="mkGb" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path class="mkGy" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path class="mkGg" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const marks = {
+  'Google profile': { svg: gMark, sr: 'Google ', word: 'profile' },
+  'Google reviews': { svg: gMark, sr: 'Google ', word: 'reviews' },
+  YouTube: { svg: '<svg class="ppMark" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path class="mkYt" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="mkW" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg>', word: 'YouTube' },
+  LinkedIn: { svg: '<svg class="ppMark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="mkLi" width="24" height="24" rx="3"/><path class="mkW" d="M7.1 9.6H4.4V19h2.7V9.6zM5.75 5a1.56 1.56 0 1 0 0 3.12A1.56 1.56 0 0 0 5.75 5zM19.6 13.8c0-2.53-.54-4.47-3.5-4.47-1.42 0-2.37.78-2.76 1.52h-.04V9.6h-2.6V19h2.7v-4.65c0-1.23.23-2.42 1.75-2.42 1.5 0 1.52 1.4 1.52 2.5V19h2.7z"/></svg>', word: 'LinkedIn' },
+  Instagram: { svg: '<svg class="ppMark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ppIgGrad" cx=".28" cy="1.05" r="1.25"><stop offset="0" class="mkIg1"/><stop offset=".25" class="mkIg2"/><stop offset=".55" class="mkIg3"/><stop offset=".8" class="mkIg4"/><stop offset="1" class="mkIg5"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ppIgGrad)"/><rect class="mkLine" x="5" y="5" width="14" height="14" rx="4"/><circle class="mkLine" cx="12" cy="12" r="3.3"/><circle class="mkW" cx="16.4" cy="7.6" r="1.05"/></svg>', word: 'Instagram' },
+};
+const chanHead = (c) => {
+  const m = marks[c];
+  if (!m) return `<th scope="col"><span>${esc(c)}</span></th>`;
+  return `<th scope="col" class="ppMarkHead"><span class="ppMarkIn">${m.svg}<span class="ppMarkWord">${m.sr ? `<span class="sr">${m.sr}</span>` : ''}${esc(m.word)}</span></span></th>`;
+};
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
 <div class="wrap">
@@ -147,10 +164,10 @@ const map = !M ? '' : `
 <div class="ppMapWrap" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
-<thead><tr><th scope="col">Agent or team</th>${M.channels.map((c) => `<th scope="col"><span>${esc(c)}</span></th>`).join('')}</tr></thead>
+<thead><tr><th scope="col">Agent or team</th>${M.channels.map(chanHead).join('')}</tr></thead>
 <tbody>${M.rows.map((r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}</th>${r.cells.map((c, ci) => {
     const bright = r.bright === ci;
-    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
+    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b>` : c === 'dark' && M.darkLabel ? `<span>${esc(M.darkLabel)}</span>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
   }).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
@@ -254,7 +271,8 @@ const close = `
 <section class="ppSec ppClose" id="terms" aria-labelledby="ppCloseH">
 <div class="wrap ppCloseIn">
 <div><h2 id="ppCloseH">${esc(T.plan)}</h2>
-<p class="ppPrice">${esc(T.monthly)}, ${esc(T.upfront)}.</p>
+${T.priceFigure ? `<p class="ppPriceFig"><b>${esc(T.priceFigure)}</b><span>${esc(T.pricePer)}</span><em>${esc(T.priceAlt)}</em></p>
+` : ''}<p class="ppPrice">${esc(T.monthly)}, ${esc(T.upfront)}.</p>
 <p>${esc(T.setup)}</p>${T.proof ? `\n<p class="ppProof">${esc(T.proof)}</p>` : ''}</div>
 <div class="ppAskBox"><p>${esc(T.ask)}</p>
 <a class="ppBtn" href="${esc(mail)}">${esc(T.askButton)}</a>

@@ -12,6 +12,10 @@
   --pp-on-red-soft:#fbe3e3;   /* the small head on the red block */
   --pp-red-line:rgba(255,255,255,.3); /* row rules on the red block */
   --pp-gold-dim:rgba(222,181,64,.34); /* the dim state of a field map cell */
+  --pp-dark-cell:rgba(230,237,247,.1); /* the dark state of a field map cell: filled, so not found reads as a verdict */
+  --pp-mist:#e8eef7;          /* a light navy wash: the panel band behind the citations and the roadmap */
+  --pp-track:rgba(230,237,247,.2);  /* an empty bar on navy: a visible lighter track */
+  --pp-track-line:rgba(230,237,247,.32);
   --pp-paper:#f7f8fb;
   --pp-card:#ffffff;
   --pp-text:#14192a;
@@ -22,6 +26,20 @@
   --pp-navy-line:rgba(222,181,64,.26);
   --pp-night-line:rgba(230,237,247,.14);
   --pp-shadow:rgba(3,25,58,.5);
+
+  /* platform marks in the field map header: each brand's own colours, used only inside its mark */
+  --mk-google-red:#EA4335;
+  --mk-google-blue:#4285F4;
+  --mk-google-yellow:#FBBC05;
+  --mk-google-green:#34A853;
+  --mk-youtube:#FF0000;
+  --mk-linkedin:#0A66C2;
+  --mk-ig-1:#FFD776;
+  --mk-ig-2:#F9A33A;
+  --mk-ig-3:#EE2A7B;
+  --mk-ig-4:#C1358F;
+  --mk-ig-5:#6228D7;
+  --mk-white:#ffffff;
 
   /* type: two faces, one scale */
   --pp-display:Archivo,Inter,-apple-system,"Segoe UI",sans-serif;
@@ -41,7 +59,8 @@
   --pp-col:clamp(24px,4vw,48px);
   --pp-sec:clamp(80px,11vw,152px);      /* section padding: generous by rule */
   --pp-measure:62ch;
-  --pp-hdr:120px;                       /* clearance under the site's sticky header (107px at phone width) */
+  --pp-hdr-h:67px;                      /* the site's sticky header; proposal.js replaces it with the measured height */
+  --pp-hdr-gap:24px;                    /* breathing room kept between the header and any heading an anchor lands on */
 
   /* shape and motion */
   --r-ctl:8px;
@@ -50,3 +69,4 @@
   --d-fast:.15s;
   --d-slow:.6s;
 }
+@media (max-width:600px){:root{--pp-hdr-h:107px}}

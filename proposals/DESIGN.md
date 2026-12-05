@@ -6,7 +6,7 @@ The locked system for every page under `/proposals/` that is generated from `pro
 - Genre: editorial, case-file register. A private document read once, carefully, by one person.
 - Shape: Long Document. A hero film, then chapters, each one idea set big, ending on the terms.
 - Theme: custom (vibe: "case file, screening room, navy and gold").
-- Standard: clean and premium. Generous space (`--pp-sec` between sections, never less). No ornament: every rule, fill and colour change carries information (a state, a rank, a lock, a highlight). No eyebrows, no tracked capitals, no icons, no video.
+- Standard: clean and premium. Generous space (`--pp-sec` between sections; where two sections meet on the same surface, or a band would sit empty, the join tightens to `--s-8`). No ornament: every rule, fill and colour change carries information (a state, a rank, a lock, a highlight). No eyebrows, no tracked capitals, no icons, no video.
 - Every page stays `noindex, nofollow, noarchive`.
 
 ## Tokens
@@ -26,14 +26,15 @@ Each is rendered by `proposals/_template/build.mjs` from `prospect.json` and sty
 
 | Component | Class | Data | What carries information |
 | --- | --- | --- | --- |
-| Standings table | `.ppStand` | `standings` | bar length is the score; the prospect row is pinned last in gold |
-| Exhibits list | `.ppExhibits` | `evidence`, `evidenceMore` | the numeral is the exhibit index; a gold top rule marks the side in error |
-| Field map | `.ppMap` | `fieldMap` | each cell is lit (solid gold), dim (gold at a third, outlined) or dark (empty, hairline); shape differs as well as colour, and every cell carries its state in text |
+| Standings table | `.ppStand` | `standings` | bar length is the score, shown at its final value; the prospect row is pinned last in gold |
+| Citations list | `.ppExhibits` | `evidence`, `evidenceMore` | a white panel on the `--pp-mist` band; the numeral is the citation index; every verdict value carries `.ppVerdict`; a gold top rule marks the side in error |
+| Field map | `.ppMap` | `fieldMap` | each cell is lit (solid gold), dim (gold at a third, outlined) or dark (filled `--pp-dark-cell`, labelled with `darkLabel`); every cell carries its state in text; the header shows platform marks (Google, YouTube, LinkedIn, Instagram) from `build.mjs`, coloured by the `--mk-*` tokens; the name column is frozen while the map scrolls sideways |
 | Score simulator | `.ppSim` | `rubric`, `current`, `controls` | the published rubric, exactly; the engines band is hatched because it is locked |
 | Full screen number chapter | `.ppChapter` | `buyer.screens` | one number per screen at `--t-mega`, one sentence, the source small at the foot |
 
 ## Motion
-- Character: calm. The hero film and the standings count-up are the only motion; chapters are still.
+- Character: calm. The hero film is the only motion: an 800ms title hold, 1100ms after each typed question, a names ticker that settles under the stage, and a Replay control on the final card. The standings render at their final values; chapters are still.
+- Anchor stops clear the sticky header by 24px: `scroll-padding-top` is `--pp-hdr-h` plus `--pp-hdr-gap`, and proposal.js measures the real header.
 - `transform` and `opacity` only. Content is visible with scripting off; script-only hidden states sit under `.js`. Under reduced motion everything ends at once.
 
 ## Exports
