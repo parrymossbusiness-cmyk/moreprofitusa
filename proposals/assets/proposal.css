@@ -56,6 +56,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppHeroAct{display:grid;gap:12px;justify-items:start}
 .ppSentence{margin:0;text-wrap:pretty;font-size:clamp(17px,1.6vw,19px);color:var(--pp-on-navy);max-width:52ch}
 .ppActs{display:flex;gap:12px;flex-wrap:wrap}
+.ppGhost[hidden]{display:none}
 
 /* scenes, static (no script) layout */
 .ppSlateDate{font:900 clamp(26px,3.2vw,40px)/1 var(--pp-display);color:var(--pp-gold);margin:0 0 12px}
