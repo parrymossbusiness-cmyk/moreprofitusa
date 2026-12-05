@@ -9,12 +9,11 @@
     "city": "San Francisco"
   },
   "page": {
-    "title": "John Solaegui, Private Cut of Edition 1",
+    "title": "John Solaegui, Haven Group",
     "description": "A private cut of the AI Recommended Real Estate Scorecard, Edition 1, prepared for John Solaegui of the Haven Group at Compass.",
     "heroHead": "Who the engines name in San Francisco",
     "heroSentence": "Six buyer answers, read word for word, and where John stands in them.",
-    "tagline": "Trusted by Clients. Recommended by AI.",
-    "privateNote": "John, this is your private cut of Edition 1."
+    "tagline": "Trusted by Clients. Recommended by AI."
   },
   "test": {
     "date": "2026-12-03",
@@ -339,6 +338,10 @@
     {
       "title": "The monthly scoreboard",
       "body": "The same three questions re-run each month, and the field re-scored."
+    },
+    {
+      "title": "White Glove Service",
+      "body": "Optimize your content distribution onto platforms AI searches before it recommends."
     }
   ],
   "timing": {
@@ -357,5 +360,6 @@
     "emailSubject": "Thirty minute review, John Solaegui",
     "guide": "/scorecard/guide/",
     "guideLabel": "Read the public Edition 1 guide"
-  }
+  },
+  "evidenceMore": "Beyond these five exhibits, a checklist of 20 other areas, corrected, will move John into AI Recommended."
 }

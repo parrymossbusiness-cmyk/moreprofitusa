@@ -152,6 +152,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppEv{background:var(--pp-card);border-block:1px solid var(--pp-line)}
 .ppExhibits{list-style:none;margin:0;padding:0;border-top:3px solid var(--pp-navy)}
 .ppEx{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.2fr);gap:var(--pp-col);padding:28px 0;border-bottom:1px solid var(--pp-line);align-items:start}
+.ppExMore{margin:24px 0 0;max-width:62ch;font-size:18px;line-height:1.5;color:var(--pp-navy);font-weight:700}
 .ppExN{font:900 72px/.8 var(--pp-display);color:transparent;-webkit-text-stroke:2px var(--pp-gold-deep)}
 .ppExT h3{font-family:var(--pp-display);font-size:clamp(21px,2vw,26px);color:var(--pp-navy);line-height:1.2;max-width:22ch}
 .ppDl{margin:0;display:grid;gap:0}

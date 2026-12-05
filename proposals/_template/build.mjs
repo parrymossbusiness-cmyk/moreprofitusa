@@ -50,7 +50,7 @@ const hero = `
 <div class="ppCount"><p class="ppCountN"><b data-count>${lead.count}</b> of <span data-of>${N}</span></p><p class="ppCountL">${esc(lead.label)}</p></div>
 <ol class="ppSlots" data-slots>${slots}</ol>
 <ul class="ppMinor">${rest.map((f) => `<li><span>${esc(f.label)}</span><b>${f.count} of ${N}</b></li>`).join('')}</ul>
-<div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p><p class="ppNote">${esc(d.page.privateNote)}</p></div>
+<div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p>${d.page.privateNote ? `<p class="ppNote">${esc(d.page.privateNote)}</p>` : ''}</div>
 </div>
 </div>
 </div>
@@ -61,7 +61,7 @@ const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${es
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppStandH">The field the engines name, and John</h2>
+<div class="ppHead"><h2 id="ppStandH">The agents the engines name</h2>
 <p>${esc(d.edition.scoreName)} out of ${d.rubric.max}, from the public ${esc(d.edition.name)} scorecard. The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
 <div class="ppTableWrap" data-standings>
 <table class="ppTable">
@@ -88,8 +88,9 @@ const evidence = `
 <section class="ppSec ppEv" id="evidence" aria-labelledby="ppEvH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppEvH">Five exhibits from John&rsquo;s public record</h2>
-<p>What an engine finds when it reads his name, checked by hand.</p></div>
-<ol class="ppExhibits">${d.evidence.map((e, i) => `<li class="ppEx"><span class="ppExN" aria-hidden="true">${i + 1}</span><div class="ppExT"><h3><span class="sr">Exhibit ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppExF">${fig(e)}</div></li>`).join('')}</ol>
+<p>What an AI engine finds when it reads ${esc(P.first)}&rsquo;s name, and checked by hand.</p></div>
+<ol class="ppExhibits">${d.evidence.map((e, i) => `<li class="ppEx"><span class="ppExN" aria-hidden="true">${i + 1}</span><div class="ppExT"><h3><span class="sr">Exhibit ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppExF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
+<p class="ppExMore">${esc(d.evidenceMore)}</p>` : ''}
 </div>
 </section>`;
 

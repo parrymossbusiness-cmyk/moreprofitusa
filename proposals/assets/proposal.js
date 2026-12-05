@@ -30,14 +30,14 @@
       count.textContent = d.finding[0].count;
       of.textContent = total;
       stage.classList.add('isDone');
-      btn.textContent = 'Replay the film';
+      btn.hidden = true;
       stage.dataset.state = 'done';
     };
     const play = async () => {
       const id = ++run;
       stage.classList.remove('isDone');
       stage.dataset.state = 'playing';
-      btn.textContent = 'Skip the film';
+      btn.hidden = false;
       track.classList.remove('on');
       slots.concat(minor).forEach((x) => x.classList.remove('on'));
       end.classList.remove('on');
@@ -69,8 +69,7 @@
       } catch (_) { /* cancelled */ }
     };
     stage.classList.add('isFilm');
-    btn.hidden = false;
-    btn.addEventListener('click', () => (stage.dataset.state === 'playing' ? finish() : play()));
+    btn.addEventListener('click', () => { if (stage.dataset.state === 'playing') finish(); });
     play();
   }
 
