@@ -25,7 +25,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppGhost:hover{background:var(--pp-gold);color:var(--pp-navy);border-color:var(--pp-gold)}
 .ppGhost:active{transform:translateY(1px)}
 .ppGhost[disabled]{opacity:.5;cursor:not-allowed}
-.ppGhost[hidden]{display:none}
+.ppGhost[hidden],.ppHero:has(.ppStage.isDone) [data-film-btn]{display:none!important}
 
 /* ---------- section frame ---------- */
 .ppSec{padding:var(--pp-sec) 0}
@@ -337,7 +337,31 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppClose .ppBtn{font-size:var(--t-sm);padding:0 var(--s-4)}
   .ppTally{grid-template-columns:minmax(0,1fr);gap:var(--s-3)}
   .ppSlot{padding:var(--s-2)}
-  .js.film .ppStage.isFilm{height:540px}
+  /* phone: the whole film unit (stage and names ticker) sits on the first screen. The scenes stack in one grid
+     cell so the stage is exactly as tall as its tallest scene (the tally); the card sits at the top of the stage with the ticker under it */
+  .ppHero{padding:var(--s-4) 0 var(--s-5)}
+  .ppHeroIn{gap:var(--s-3)}
+  .ppHeroTop{gap:var(--s-3)}
+  .ppHeroAct{gap:var(--s-3)}
+  .ppRule{margin-top:var(--s-2)}
+  .ppSentence{font-size:var(--t-sm)}
+  .ppActs{flex-wrap:nowrap;gap:var(--s-2)}
+  .ppActs .ppBtn,.ppActs .ppGhost{min-height:44px;padding:0 var(--s-4);font-size:var(--t-sm)}
+  .js.film .ppStage.isFilm{height:auto;display:grid}
+  .js.film .isFilm .ppScene{position:relative;inset:auto;grid-area:1/1;padding:var(--s-4);justify-content:flex-start}
+  .js.film .isFilm .ppPrompt{padding:var(--s-3) var(--s-4)}
+  .ppPromptQ{font-size:var(--t-md);min-height:3.75em}
+  .ppTrackWrap{margin-top:var(--s-3)}
+  .js.film .isFilm .ppScene.ppTally{gap:var(--s-1);align-content:start;padding:var(--s-2) var(--s-3)}
+  .ppCount{display:flex;align-items:baseline;gap:var(--s-3)}
+  .ppCountN{font-size:var(--t-2xl);flex:none}
+  .ppCountL{font-size:var(--t-sm);margin-top:0!important}
+  .ppSlots{gap:var(--s-1)}
+  .ppSlot{padding:var(--s-1) var(--s-2);gap:0;line-height:1.1}
+  .ppMinor{gap:0 var(--s-4);line-height:1.2}
+  .ppMinor b{font-size:var(--t-base)}
+  .ppEnd{padding-top:var(--s-1)}
+  .ppTag{font-size:var(--t-base)}
   .ppTable th,.ppTable td{padding:var(--s-3)}
   .ppTable thead th:first-child{width:46%}
   .ppTable thead th:last-child{width:64px}

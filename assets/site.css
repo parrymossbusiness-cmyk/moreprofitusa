@@ -31,6 +31,8 @@ p{margin:0 0 14px}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:66px}
 .logo{font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(19px,2.3vw,26px);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;line-height:1}
 .logo span{color:var(--green)}
+.top .logo{display:inline-flex;align-items:center;gap:10px}
+.logoSeal{display:block;flex:none;width:44px;height:44px;border-radius:50%}
 .nav{display:flex;gap:10px;margin-left:auto;align-items:center}
 
 /* buttons */
@@ -65,7 +67,7 @@ p{margin:0 0 14px}
 .heroCopy{order:1;margin:14px 12px 0;padding:16px 18px}
 .heroCopy p,.heroProof{line-height:1.45}
 }
-@media(max-width:430px){.logo{font-size:17px}.nav{gap:6px}.btn.small{padding:0 11px;font-size:14px;min-height:42px}.top .wrap{gap:8px;padding:0 12px}}
+@media(max-width:430px){.logo{font-size:17px}.logoSeal{width:36px;height:36px}.top .logo{gap:8px}.nav{gap:6px}.btn.small{padding:0 11px;font-size:14px;min-height:42px}.top .wrap{gap:8px;padding:0 12px}}
 
 /* plain hero for inner pages */
 .hero{padding:clamp(48px,6vw,88px) 0 clamp(20px,3vw,36px)}

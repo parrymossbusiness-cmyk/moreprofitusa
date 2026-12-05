@@ -46,9 +46,21 @@
       count.textContent = d.finding[0].count;
       of.textContent = total;
       stage.classList.add('isDone');
+      // the control leaves for good: hidden, and an inline display:none that no stylesheet rule can override
       btn.hidden = true;
+      btn.style.display = 'none';
       stage.dataset.state = 'done';
     };
+    // The film ends on the wall clock, not only on its chain of timers. Phone browsers delay or throttle timers
+    // (scrolling, low power, a backgrounded tab), which stretched the film and left the control on screen.
+    const LEN = 2600 + qs.reduce((t, q, i) => t + (i === 0 ? FADE + 200 : 450) + q.length * 36 + 1700, 0)
+      + FADE + slots.length * 420 + minor.length * 500 + 300;
+    const t0 = performance.now();
+    const due = () => { if (stage.dataset.state === 'playing' && performance.now() - t0 > LEN + 1000) finish(); };
+    const tick = setInterval(() => { due(); if (stage.dataset.state !== 'playing') clearInterval(tick); }, 500);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && stage.dataset.state === 'playing') finish(); else due(); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted && stage.dataset.state === 'playing') finish(); });
+    window.addEventListener('scroll', due, { passive: true });
     const play = async () => {
       const id = ++run;
       stage.dataset.state = 'playing';
