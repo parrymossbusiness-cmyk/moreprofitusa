@@ -8,6 +8,9 @@
   --pp-gold:#DEB540;          /* Profit Gold: the one signal */
   --pp-gold-deep:#8a6a12;     /* gold as text on light surfaces (AA on paper) */
   --pp-gold-soft:#f8efd2;     /* gold as a wash behind a highlighted row */
+  --pp-red:#a3191f;           /* the priority block: white text on it is 7:1 */
+  --pp-on-red-soft:#fbe3e3;   /* the small head on the red block */
+  --pp-red-line:rgba(255,255,255,.3); /* row rules on the red block */
   --pp-gold-dim:rgba(222,181,64,.34); /* the dim state of a field map cell */
   --pp-paper:#f7f8fb;
   --pp-card:#ffffff;

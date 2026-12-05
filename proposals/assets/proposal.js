@@ -17,7 +17,6 @@
   if (stage && !reduced && filmOn()) {
     window.ppFilm = true;
     const scenes = Object.fromEntries($$('[data-scene]', stage).map((s) => [s.dataset.scene, s]));
-    const btn = $('[data-film-btn]');
     const qn = $('[data-qn]', stage), qTyped = $('[data-qtyped]', stage), qRest = $('[data-qrest]', stage);
     const track = $('.ppTrackWrap', stage);
     const count = $('[data-count]', stage), of = $('[data-of]', stage);
@@ -46,13 +45,10 @@
       count.textContent = d.finding[0].count;
       of.textContent = total;
       stage.classList.add('isDone');
-      // the control leaves for good: hidden, and an inline display:none that no stylesheet rule can override
-      btn.hidden = true;
-      btn.style.display = 'none';
       stage.dataset.state = 'done';
     };
     // The film ends on the wall clock, not only on its chain of timers. Phone browsers delay or throttle timers
-    // (scrolling, low power, a backgrounded tab), which stretched the film and left the control on screen.
+    // (scrolling, low power, a backgrounded tab), which would stretch the film.
     const LEN = 2600 + qs.reduce((t, q, i) => t + (i === 0 ? FADE + 200 : 450) + q.length * 36 + 1700, 0)
       + FADE + slots.length * 420 + minor.length * 500 + 300;
     const t0 = performance.now();
@@ -64,7 +60,6 @@
     const play = async () => {
       const id = ++run;
       stage.dataset.state = 'playing';
-      btn.hidden = false;
       count.textContent = '0';
       of.textContent = '0';
       try {
@@ -94,7 +89,6 @@
         finish();
       } catch (_) { /* cancelled */ }
     };
-    btn.addEventListener('click', () => { if (stage.dataset.state === 'playing') finish(); });
     play();
   }
 

@@ -32,7 +32,7 @@ const hero = `
 <div class="ppHeadBlock"><h1 id="ppHeroH">${esc(d.page.heroHead)}</h1><span class="ppRule" aria-hidden="true"></span></div>
 <div class="ppHeroAct">
 <p class="ppSentence">${esc(d.page.heroSentence)}</p>
-<div class="ppActs"><a class="ppBtn" href="#standings">See the standings</a><button class="ppGhost" type="button" data-film-btn hidden>Skip the film</button></div>
+<div class="ppActs"><a class="ppBtn" href="#standings">See the standings</a></div>
 </div>
 </div>
 <div class="ppStage isFilm" data-film>
@@ -61,12 +61,12 @@ const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${es
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppStandH">The agents the AI engines name</h2>
-<p>${esc(d.edition.scoreName)} out of ${d.rubric.max}, from the public ${esc(d.edition.name)} scorecard. The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
+<div class="ppHead"><h2 id="ppStandH">The agents the AI engines recommend</h2>
+<p>${esc(d.edition.scoreName)} out of ${d.rubric.max}, from the Open ${esc(d.edition.name)} Scorecard. The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
 <div class="ppTableWrap" data-standings>
 <table class="ppTable">
 <caption class="sr">${esc(d.edition.name)} standings by ${esc(d.edition.scoreName)}, with ${esc(P.name)} added</caption>
-<thead><tr><th scope="col">Agent or team</th><th scope="col"><span class="sr">Score bar</span></th><th scope="col">Score</th></tr></thead>
+<thead><tr><th scope="col">Agent or team</th><th scope="col" class="ppBarHead">Open ${esc(d.edition.name)} Scorecard</th><th scope="col">Score</th></tr></thead>
 <tbody>${others.map(row).join('')}</tbody>
 <tfoot>${row(me)}</tfoot>
 </table>
@@ -87,9 +87,9 @@ const fig = (e) => {
 const evidence = `
 <section class="ppSec ppEv" id="evidence" aria-labelledby="ppEvH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppEvH">Five exhibits from John&rsquo;s public record</h2>
+<div class="ppHead"><h2 id="ppEvH">Five citations from John&rsquo;s public record</h2>
 <p>What an AI engine finds when it reads ${esc(P.first)}&rsquo;s name, and checked by hand.</p></div>
-<ol class="ppExhibits">${d.evidence.map((e, i) => `<li class="ppEx"><span class="ppExN" aria-hidden="true">${i + 1}</span><div class="ppExT"><h3><span class="sr">Exhibit ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppExF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
+<ol class="ppExhibits">${d.evidence.map((e, i) => `<li class="ppEx"><span class="ppExN" aria-hidden="true">${i + 1}</span><div class="ppExT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppExF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
 <p class="ppExMore">${esc(d.evidenceMore)}</p>` : ''}
 </div>
 </section>`;
@@ -113,7 +113,7 @@ const content = !C ? '' : `
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
-<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+<div class="ppBuyerBox"><ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 <p class="ppResult">${esc(C.buyerResult)}</p>
 </div>
 <div class="ppRunsPart">
