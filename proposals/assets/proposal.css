@@ -592,3 +592,7 @@ html:not(.film) .ppStageHead{padding:0 0 var(--s-4);margin-bottom:var(--s-2)}
 /* the red box: one paragraph under its heading */
 .ppSplitText{margin:0;text-align:left;font-weight:400;color:var(--pp-card);max-width:62ch}
 .ppMapScore{font:900 var(--t-md)/1 var(--pp-display);color:var(--pp-card);font-variant-numeric:tabular-nums;text-align:center}
+/* the merged record inspection: the counts on their own line, the blurred grid where the fourth card was */
+.ppHead .ppInspCounts{margin-top:var(--s-3);font-weight:700;color:var(--pp-navy)}
+.ppCite.ppInspRest{display:block}
+.ppInspRest .ppInspLocked{margin-top:0}

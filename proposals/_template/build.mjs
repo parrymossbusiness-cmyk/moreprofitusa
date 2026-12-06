@@ -141,12 +141,11 @@ const research = `
 <section class="ppSec ppEv" id="research" aria-labelledby="ppEvH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
-<p>${esc(Rs.sub)}</p></div>
-<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? `<li class="ppCite ppCiteHeld"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><p class="sr">Citation ${i + 1} is set out in the full audit.</p><div class="ppHeldBars" aria-hidden="true"><i style="--w:${[78, 64][i % 2]}%"></i><i style="--w:${[46, 58][i % 2]}%"></i><i class="isPts" style="--w:${[52, 40][i % 2]}%"></i></div></div><div class="ppCiteF ppHeldBars ppHeldFig" aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<i style="--w:${[92, 70, 84, 60, 76][k]}%"></i>`).join('')}</div></li>` : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}</ol>
-${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>${esc(Rs.inspection.lead)}${countLine ? ` ${esc(countLine)}` : ''}</p>
-<ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
+<p>${esc(Rs.sub)}</p>${countLine ? `
+<p class="ppInspCounts">${esc(countLine)}</p>` : ''}</div>
+<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}${Rs.inspection ? `<li class="ppCite ppInspRest">
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
-<p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></div>` : ''}
+<p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></li>` : ''}</ol>
 ${bookBox}
 </div>
 </section>`;
