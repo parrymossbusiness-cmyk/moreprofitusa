@@ -13,7 +13,8 @@
     "description": "John Solaegui's page of the AI Recommendation Index (ARI), published by More Profit USA: his ARI Score and his public record in the San Francisco release, December 2026.",
     "heroHead": "John Solaegui’s ARI",
     "heroSentence": "His page of the AI Recommendation Index, published by More Profit USA. For the December 2026 release, ChatGPT, Gemini and Perplexity were each asked three buyer questions, cold. John Solaegui was named in none of the nine answers. Neither was the Haven Group, and his site was not cited once.",
-    "tagline": "Trusted by Clients. Recommended by AI."
+    "tagline": "Trusted by Clients. Recommended by AI.",
+    "brandLine": "The AI Recommendation Index, published by More Profit USA"
   },
   "test": {
     "dateLabel": "The December 2026 release",
@@ -230,212 +231,17 @@
     ]
   },
   "fieldMap": {
-    "heading": "The ARI",
-    "sub": "Every named agent, and John, across every factor the index weighs, in the order the factors weigh. From the December 2026 release.",
+    "heading": "Inside The ARI",
+    "sub": "Every named agent and John Solaegui across every factor the index weighs, in the order the factors weigh on December 3, 2026.",
     "legend": {
-      "lit": "Gold: claimed and current",
-      "dim": "Muted: present but thin, dormant, unclaimed, or lapsed",
-      "dark": "None: nothing was found when the public record was audited for this release"
-    },
-    "darkLabel": "None",
-    "channels": [
-      "Google profile",
-      "Google reviews",
-      "Citations",
-      "Third party profiles",
-      "Own site",
-      "YouTube",
-      "Blog",
-      "LinkedIn",
-      "Instagram"
-    ],
-    "rows": [
-      {
-        "name": "Ruth Krishnan",
-        "cells": [
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "dim",
-          "lit"
-        ]
-      },
-      {
-        "name": "Danielle Lazier",
-        "cells": [
-          "lit",
-          "lit",
-          "dim",
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "Bellings Brothers",
-        "cells": [
-          "lit",
-          "lit",
-          "dark",
-          "lit",
-          "lit",
-          "lit",
-          "lit",
-          "dark",
-          "lit"
-        ]
-      },
-      {
-        "name": "Michelle Kim",
-        "cells": [
-          "lit",
-          "lit",
-          "dark",
-          "lit",
-          "lit",
-          "dim",
-          "dark",
-          "lit",
-          "dark"
-        ]
-      },
-      {
-        "name": "Neal Ward",
-        "cells": [
-          "dark",
-          "dark",
-          "dark",
-          "lit",
-          "lit",
-          "dark",
-          "dark",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "Todd Montgomery",
-        "cells": [
-          "dim",
-          "dim",
-          "dim",
-          "lit",
-          "lit",
-          "dark",
-          "dark",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "Gullicksen Group",
-        "cells": [
-          "lit",
-          "lit",
-          "dark",
-          "lit",
-          "lit",
-          "dark",
-          "lit",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "Carrie Goodman",
-        "cells": [
-          "dark",
-          "dark",
-          "dark",
-          "lit",
-          "lit",
-          "dim",
-          "lit",
-          "dark",
-          "lit"
-        ]
-      },
-      {
-        "name": "Calvin Kam",
-        "cells": [
-          "lit",
-          "lit",
-          "dark",
-          "lit",
-          "lit",
-          "dark",
-          "dark",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "Janet Feinberg Schindler",
-        "cells": [
-          "dark",
-          "dark",
-          "dark",
-          "lit",
-          "lit",
-          "dark",
-          "dark",
-          "dark",
-          "dark"
-        ]
-      },
-      {
-        "name": "John Solaegui",
-        "prospect": true,
-        "cells": [
-          "dark",
-          "dark",
-          "dark",
-          "dim",
-          "dim",
-          "dim",
-          "lit",
-          "dim",
-          "lit"
-        ],
-        "bright": 8,
-        "brightNote": "44,691"
-      }
-    ],
-    "dispute": "Any agent can dispute a cell: write to",
-    "points": [
-      {
-        "span": 2,
-        "pts": 20
-      },
-      {
-        "span": 2,
-        "pts": 15
-      },
-      {
-        "span": 1,
-        "pts": 15
-      },
-      {
-        "span": 1,
-        "pts": 5
-      },
-      {
-        "span": 3,
-        "pts": null
-      }
-    ],
-    "disputeEmail": "parry@moreprofitusa.com"
+      "lit": "Gold: the factor’s full points",
+      "dim": "Hatched: part of the points",
+      "dark": "Dark: no points"
+    }
   },
   "standingsHead": {
     "heading": "The current ARI release for San Francisco",
-    "sub": "ARI Score out of 100, on the corrected scorecard, for every agent the engines named."
+    "sub": "The ARI Score out of 100, on the December 2026 release Scorecard, for every agent the engines named."
   },
   "whiteGlove": {
     "heading": "The White Glove Recommendation Service",
@@ -490,23 +296,31 @@
     "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers, and named when customers ask search who to hire. He is not new to this, he is true to this. Now he is doing the same work for professionals."
   },
   "research": {
-    "heading": "The research: five citations from John’s public record",
+    "heading": "John Solaegui’s ARI and next steps",
     "sub": "What an AI engine finds when it reads his name, checked by hand, in the order the scorecard weighs it.",
-    "rest": [
-      {
-        "k": "His own site",
-        "v": "Read as present but thin. 0 of 15 points."
-      },
-      {
-        "k": "Google top results",
-        "v": "Not found for the same three buyer questions. 0 of 10 points."
-      },
-      {
-        "k": "Named by the engines",
-        "v": "Earned in the answers themselves. 0 of 35 points."
-      }
-    ],
-    "restHead": "The rest of the scorecard"
+    "inspection": {
+      "heading": "The 20 point record inspection",
+      "lead": "The citations above come from this inspection. 4 points are in good shape and 16 need attention.",
+      "items": [
+        {
+          "k": "Google Business Profile, claimed and complete",
+          "v": "Needs attention",
+          "ref": "Citation 1"
+        },
+        {
+          "k": "Google reviews behind his name",
+          "v": "Needs attention",
+          "ref": "Citation 2"
+        },
+        {
+          "k": "Birdeye listing, claimed and correct",
+          "v": "Needs attention",
+          "ref": "Citation 3"
+        }
+      ],
+      "total": 20,
+      "lockedLine": "Points 4 to 20 are set out in full in the audit."
+    }
   },
   "solutions": {
     "heading": "Solutions",

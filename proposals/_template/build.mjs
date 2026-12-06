@@ -35,13 +35,8 @@ const cards = others.map((r) => `<li class="ppCard"><b>${esc(r.name)}</b></li>`)
 const hero = `
 <section class="ppHero" id="film" aria-labelledby="ppHeroH">
 <div class="wrap ppHeroIn">
-<div class="ppHeroTop">
-<div class="ppHeadBlock"><h1 id="ppHeroH">${esc(d.page.heroHead)}</h1><span class="ppRule" aria-hidden="true"></span></div>
-<div class="ppHeroAct">
-<p class="ppSentence">${esc(d.page.heroSentence)}</p>
-<div class="ppActs"><a class="ppBtn" href="#standings">See the standings</a></div>
-</div>
-</div>
+<h1 id="ppHeroH" class="sr">${esc(d.page.heroHead)}</h1>
+<div class="ppBrand"><span class="ppAriMark" aria-hidden="true">ARI</span><p class="ppBrandLine">${esc(d.page.brandLine)}</p></div>
 <div class="ppReel">
 <div class="ppStage isFilm" data-film tabindex="-1">
 <p class="sr">A short film of the test: the three buyer questions, asked on ${esc(list(engines))}, and the ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][N] ?? N} answers counted.</p>
@@ -70,7 +65,7 @@ const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppStandH">${esc(d.standingsHead.heading)}</h2>
-<p>${esc(d.standingsHead.sub)} The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
+<p>${esc(d.standingsHead.sub)}</p></div>
 <figure class="ariFig" data-ari-chart data-ari-replaces="#ppStandTable" data-ari-label="ARI Score out of ${d.rubric.max}, ${esc(d.edition.release)}">
 <div class="ariPlot" aria-hidden="true"></div>
 <script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name, score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })) }).replace(/</g, '\\u003c')}</script>
@@ -127,7 +122,10 @@ const research = `
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p></div>
 <ol class="ppCites">${d.evidence.map((e, i) => `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`).join('')}</ol>
-${Rs.rest ? `<div class="ppRest"><h3>${esc(Rs.restHead)}</h3><dl class="ppDl">${Rs.rest.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl></div>` : ''}
+${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>${esc(Rs.inspection.lead)}</p>
+<ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
+<ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
+<p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></div>` : ''}
 ${distribution}
 </div>
 </section>`;
@@ -144,41 +142,28 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 </div></div>`).join('\n')}
 </section>`;
 
-// ---------- 3d. Field map ----------
+// ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
-const stateWord = { lit: 'Lit', dim: 'Dim', dark: 'Dark' };
-// Platform marks for the field map header, drawn inline so they need no request. Colours come from tokens.css.
-const gMark = '<svg class="ppMark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="mkGr" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path class="mkGb" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path class="mkGy" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path class="mkGg" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
-const marks = {
-  'Google profile': { svg: gMark, sr: 'Google ', word: 'profile' },
-  'Google reviews': { svg: gMark, sr: 'Google ', word: 'reviews' },
-  YouTube: { svg: '<svg class="ppMark" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><path class="mkYt" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path class="mkW" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg>', word: 'YouTube' },
-  LinkedIn: { svg: '<svg class="ppMark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="mkLi" width="24" height="24" rx="3"/><path class="mkW" d="M7.1 9.6H4.4V19h2.7V9.6zM5.75 5a1.56 1.56 0 1 0 0 3.12A1.56 1.56 0 0 0 5.75 5zM19.6 13.8c0-2.53-.54-4.47-3.5-4.47-1.42 0-2.37.78-2.76 1.52h-.04V9.6h-2.6V19h2.7v-4.65c0-1.23.23-2.42 1.75-2.42 1.5 0 1.52 1.4 1.52 2.5V19h2.7z"/></svg>', word: 'LinkedIn' },
-  Instagram: { svg: '<svg class="ppMark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ppIgGrad" cx=".28" cy="1.05" r="1.25"><stop offset="0" class="mkIg1"/><stop offset=".25" class="mkIg2"/><stop offset=".55" class="mkIg3"/><stop offset=".8" class="mkIg4"/><stop offset="1" class="mkIg5"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ppIgGrad)"/><rect class="mkLine" x="5" y="5" width="14" height="14" rx="4"/><circle class="mkLine" cx="12" cy="12" r="3.3"/><circle class="mkW" cx="16.4" cy="7.6" r="1.05"/></svg>', word: 'Instagram' },
-};
-const chanHead = (c) => {
-  const m = marks[c];
-  // Every header has the same two slots, a mark and a label, so all labels share one baseline.
-  if (!m) return `<th scope="col"><span class="ppMarkIn"><span class="ppMarkSlot" aria-hidden="true"></span><span class="ppMarkWord">${esc(c)}</span></span></th>`;
-  return `<th scope="col" class="ppMarkHead"><span class="ppMarkIn"><span class="ppMarkSlot">${m.svg}</span><span class="ppMarkWord">${m.sr ? `<span class="sr">${m.sr}</span>` : ''}${esc(m.word)}</span></span></th>`;
-};
+const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by the engines', google: 'Google profile and Google reviews', citations: 'Citations', flagship: 'Flagship site', top: 'Google top results', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'the engines'], google: ['Google profile and', 'Google reviews'], citations: ['Citations'], flagship: ['Flagship site'], top: ['Google top', 'results'], youtube: ['YouTube'] }[c.id], max: c.max }));
+const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => a.points[c.id]) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => d.current[c.id]) }];
+const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppMapH">${esc(M.heading)}</h2><p>${esc(M.sub)}</p></div>
 <ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>
-<div class="ppMapWrap" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
+<figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.heading)}">
+<div class="ariMapHost"></div>
+<script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows }).replace(/</g, '\\u003c')}</script>
+</figure>
+<div class="ppMapWrap" id="ppMapTable" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
-<colgroup><col class="ppColName">${M.channels.map(() => '<col>').join('')}</colgroup>
-<thead>${M.points ? `<tr class="ppPtsRow"><td class="ppPtsCorner"></td>${M.points.map((g) => g.pts ? `<th scope="colgroup" colspan="${g.span}"><span>${g.pts} points</span></th>` : `<td colspan="${g.span}"></td>`).join('')}</tr>` : ''}<tr><th scope="col">Agent or team</th>${M.channels.map(chanHead).join('')}</tr></thead>
-<tbody>${M.rows.map((r) => `${r.prospect ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${M.channels.length + 1}"></td></tr>` : ''}<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? `<span class="ppMapTeam">${esc(P.teamLine)}</span>` : ''}</th>${r.cells.map((c, ci) => {
-    const bright = r.bright === ci;
-    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b><small>followers</small>` : c === 'dark' && M.darkLabel ? `<span>${esc(M.darkLabel)}</span>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
-  }).join('')}</tr>`).join('')}</tbody>
+<colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
+<thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span><span class="ppMapPts">${c.max} points</span></th>`).join('')}</tr></thead>
+<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${cellState(v, mapCols[i].max)}"><span>${v}</span></i><span class="sr"> of ${mapCols[i].max} points</span></td>`).join('')}</tr>`).join('')}</tbody>
 </table>
-</div>${M.dispute && M.disputeEmail ? `
-<p class="ppMapNote">${esc(M.dispute)} <a href="mailto:${esc(M.disputeEmail)}">${esc(M.disputeEmail)}</a>.</p>` : ''}
+</div>
 </div>
 </section>`;
 

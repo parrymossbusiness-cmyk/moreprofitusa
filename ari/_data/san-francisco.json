@@ -545,9 +545,23 @@
     "outsideField": {
       "engine": "Perplexity",
       "run": "2026-12-05",
-      "surfaced": "several teams outside the current field",
-      "names": [],
-      "namesPending": "The names were not supplied with the recorded facts; add them here from the December 5 panel record."
+      "surfaced": "outside teams named by Perplexity on the core questions",
+      "names": [
+        "Gregg Lynn",
+        "Marcus Lee",
+        "the Netanel Group",
+        "the Bay Area Modern Team",
+        "the Polly Watts Team",
+        "the Barbagelata Team",
+        "the Alexander Team",
+        "the Holly Phan Team",
+        "the Mary Macpherson Team",
+        "the Bay Area Broker Team",
+        "the Tatyana Tate Team",
+        "the Liza Katsnelson Team",
+        "The SF Team",
+        "Kinoko Real Estate"
+      ]
     }
   }
 }

@@ -7,6 +7,7 @@
 /* Hallmark · dismissed F20 · the tally spans both rows of the static stage, so no item sits alone */
 /* Hallmark · dismissed F25 · the field map pins its name column (sticky), by request, and the platform columns scroll sideways under it */
 /* Hallmark · waive 24b · a negative right margin on .ppMapWrap equal to the site gutter · the record grid bleeds to the screen edge by exactly the site gutter, so the swiped channels run off the edge on phones */
+/* Hallmark · waive 79 · the names ticker under the film fades in after the first question · the space under the private screening of the record is held for the names ticker, which arrives with the film */
 /* Hallmark · dismissed 42 · the nav and footer are the live site's own chrome, reused by request so the page matches the site */
 
 html,body{overflow-x:clip}
@@ -499,3 +500,38 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppTally,.js.film .isFilm .ppScene.ppTally{gap:var(--s-3)}
 }
 .foot a:focus-visible{outline-color:var(--pp-gold)}
+
+/* ---------- hero: the ARI mark and one line, the film fixed to the top of the hero box, its first frame painted at once ---------- */
+.ppHero{padding:var(--s-5) 0 var(--s-6)}
+.ppHeroIn{gap:var(--s-4)}
+.ppBrand{display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap}
+.ppAriMark{flex:none;font:900 72px/.8 var(--pp-display);color:transparent;-webkit-text-stroke:2px var(--pp-gold);letter-spacing:-.04em}
+.ppBrandLine{margin:0;font:700 var(--t-md)/1.3 var(--pp-display);color:var(--pp-card);max-width:60ch}
+@media (min-width:641px){.js.film .ppStage.isFilm{height:clamp(300px,calc(100svh - 66px - 220px),420px)}}
+.js.film .isFilm .ppScene{justify-content:flex-start}
+.js.film .isFilm .ppScene.ppTally{align-content:start}
+.ppSlateLine{animation:none}
+@media (max-width:640px){
+  .ppHero{padding:var(--s-3) 0 var(--s-5)}
+  .ppBrand{gap:var(--s-3);flex-wrap:nowrap}
+  .ppAriMark{font-size:48px;-webkit-text-stroke-width:1.5px}
+  .ppBrandLine{font-size:var(--t-sm)}
+}
+
+/* ---------- the 20 point record inspection: 1 to 3 readable, 4 to 20 blurred ---------- */
+.ppInsp{margin-top:var(--s-8);border-top:3px solid var(--pp-navy);padding-top:var(--s-5)}
+.ppInsp h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);margin:0 0 var(--s-2)}
+.ppInsp > p{margin:0 0 var(--s-4);color:var(--pp-soft);max-width:var(--pp-measure)}
+.ppInspList{margin:0;padding:0;list-style:none;counter-reset:ins var(--start,0);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--pp-col)}
+.ppInspList li{counter-increment:ins;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px var(--s-3);align-items:baseline;padding:var(--s-2) 0;border-bottom:1px solid var(--pp-line);font-size:var(--t-sm)}
+.ppInspList li::before{content:counter(ins);font:800 var(--t-sm)/1 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
+.ppInspK{font-weight:700;color:var(--pp-navy)}
+.ppInspV{font-weight:800;color:var(--pp-red)}
+.ppInspR{grid-column:2;color:var(--pp-soft);font-size:var(--t-xs)}
+.ppInspList:not(.ppInspLocked){grid-template-columns:minmax(0,1fr)}
+.ppInspLocked{--start:3;margin-top:var(--s-1);filter:blur(4px);opacity:.6;user-select:none;pointer-events:none}
+.ppInspLocked li{grid-template-columns:32px minmax(0,1fr) auto;align-items:center}
+.ppInspLocked i{display:block;height:10px;width:var(--w);background:var(--pp-soft);border-radius:2px}
+.ppInspLocked i + i{justify-self:end;width:56px;background:var(--pp-red)}
+.ppInspNote{margin:var(--s-4) 0 0;font:800 var(--t-base)/1.35 var(--pp-display);color:var(--pp-navy)}
+@media (max-width:640px){.ppInspList{grid-template-columns:minmax(0,1fr)}.ppInspList li{grid-template-columns:28px minmax(0,1fr)}.ppInspV{grid-column:2}.ppInspLocked i + i{justify-self:start}}

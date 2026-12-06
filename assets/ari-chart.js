@@ -100,6 +100,103 @@
   };
   document.querySelectorAll('[data-ari-chart]').forEach(draw);
 
+  // ---------- Inside The ARI: every agent's points on every factor, as a drawn matrix ----------
+  // Names sit in their own SVG, frozen at the left edge; the factor columns scroll sideways under them on phones.
+  const NS = 'http://www.w3.org/2000/svg';
+  const drawMap = (fig) => {
+    const src = fig.querySelector('script[type="application/json"]');
+    const host = fig.querySelector('.ariMapHost');
+    if (!src || !host) return;
+    const data = JSON.parse(src.textContent);
+    const cols = data.cols;
+    const field = data.rows.filter((r) => !r.me), mine = data.rows.filter((r) => r.me);
+    host.innerHTML = '';
+    const scroll = document.createElement('div');
+    scroll.className = 'ariMapScroll';
+    scroll.tabIndex = 0;
+    scroll.setAttribute('role', 'region');
+    scroll.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}, scrolls sideways on small screens`);
+    const row = document.createElement('div');
+    row.className = 'ariMapRow';
+    scroll.appendChild(row);
+    host.appendChild(scroll);
+    const names = d3.select(row).append('svg').attr('class', 'ariMapNames').attr('aria-hidden', 'true').attr('focusable', 'false');
+    const grid = d3.select(row).append('svg').attr('class', 'ariMapCells').attr('aria-hidden', 'true').attr('focusable', 'false');
+    const hatchId = `ariHatch${Math.random().toString(36).slice(2, 7)}`;
+    const render = () => {
+      const W = Math.round(host.clientWidth);
+      if (!W) return;
+      const narrow = W < 640;
+      const nameW = narrow ? 128 : Math.min(260, Math.round(W * 0.23));
+      const colW = narrow ? 104 : Math.max(96, Math.floor((W - nameW) / cols.length));
+      const headH = narrow ? 92 : 84, rowH = narrow ? 54 : 52, gap = mine.length ? 26 : 0, pad = 3;
+      const rows = [...field.map((r, i) => ({ ...r, y: headH + i * rowH })), ...mine.map((r, i) => ({ ...r, y: headH + (field.length + i) * rowH + gap }))];
+      const H = headH + data.rows.length * rowH + gap + 4;
+      const gridW = colW * cols.length;
+      names.attr('width', nameW).attr('height', H).attr('viewBox', `0 0 ${nameW} ${H}`);
+      grid.attr('width', gridW).attr('height', H).attr('viewBox', `0 0 ${gridW} ${H}`);
+
+      // the frozen name column carries the section's own ground, so the cells pass under it cleanly
+      names.selectAll('rect.ariMapNameBg').data([0]).join('rect').attr('class', 'ariMapNameBg').attr('width', nameW).attr('height', H);
+      names.selectAll('text.ariMapCorner').data([0]).join('text').attr('class', 'ariMapCorner').attr('x', 0).attr('y', headH - 14).text('Agent or team');
+      const ng = names.selectAll('g.ariMapName').data(rows, (r) => r.name).join('g').attr('class', (r) => `ariMapName${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
+      ng.selectAll('text.ariMapNm').data((r) => {
+        // long names wrap to two lines inside the frozen column
+        const words = r.name.split(' ');
+        const lim = narrow ? 14 : 26;
+        const lines = [];
+        words.forEach((w) => { const l = lines[lines.length - 1]; if (l && (l + ' ' + w).length <= lim) lines[lines.length - 1] = `${l} ${w}`; else lines.push(w); });
+        return lines.slice(0, 2).map((t, i, all) => ({ t, i, n: all.length, sub: !!r.sub }));
+      }).join('text').attr('class', 'ariMapNm').attr('x', 0)
+        .attr('y', (l) => rowH / 2 + 5 + (l.i - (l.n - 1) / 2) * 16 - (l.sub ? 8 : 0)).text((l) => l.t);
+      ng.selectAll('text.ariMapSub').data((r) => (r.sub ? [r] : [])).join('text').attr('class', 'ariMapSub').attr('x', 0).attr('y', rowH / 2 + 14).text((r) => r.sub);
+
+      // defs: the hatch for part of the points
+      const defs = grid.selectAll('defs').data([0]).join('defs');
+      defs.selectAll('pattern').data([0]).join('pattern').attr('id', hatchId).attr('width', 8).attr('height', 8)
+        .attr('patternUnits', 'userSpaceOnUse').attr('patternTransform', 'rotate(45)')
+        .selectAll('rect').data([0]).join('rect').attr('class', 'ariMapHatch').attr('width', 2).attr('height', 8);
+
+      // header: the factor, then its points, in scorecard order; the points total 100
+      const hg = grid.selectAll('g.ariMapHead').data(cols).join('g').attr('class', 'ariMapHead').attr('transform', (c, i) => `translate(${i * colW},0)`);
+      hg.selectAll('text.ariMapPts').data((c) => [c]).join('text').attr('class', 'ariMapPts').attr('x', colW / 2).attr('y', 16).attr('text-anchor', 'middle').text((c) => `${c.max} points`);
+      hg.selectAll('line.ariMapPtsRule').data((c) => [c]).join('line').attr('class', 'ariMapPtsRule').attr('x1', pad + 4).attr('x2', colW - pad - 4).attr('y1', 25).attr('y2', 25);
+      hg.selectAll('text.ariMapCol').data((c) => c.lines.map((t, i) => ({ t, i, n: c.lines.length }))).join('text').attr('class', 'ariMapCol')
+        .attr('x', colW / 2).attr('text-anchor', 'middle').attr('y', (l) => headH - 14 - (l.n - 1 - l.i) * 15).text((l) => l.t);
+
+      // the rule that sets John's row apart
+      [names, grid].forEach((svg, k) => svg.selectAll('line.ariMapSep').data(mine.length ? [0] : []).join('line').attr('class', 'ariMapSep')
+        .attr('x1', 0).attr('x2', k ? gridW : nameW).attr('y1', headH + field.length * rowH + gap / 2).attr('y2', headH + field.length * rowH + gap / 2));
+
+      const state = (v, max) => (v === max ? 'isLit' : v > 0 ? 'isDim' : 'isDark');
+      const rg = grid.selectAll('g.ariMapRowG').data(rows, (r) => r.name).join('g').attr('class', (r) => `ariMapRowG${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
+      const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i }))).join('g')
+        .attr('class', (c) => `ariMapCell ${state(c.v, c.max)}`).attr('transform', (c) => `translate(${c.i * colW},0)`);
+      cg.selectAll('rect.ariMapBox').data((c) => [c]).join('rect').attr('class', 'ariMapBox')
+        .attr('x', pad).attr('y', pad).attr('width', colW - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
+        .style('fill', (c) => (c.v > 0 && c.v < c.max ? `url(#${hatchId})` : null));
+      cg.selectAll('text.ariMapV').data((c) => [c]).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => c.v);
+
+      fig.classList.add('isDrawn');
+    };
+    render();
+    const edge = () => scroll.classList.toggle('isScrolled', scroll.scrollLeft > 2);
+    scroll.addEventListener('scroll', edge, { passive: true });
+    const rep = fig.dataset.ariReplaces && document.querySelector(fig.dataset.ariReplaces);
+    if (rep) {
+      // the table is the no-script source; once drawn, the matrix carries one label with every row's points
+      rep.hidden = true;
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].label} ${v} of ${cols[i].max}`).join(', ')}`).join('; ')}.`);
+    }
+    if (document.fonts) document.fonts.ready.then(render);
+    if ('ResizeObserver' in window) {
+      let last = 0;
+      new ResizeObserver(() => { const w = Math.round(host.clientWidth); if (w !== last) { last = w; render(); } }).observe(host);
+    } else window.addEventListener('resize', render);
+  };
+  document.querySelectorAll('[data-ari-map]').forEach(drawMap);
+
   // share controls: copy the link, post to X, LinkedIn and Facebook
   document.querySelectorAll('[data-ari-share]').forEach((box) => {
     const url = box.dataset.url || location.href.split('#')[0];
