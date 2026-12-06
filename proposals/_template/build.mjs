@@ -207,7 +207,8 @@ const bookEnd = !S ? '' : `
 
 // ---------- 5b. White Glove Recommendation Service ----------
 const W = d.whiteGlove;
-const glove = !W ? '' : `
+// the section can be left off a page (show: false) while its stored inspection record still feeds the counts elsewhere
+const glove = !W || W.show === false ? '' : `
 <section class="ppSec ppGlove" id="white-glove" aria-labelledby="ppGloveH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppGloveH">${esc(W.heading)}</h2><p>${esc(W.inspection.lead)}</p></div>
