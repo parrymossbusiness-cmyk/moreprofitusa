@@ -125,7 +125,7 @@ const stands = !St ? '' : `
 <div class="ppRunsPart">
 <div class="ppSplit">
 <div class="ppSplitOn"><h3>${esc(C.runs.label)}</h3><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
-<div class="ppSplitOff"><h3>Where almost nothing runs</h3><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
+<div class="ppSplitOff"><h3>Where almost nothing runs</h3>${Array.isArray(C.missing) ? `<dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl>` : `<p class="ppSplitText">${esc(C.missing)}</p>`}</div>
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
