@@ -6,6 +6,7 @@
 /* Hallmark · waive 49b · footer sitemap links wrap at narrow widths · the site's own footer, reused unchanged so the page matches the site */
 /* Hallmark · dismissed F20 · the tally spans both rows of the static stage, so no item sits alone */
 /* Hallmark · dismissed F25 · the field map pins its name column (sticky), by request, and the platform columns scroll sideways under it */
+/* Hallmark · waive 24b · a negative right margin on .ppMapWrap equal to the site gutter · the record grid bleeds to the screen edge by exactly the site gutter, so the swiped channels run off the edge on phones */
 /* Hallmark · dismissed 42 · the nav and footer are the live site's own chrome, reused by request so the page matches the site */
 
 html,body{overflow-x:clip}
@@ -14,7 +15,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .pp h1,.pp h2,.pp h3{overflow-wrap:break-word;min-width:0;text-wrap:balance}
 .pp p{text-wrap:pretty}
 .pp a:focus-visible,.pp button:focus-visible,.pp input:focus-visible+span,.pp [tabindex="0"]:focus-visible{outline:3px solid var(--pp-navy);outline-offset:3px}
-.ppHero a:focus-visible,.ppHero button:focus-visible,.ppClose a:focus-visible,.ppBoard :focus-visible,.ppMap [tabindex="0"]:focus-visible,.ppSkip:focus-visible{outline-color:var(--pp-gold)}
+.ppHero a:focus-visible,.ppHero button:focus-visible,.ppClose a:focus-visible,.ppBoard :focus-visible,.ppMap [tabindex="0"]:focus-visible,.ppMap a:focus-visible,.ppSkip:focus-visible{outline-color:var(--pp-gold)}
 .ppSeg label:has(input:focus-visible),.ppCheck:has(input:focus-visible){outline:3px solid var(--pp-navy);outline-offset:2px;border-radius:var(--r-ctl)}
 .ppSkip{position:absolute;left:var(--s-3);top:-60px;z-index:50;background:var(--pp-navy);color:var(--pp-on-navy);padding:var(--s-3) var(--s-4);border-radius:var(--r-ctl);font-weight:700}
 .ppSkip:focus-visible{top:var(--s-3)}
