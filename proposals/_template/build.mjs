@@ -5,14 +5,17 @@
 // (ari/_data/san-francisco.json, scored by ari/_tools/release.mjs), the same source the scorecard guide is written from.
 // The page is rendered to static HTML (readable with scripting off), and the same JSON is embedded for the film,
 // and the countdown.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rubric as R, standings as field } from '../../ari/_tools/release.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = resolve(process.argv[2] || '.');
-const d = JSON.parse(readFileSync(join(dir, 'prospect.json'), 'utf8'));
+// A page's data can live outside the published site: _private/<page path>/prospect.json is read first.
+// _private/ is in .gitignore, so it is never committed and GitHub Pages never serves it.
+const privateData = join(here, '..', '..', '_private', relative(join(here, '..', '..'), dir), 'prospect.json');
+const d = JSON.parse(readFileSync(existsSync(privateData) ? privateData : join(dir, 'prospect.json'), 'utf8'));
 const tpl = readFileSync(join(here, 'template.html'), 'utf8');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

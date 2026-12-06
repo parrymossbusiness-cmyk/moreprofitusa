@@ -1,1 +1,4 @@
 .wrangler/
+
+# page data kept out of the published site (read by proposals/_template/build.mjs)
+_private/
