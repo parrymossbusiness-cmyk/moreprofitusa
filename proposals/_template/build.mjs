@@ -160,8 +160,9 @@ const marks = {
 };
 const chanHead = (c) => {
   const m = marks[c];
-  if (!m) return `<th scope="col"><span>${esc(c)}</span></th>`;
-  return `<th scope="col" class="ppMarkHead"><span class="ppMarkIn">${m.svg}<span class="ppMarkWord">${m.sr ? `<span class="sr">${m.sr}</span>` : ''}${esc(m.word)}</span></span></th>`;
+  // Every header has the same two slots, a mark and a label, so all labels share one baseline.
+  if (!m) return `<th scope="col"><span class="ppMarkIn"><span class="ppMarkSlot" aria-hidden="true"></span><span class="ppMarkWord">${esc(c)}</span></span></th>`;
+  return `<th scope="col" class="ppMarkHead"><span class="ppMarkIn"><span class="ppMarkSlot">${m.svg}</span><span class="ppMarkWord">${m.sr ? `<span class="sr">${m.sr}</span>` : ''}${esc(m.word)}</span></span></th>`;
 };
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
@@ -172,12 +173,13 @@ const map = !M ? '' : `
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
 <thead><tr><th scope="col">Agent or team</th>${M.channels.map(chanHead).join('')}</tr></thead>
-<tbody>${M.rows.map((r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}</th>${r.cells.map((c, ci) => {
+<tbody>${M.rows.map((r) => `${r.prospect ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${M.channels.length + 1}"></td></tr>` : ''}<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? `<span class="ppMapTeam">${esc(P.teamLine)}</span>` : ''}</th>${r.cells.map((c, ci) => {
     const bright = r.bright === ci;
-    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b>` : c === 'dark' && M.darkLabel ? `<span>${esc(M.darkLabel)}</span>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
+    return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b><small>followers</small>` : c === 'dark' && M.darkLabel ? `<span>${esc(M.darkLabel)}</span>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
   }).join('')}</tr>`).join('')}</tbody>
 </table>
-</div>
+</div>${M.dispute && d.record?.email ? `
+<p class="ppMapNote">${esc(M.dispute)} <a href="mailto:${esc(d.record.email)}">${esc(d.record.email)}</a>.</p>` : ''}
 </div>
 </section>`;
 

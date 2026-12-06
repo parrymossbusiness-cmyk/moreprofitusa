@@ -228,11 +228,11 @@
     "heading": "The field map",
     "sub": "Every named agent, and John, across nine channels, from the Edition 1 audit.",
     "legend": {
-      "lit": "Lit: claimed and current",
-      "dim": "Dim: present but thin, dormant, unclaimed, or lapsed",
-      "dark": "Dark: not found, or not recorded in the audit"
+      "lit": "Gold: claimed and current",
+      "dim": "Muted: present but thin, dormant, unclaimed, or lapsed",
+      "dark": "None: nothing was found when the public record was audited for this release"
     },
-    "darkLabel": "Not found",
+    "darkLabel": "None",
     "channels": [
       "Own site",
       "Portal",
@@ -402,7 +402,8 @@
         "bright": 6,
         "brightNote": "44,691"
       }
-    ]
+    ],
+    "dispute": "Any agent can dispute a cell: write to"
   },
   "luxury": {
     "heading": "The luxury question",

@@ -136,6 +136,15 @@
     play();
   }
 
+  // ---------- 3. field map ----------
+  // The frozen name column fades its right edge only once the channels have been swiped under it.
+  const mapWrap = $('.ppMapWrap');
+  if (mapWrap) {
+    const edge = () => mapWrap.classList.toggle('isScrolled', mapWrap.scrollLeft > 2);
+    mapWrap.addEventListener('scroll', edge, { passive: true });
+    edge();
+  }
+
   // ---------- 4. simulator ----------
   const form = $('[data-sim]');
   if (form) {
