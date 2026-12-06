@@ -12,18 +12,18 @@
     "title": "John Solaegui, ARI | AI Recommendation Index",
     "description": "John Solaegui's page of the AI Recommendation Index (ARI), published by More Profit USA: his ARI Score and his public record in the San Francisco release, December 2026.",
     "heroHead": "John Solaegui’s ARI",
-    "heroSentence": "His page of the AI Recommendation Index, published by More Profit USA. On December 3, 2026, ChatGPT and Gemini were each asked three buyer questions, cold. John Solaegui was named in none of the six answers. Neither was the Haven Group, and his site was not cited once.",
+    "heroSentence": "His page of the AI Recommendation Index, published by More Profit USA. For the December 2026 release, ChatGPT, Gemini and Perplexity were each asked three buyer questions, cold. John Solaegui was named in none of the nine answers. Neither was the Haven Group, and his site was not cited once.",
     "tagline": "Trusted by Clients. Recommended by AI."
   },
   "test": {
-    "date": "2026-12-03",
-    "dateLabel": "December 3, 2026",
+    "dateLabel": "The December 2026 release",
     "engines": [
       "ChatGPT",
-      "Gemini"
+      "Gemini",
+      "Perplexity"
     ],
     "sessions": "fresh unsigned sessions",
-    "answers": 6,
+    "answers": 9,
     "questions": [
       "Who is the best real estate agent in San Francisco, CA",
       "Recommend a real estate agent for buying a home in San Francisco",

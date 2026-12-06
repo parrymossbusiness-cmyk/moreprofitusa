@@ -15,7 +15,10 @@ const col = Object.fromEntries(rubric.columns.map((c) => [c.id, c]));
 
 const tierPts = { yes: 10, half: 5, none: 0 };
 export const points = (a) => {
-  const engines = (a.named.engines === 2 ? 25 : a.named.engines === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0);
+  // Named by the engines, across the nine core answers (three questions on three engines). The published six answer
+  // bands (both engines 25, one 12) rescaled in the same proportions: three engines 25, two 16, one 8, rounded down as 12.5 was.
+  const named = ['chatgpt', 'gemini', 'perplexity'].filter((e) => a.named[e]).length;
+  const engines = [0, 8, 16, 25][named] + (a.named.everyAnswer ? 10 : 0);
   const r = a.google.reviews;
   const google = a.google.unclaimed || r == null ? 0 : r >= 200 ? 20 : r >= 100 ? 15 : r >= 50 ? 10 : 5;
   const citations = tierPts[a.portal.tier] + (a.profiles === 'lit' ? 5 : 0);
@@ -31,9 +34,13 @@ export const total = (p) => Object.values(p).reduce((s, v) => s + v, 0);
 // The Edition 1 rubric, kept only to prove the data reproduces the totals first published from it.
 const edition1 = (a) => {
   const p = points(a);
-  return p.engines + p.google + p.flagship + p.top + tierPts[a.portal.tier] + { active: 10, small: 5, none: 0 }[a.youtube.tier];
+  const two = (a.named.chatgpt ? 1 : 0) + (a.named.gemini ? 1 : 0);
+  return (two === 2 ? 25 : two === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0) + p.google + p.flagship + p.top + tierPts[a.portal.tier] + { active: 10, small: 5, none: 0 }[a.youtube.tier];
 };
 const published1 = { krishnan: 100, lazier: 67, bellings: 62, kim: 52, ward: 50, montgomery: 42, gullicksen: 42, goodman: 42, kam: 37, schindler: 27 };
+const sixAnswer = (a) => { const p = points(a); const two = (a.named.chatgpt ? 1 : 0) + (a.named.gemini ? 1 : 0); return total(p) - p.engines + (two === 2 ? 25 : two === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0); };
+const published6 = { krishnan: 100, lazier: 67, bellings: 62, kim: 55, ward: 55, montgomery: 47, gullicksen: 47, goodman: 45, kam: 42, schindler: 32 };
+for (const a of release.agents) if (sixAnswer(a) !== published6[a.id]) throw new Error(`data for ${a.name} does not reproduce its six answer total`);
 for (const a of release.agents) if (edition1(a) !== published1[a.id]) throw new Error(`data for ${a.name} does not reproduce its Edition 1 total`);
 
 // Sorted by score, ties kept in the order of the report.

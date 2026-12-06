@@ -26,6 +26,7 @@ const others = d.standings.filter((r) => !r.prospect);
 const me = d.standings.find((r) => r.prospect);
 const N = d.test.answers;
 const engines = d.test.engines;
+const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
 
 // ---------- 1. Hero film ----------
@@ -43,10 +44,10 @@ const hero = `
 </div>
 <div class="ppReel">
 <div class="ppStage isFilm" data-film tabindex="-1">
-<p class="sr">A short film of the test: the three buyer questions, asked on ${esc(engines.join(' and '))}, and the six answers counted.</p>
+<p class="sr">A short film of the test: the three buyer questions, asked on ${esc(list(engines))}, and the ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][N] ?? N} answers counted.</p>
 <div class="ppScene ppSlate on" data-scene="slate" aria-hidden="true">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
-<p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(engines.join(' and '))}.</p>
+<p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.</p>
 </div>
 <div class="ppScene ppAsk" data-scene="ask" aria-hidden="true">
 <div class="ppPrompt"><span class="ppPromptN" data-qn>Question 1 of 3</span><p class="ppPromptQ"><span data-qtyped></span><i class="ppCaret"></i><span class="ppQRest" data-qrest>${esc(d.test.questions[0])}</span></p></div>
