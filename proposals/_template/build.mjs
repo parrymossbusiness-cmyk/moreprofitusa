@@ -277,6 +277,8 @@ const html = tpl
   .replace('{{DESCRIPTION}}', esc(d.page.description))
   .replaceAll('{{VERSION}}', version)
   .replace('{{BODY}}', () => body)
-  .replace('{{DATA}}', () => JSON.stringify({ test: d.test, finding: d.finding }).replace(/</g, '\\u003c'));
+  .replace('{{DATA}}', () => JSON.stringify({ test: d.test, finding: d.finding }).replace(/</g, '\\u003c'))
+  // footer.region: false leaves the template's service-area line off this page; the email line stays
+  .replace('<br>More Profit USA serves clients in Northern California.', () => (d.footer?.region === false ? '' : '<br>More Profit USA serves clients in Northern California.'));
 writeFileSync(join(dir, 'index.html'), html);
 console.log(`wrote ${join(dir, 'index.html')} (${html.length} bytes)`);
