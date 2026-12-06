@@ -199,7 +199,7 @@
       // the table is the no-script source; once drawn, the matrix carries one label with every row's points
       rep.hidden = true;
       row.setAttribute('role', 'img');
-      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].label} ${cols[i].max == null ? words[v] : { lit: 'full points', dim: 'part of the points', dark: 'no points' }[v]}`).join(', ')}`).join('; ')}.`);
+      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].label} ${cols[i].max == null ? { lit: 'Active', dim: 'Dormant', dark: 'None' }[v] : { lit: 'full points', dim: 'part of the points', dark: 'no points' }[v]}`).join(', ')}`).join('; ')}.`);
     }
     if (document.fonts) document.fonts.ready.then(render);
     if ('ResizeObserver' in window) {
