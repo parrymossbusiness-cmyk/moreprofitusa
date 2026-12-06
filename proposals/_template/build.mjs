@@ -118,7 +118,7 @@ const stands = !St ? '' : `
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
-<div class="ppBuyerBox"><ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
+<div class="ppBuyerBox">${Array.isArray(C.buyer) ? `<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="ppBuyerText">${esc(C.buyer)}</p>`}</div>
 </div>${C.synthesis ? `
 <div class="ppRunsPart">
 <dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>

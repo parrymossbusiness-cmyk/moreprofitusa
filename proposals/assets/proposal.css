@@ -585,3 +585,7 @@ html:not(.film) .ppStageHead{padding:0 0 var(--s-4);margin-bottom:var(--s-2)}
 .mkFb{fill:var(--mk-facebook)}.mkTtInk{fill:var(--mk-tiktok-ink)}.mkTtCyan{fill:var(--mk-tiktok-cyan)}.mkTtRed{fill:var(--mk-tiktok-red)}
 .ariMapMark{overflow:visible}
 @media (max-width:640px){.ppHero .ppBrand h1.ppBrandLine{font-size:var(--t-sm)}}
+
+/* the AI wealth box: one left-justified paragraph, set like the LinkedIn box's text */
+.ppBuyerBox:has(.ppBuyerText){max-width:none}
+.ppBuyerText{margin:0;text-align:left;font-weight:400;color:var(--pp-card);max-width:62ch}
