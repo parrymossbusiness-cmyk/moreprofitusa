@@ -243,13 +243,15 @@ ${['days', 'hours', 'minutes', 'seconds'].map((u) => `<div><b data-u="${u}">0</b
 // ---------- 7. Close ----------
 const T = d.terms;
 const mail = T ? `mailto:${T.email}?subject=${encodeURIComponent(T.emailSubject)}` : '';
+// showPlan: false leaves off the plan, the price and the proof, keeping only the review meeting ask and the guide link
 const close = !T ? '' : `
-<section class="ppSec ppClose" id="terms" aria-labelledby="ppCloseH">
+${T.showPlan === false ? `<section class="ppSec ppClose ppCloseAskOnly" id="terms" aria-label="${esc(T.askButton)}">
+<div class="wrap ppCloseIn">` : `<section class="ppSec ppClose" id="terms" aria-labelledby="ppCloseH">
 <div class="wrap ppCloseIn">
 <div><h2 id="ppCloseH">${esc(T.plan)}</h2>
 ${T.priceFigure ? `<p class="ppPriceFig"><b>${esc(T.priceFigure)}</b><span>${esc(T.pricePer)}</span><em>${esc(T.priceAlt)}</em></p>
 ` : ''}<p class="ppPrice">${esc(T.monthly)}, ${esc(T.upfront)}.</p>
-<p>${esc(T.setup)}</p>${T.proof ? `\n<p class="ppProof">${esc(T.proof)}</p>` : ''}</div>
+<p>${esc(T.setup)}</p>${T.proof ? `\n<p class="ppProof">${esc(T.proof)}</p>` : ''}</div>`}
 <div class="ppAskBox"><p>${esc(T.ask)}</p>
 <a class="ppBtn" href="${esc(mail)}">${esc(T.askButton)}</a>
 <p class="ppGuide"><a href="${esc(T.guide)}">${esc(T.guideLabel)}</a></p></div>

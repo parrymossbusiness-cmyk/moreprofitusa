@@ -617,3 +617,7 @@ ul.ppInspCounts li::marker{color:var(--pp-gold)}
   .ppBuyerQuote{padding-left:var(--s-7)}
   .ppBuyerQuote blockquote p::before,.ppBuyerQuote blockquote p::after{font-size:52px}
 }
+
+/* the close with the plan left off: the review meeting ask stands alone */
+.ppCloseAskOnly .ppCloseIn{grid-template-columns:minmax(0,1fr)}
+.ppCloseAskOnly .ppAskBox{max-width:560px}
