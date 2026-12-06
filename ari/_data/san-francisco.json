@@ -1,0 +1,494 @@
+{
+  "_about": "The San Francisco ARI release. Per-agent column data from the Edition 1 audit (questions asked December 3, 2026; record read December 3 and 4, 2026). The display text and classes are the standings cells as published; profiles is the Third party profiles state from the field map. Every total is computed by ari/_tools/release.mjs, never typed.",
+  "market": "San Francisco",
+  "release": "December 2026",
+  "rubric": {
+    "max": 100,
+    "columns": [
+      {
+        "id": "engines",
+        "label": "Named by the engines",
+        "head": "Named by",
+        "max": 35,
+        "rule": "Named by both engines: 25. Named by one engine: 12. Named in every answer from one engine: add 10."
+      },
+      {
+        "id": "google",
+        "label": "Google Business Profile and Google reviews",
+        "head": "Google profile and reviews",
+        "max": 20,
+        "rule": "200 or more: 20. 100 to 199: 15. 50 to 99: 10. Under 50: 5. Unclaimed, effectively absent, or not found: 0.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Under 50",
+            "pts": 5
+          },
+          {
+            "label": "50 to 99",
+            "pts": 10
+          },
+          {
+            "label": "100 to 199",
+            "pts": 15
+          },
+          {
+            "label": "200 or more",
+            "pts": 20
+          }
+        ]
+      },
+      {
+        "id": "citations",
+        "label": "Citations",
+        "head": "Citations",
+        "max": 15,
+        "rule": "A portal: 10, or 5 if it is legacy or niche. Third-party profiles claimed and current: 5.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Profiles",
+            "pts": 5
+          },
+          {
+            "label": "Legacy or niche portal and profiles",
+            "pts": 10
+          },
+          {
+            "label": "Portal and profiles",
+            "pts": 15
+          }
+        ]
+      },
+      {
+        "id": "flagship",
+        "label": "Flagship site",
+        "head": "Flagship site",
+        "max": 15,
+        "rule": "Yes: 15.",
+        "options": [
+          {
+            "label": "No",
+            "pts": 0
+          },
+          {
+            "label": "Yes",
+            "pts": 15
+          }
+        ]
+      },
+      {
+        "id": "top",
+        "label": "Presence in Google top results",
+        "head": "In Google top results",
+        "max": 10,
+        "rule": "Yes: 10.",
+        "options": [
+          {
+            "label": "No",
+            "pts": 0
+          },
+          {
+            "label": "Yes",
+            "pts": 10
+          }
+        ]
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "head": "YouTube",
+        "max": 5,
+        "rule": "Active: 5. Present but small or dormant: 3. None: 0.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Small or dormant",
+            "pts": 3
+          },
+          {
+            "label": "Active",
+            "pts": 5
+          }
+        ]
+      }
+    ],
+    "notes": "Where the report shows a range of reviews, the score uses the low end of the range. A review count marked not verified scores 0. YouTube marked yes, with no note that it is small or dormant, scores as active. Agents with the same score stay in the order of the report. Every total was recomputed on December 6, 2026, on this rubric, from the same Edition 1 column data.",
+    "citationSources": {
+      "portal": "a portal or niche vertical site the agent runs, such as a relocation portal on the agent's own brand. One marked legacy or niche in the standings scores half.",
+      "profiles": "the agent's profiles on the third-party sites the engines and the field research read: brokerage profile pages, RealTrends, Zillow, Yelp, Homes.com, FastExpert, and Birdeye."
+    }
+  },
+  "agents": [
+    {
+      "id": "krishnan",
+      "name": "Ruth Krishnan",
+      "rest": ", Krishnan Team (Compass)",
+      "named": {
+        "t": "ChatGPT 3 of 3, Gemini",
+        "c": "",
+        "engines": 2,
+        "everyAnswer": true
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "Yes",
+        "tier": "yes"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "About 260 at 5.0",
+        "c": "",
+        "reviews": 260
+      },
+      "youtube": {
+        "t": "Yes, active",
+        "c": "y",
+        "tier": "active"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "lazier",
+      "name": "Danielle Lazier",
+      "rest": " (Vivre Real Estate)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "Legacy",
+        "tier": "half"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "153 at 5.0",
+        "c": "",
+        "reviews": 153
+      },
+      "youtube": {
+        "t": "Yes",
+        "c": "y",
+        "tier": "active"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "bellings",
+      "name": "Bellings Brothers",
+      "rest": " (Compass)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "About 105 at 5.0",
+        "c": "",
+        "reviews": 105
+      },
+      "youtube": {
+        "t": "Yes, active",
+        "c": "y",
+        "tier": "active"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "kim",
+      "name": "Michelle Kim",
+      "rest": ", Mosaik Real Estate",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "78 to 79 at 5.0",
+        "c": "",
+        "reviews": 78
+      },
+      "youtube": {
+        "t": "Dormant",
+        "c": "n",
+        "tier": "small"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "ward",
+      "name": "Neal Ward",
+      "rest": " (Compass)",
+      "named": {
+        "t": "ChatGPT, Gemini",
+        "c": "",
+        "engines": 2,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Effectively absent",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "montgomery",
+      "name": "Todd Montgomery",
+      "rest": ", Montgomery + Lee (Compass)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "Niche",
+        "tier": "half"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Unclaimed, 12",
+        "c": "",
+        "reviews": 12,
+        "unclaimed": true
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "gullicksen",
+      "name": "Gullicksen Group",
+      "rest": " (Corcoran Icon)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "113 at 5.0",
+        "c": "",
+        "reviews": 113
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      }
+    },
+    {
+      "id": "goodman",
+      "name": "Carrie Goodman",
+      "rest": " (Sotheby's)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Not verified",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "Yes, small",
+        "c": "y",
+        "tier": "small"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      }
+    },
+    {
+      "id": "kam",
+      "name": "Calvin Kam",
+      "rest": " (Compass)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "80 to 113 at 5.0",
+        "c": "",
+        "reviews": 80
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      }
+    },
+    {
+      "id": "schindler",
+      "name": "Janet Feinberg Schindler",
+      "rest": " (Sotheby's)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "engines": 1,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      }
+    }
+  ]
+}

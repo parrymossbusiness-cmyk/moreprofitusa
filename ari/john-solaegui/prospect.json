@@ -9,10 +9,10 @@
     "city": "San Francisco"
   },
   "page": {
-    "title": "John Solaegui, Haven Group",
-    "description": "The AI Recommended Real Estate Scorecard, Edition 1, read for John Solaegui of the Haven Group at Compass.",
-    "heroHead": "Who the AI engines name in San Francisco",
-    "heroSentence": "On December 3, 2026, ChatGPT and Gemini were each asked three buyer questions, cold. John Solaegui was named in none of the six answers. Neither was the Haven Group, and his site was not cited once.",
+    "title": "John Solaegui, ARI | AI Recommendation Index",
+    "description": "John Solaegui's page of the AI Recommendation Index (ARI), published by More Profit USA: his ARI Score and his public record in the San Francisco release, December 2026.",
+    "heroHead": "John Solaegui’s ARI",
+    "heroSentence": "His page of the AI Recommendation Index, published by More Profit USA. On December 3, 2026, ChatGPT and Gemini were each asked three buyer questions, cold. John Solaegui was named in none of the six answers. Neither was the Haven Group, and his site was not cited once.",
     "tagline": "Trusted by Clients. Recommended by AI."
   },
   "test": {
@@ -56,56 +56,9 @@
   },
   "edition": {
     "name": "Edition 1",
-    "next": "Edition 2",
-    "scoreName": "AI Recommendation Score"
+    "release": "San Francisco ARI release, December 2026",
+    "scoreName": "ARI Score"
   },
-  "standings": [
-    {
-      "name": "Ruth Krishnan",
-      "score": 100
-    },
-    {
-      "name": "Danielle Lazier",
-      "score": 67
-    },
-    {
-      "name": "Bellings Brothers",
-      "score": 62
-    },
-    {
-      "name": "Michelle Kim",
-      "score": 52
-    },
-    {
-      "name": "Neal Ward",
-      "score": 50
-    },
-    {
-      "name": "Todd Montgomery",
-      "score": 42
-    },
-    {
-      "name": "Gullicksen Group",
-      "score": 42
-    },
-    {
-      "name": "Carrie Goodman",
-      "score": 42
-    },
-    {
-      "name": "Calvin Kam",
-      "score": 37
-    },
-    {
-      "name": "Janet Feinberg Schindler",
-      "score": 27
-    },
-    {
-      "name": "John Solaegui",
-      "score": 0,
-      "prospect": true
-    }
-  ],
   "evidence": [
     {
       "title": "No Google profile to recommend",
@@ -182,190 +135,20 @@
       ]
     }
   ],
-  "rubric": {
-    "max": 100,
-    "engines": {
-      "label": "Named by the engines",
-      "max": 35,
-      "rule": "Named by one engine, 12 points. Named by both, 25 points. Named in every answer from one engine adds 10 points.",
-      "locked": "Being named cannot be built, only earned"
-    },
-    "lines": [
-      {
-        "id": "flagship",
-        "label": "Flagship site",
-        "max": 15,
-        "options": [
-          {
-            "label": "No",
-            "pts": 0
-          },
-          {
-            "label": "Yes",
-            "pts": 15
-          }
-        ]
-      },
-      {
-        "id": "portal",
-        "label": "Portal",
-        "max": 10,
-        "options": [
-          {
-            "label": "No",
-            "pts": 0
-          },
-          {
-            "label": "Legacy or niche",
-            "pts": 5
-          },
-          {
-            "label": "Yes",
-            "pts": 10
-          }
-        ]
-      },
-      {
-        "id": "reviews",
-        "label": "Google reviews",
-        "max": 20,
-        "options": [
-          {
-            "label": "None",
-            "pts": 0
-          },
-          {
-            "label": "Under 50",
-            "pts": 5
-          },
-          {
-            "label": "50 to 99",
-            "pts": 10
-          },
-          {
-            "label": "100 to 199",
-            "pts": 15
-          },
-          {
-            "label": "200 or more",
-            "pts": 20
-          }
-        ]
-      },
-      {
-        "id": "youtube",
-        "label": "YouTube",
-        "max": 10,
-        "options": [
-          {
-            "label": "None",
-            "pts": 0
-          },
-          {
-            "label": "Present",
-            "pts": 5
-          },
-          {
-            "label": "Active",
-            "pts": 10
-          }
-        ]
-      },
-      {
-        "id": "top",
-        "label": "In Google top results",
-        "max": 10,
-        "options": [
-          {
-            "label": "No",
-            "pts": 0
-          },
-          {
-            "label": "Yes",
-            "pts": 10
-          }
-        ]
-      }
-    ]
-  },
   "current": {
     "engines": 0,
+    "google": 0,
+    "citations": 0,
     "flagship": 0,
-    "portal": 0,
-    "reviews": 0,
-    "youtube": 0,
-    "top": 0
+    "top": 0,
+    "youtube": 0
   },
-  "controls": [
-    {
-      "work": "Google profile and review engine",
-      "line": "reviews",
-      "says": "Moves Google reviews through its stages."
-    },
-    {
-      "work": "Profile alignment pass",
-      "line": null,
-      "says": "This step earns no points on its own. It puts the same facts behind every other line, so the whole record agrees."
-    },
-    {
-      "work": "YouTube claimed and built",
-      "line": "youtube",
-      "says": "Moves YouTube from none to present to active."
-    },
-    {
-      "work": "Google top results",
-      "line": "top",
-      "says": "Moves In Google top results from no to yes."
-    }
-  ],
-  "work": [
-    {
-      "title": "A Google Business Profile, built properly",
-      "body": "The profile the engines and Google Maps read, claimed and complete."
-    },
-    {
-      "title": "A review engine",
-      "body": "His review flow pointed at Google first and Zillow second."
-    },
-    {
-      "title": "A profile alignment pass",
-      "body": "Every profile claimed, and one set of facts everywhere."
-    },
-    {
-      "title": "His YouTube, claimed",
-      "body": "Claimed, built, and connected to the record."
-    },
-    {
-      "title": "The monthly scoreboard",
-      "body": "The same three questions re-run each month, and the field re-scored."
-    },
-    {
-      "title": "White Glove Service",
-      "body": "Your existing content, placed on the platforms AI reads before it names an agent."
-    }
-  ],
   "timing": {
     "target": "2027-01-01T00:00:00-08:00",
-    "label": "Edition 2 measurement window",
-    "line": "Work started in December is in that record."
+    "label": "next ARI measurement",
+    "line": "Each release scores the public record as it stands when the questions are asked."
   },
-  "terms": {
-    "plan": "Done For You",
-    "priceFigure": "$850",
-    "pricePer": "a month",
-    "priceAlt": "or $2,250 up front",
-    "monthly": "Eight hundred fifty dollars a month on a three month term",
-    "upfront": "or two thousand two hundred fifty dollars paid up front",
-    "setup": "The five hundred dollar setup fee is waived for signings by December 21, 2026.",
-    "ask": "The next step is a thirty minute review meeting.",
-    "askButton": "Book the thirty minute review",
-    "email": "parry@moreprofitusa.com",
-    "emailSubject": "Thirty minute review, John Solaegui",
-    "guide": "/scorecard/guide/",
-    "guideLabel": "Read the public Edition 1 guide",
-    "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers, and named when customers ask search who to hire. He is not new to this, he is true to this. Now he is doing the same work for professionals."
-  },
-  "evidenceMore": "Fix these five, and the 20 point checklist behind them, and the engines start finding a record they can recommend.",
+  "evidenceMore": "These five are what an engine finds when it reads John’s name today. The gap list below sets them in the order the rubric weighs them.",
   "content": {
     "heading": "Your content is not the problem. Where it's placed is.",
     "creditLead": "Your production is real, and it is consistent.",
@@ -419,18 +202,7 @@
       "Buyers like that ask an AI assistant who to hire."
     ],
     "buyerResult": "Across twelve answers from ChatGPT, Gemini, and Perplexity, your name came up zero times.",
-    "synthesis": [
-      {
-        "k": "Trusted by Clients",
-        "v": "is what your content already earns with people."
-      },
-      {
-        "k": "Recommended by AI",
-        "v": "is what the same content earns when it is distributed where the engines read, kept current on a steady cadence, and measured every month."
-      }
-    ],
-    "synthesisClose": "One content engine, doing both jobs.",
-    "method": "The citations show what is wrong. The 20 point checklist is the fix list, and the monthly work through it is the service."
+    "method": "The citations show what the record says. The 20 point record inspection is the full list behind them."
   },
   "buyerChapter": {
     "label": "What buyers already do",
@@ -682,45 +454,67 @@
         "k": "mentions in twelve answers"
       }
     ],
-    "note": "This wider read sits beside the published score, not inside it. His Edition 1 score stays 0 of 6 and 0 of 100, unchanged."
+    "note": "This wider read sits beside the ARI Score, not inside it. His ARI Score stays 0 of 100, and he was named in 0 of 6 answers on the core questions."
   },
-  "roadmap": {
-    "heading": "Your road from 0 to named"
+  "standingsHead": {
+    "heading": "The current ARI release for San Francisco",
+    "sub": "ARI Score out of 100, on the corrected rubric, for every agent the engines named."
   },
-  "whiteGlove": {
-    "heading": "The White Glove Recommendation Service",
+  "gaps": {
+    "heading": "John’s record, gap by gap",
+    "sub": "Each line of the rubric, in the order it weighs a record, with what the record showed when it was read.",
+    "items": [
+      {
+        "id": "google",
+        "shows": "No claimed Google Business Profile was found in two direct checks, and no Google reviews sit behind his name. His 113 reviews are on FastExpert, Yelp and Birdeye."
+      },
+      {
+        "id": "citations",
+        "shows": "No portal, and his third-party profiles read as dim in the field map. Birdeye is unclaimed and lists 1400 Van Ness Avenue, against 1699 Van Ness Avenue everywhere else."
+      },
+      {
+        "id": "flagship",
+        "shows": "The field map reads his own site as dim: present but thin. It was not cited in any of the six answers."
+      },
+      {
+        "id": "top",
+        "shows": "Not found in Google’s top results for the same three buyer questions."
+      },
+      {
+        "id": "youtube",
+        "shows": "A channel under the Haven Group name appears to exist. It is unclaimed and unbuilt."
+      }
+    ],
+    "named": "Named by the engines, 0 of 35, is not on this list. It is earned in the answers themselves.",
+    "statement": "A completed record on this rubric scores in the 30s to 40s before being named enters it.",
     "inspection": {
-      "lead": "The inspection checked 20 points.",
+      "lead": "The record inspection checked 20 points.",
       "checked": 20,
       "good": 4,
       "attention": 16
-    },
-    "stepsHead": "What the service does",
-    "steps": [
-      "Your Google profile, built completely.",
-      "A simple review system that sends reviews to Google first and Zillow second.",
-      "Every fact brought up to date.",
-      "Every profile telling the same story.",
-      "YouTube claimed, and your profiles connected.",
-      "A check every month, in writing."
+    }
+  },
+  "calc": {
+    "heading": "Score a record on the ARI rubric",
+    "sub": "The published rubric, scored exactly. It starts at John’s record as measured, and places any total against the current release."
+  },
+  "record": {
+    "heading": "About this record",
+    "lines": [
+      "The AI Recommendation Index is published by More Profit USA. It asks the same buyer questions each month and scores every named agent, and John, on one rubric from the public record.",
+      "This page is John’s ARI record. It measures; it does not rate the service any agent gives."
     ],
-    "outcomeHead": "What to expect",
-    "outcome": "From 0 into the 30s and 40s on the buildable record.",
-    "outcomeLines": [
+    "links": [
       {
-        "k": "Google reviews",
-        "v": "Growing toward their full 20 points"
+        "href": "/scorecard/guide/standings/",
+        "label": "The full San Francisco standings"
       },
       {
-        "k": "YouTube",
-        "v": "Adds 10"
-      },
-      {
-        "k": "Google top results",
-        "v": "Appearing there adds 10"
+        "href": "/scorecard/guide/method/#the-score",
+        "label": "The rubric, the method and the sources"
       }
     ],
-    "engines": "The 35 points for being named are earned by the record the service builds.",
-    "assurance": "If a monthly check still does not find your name in the answers after the work has had time to take hold, More Profit USA keeps working at no charge until your name is there."
+    "correction": "To correct a fact in this record, write to",
+    "email": "parry@moreprofitusa.com"
   }
 }

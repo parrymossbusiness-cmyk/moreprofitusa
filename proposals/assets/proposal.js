@@ -158,7 +158,7 @@
       const ahead = field.filter((r) => r.score > t);
       const level = field.filter((r) => r.score === t).map((r) => r.name);
       const pos = ahead.length + 1, of = field.length + 1;
-      let s = `At ${t}, ${d.prospect.first} places ${ord[pos - 1] || pos} of ${of} against ${d.edition.name} scores`;
+      let s = `At ${t}, a record places ${ord[pos - 1] || pos} of ${of} in the ${d.edition.release || `${d.edition.name} scores`}`;
       if (level.length) s += `, level with ${list(level)}`;
       if (ahead.length) { const a = ahead[ahead.length - 1]; s += `, behind ${a.name} at ${a.score}`; }
       else s += ', at the top of the field';

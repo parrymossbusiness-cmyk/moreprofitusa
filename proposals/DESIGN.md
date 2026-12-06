@@ -22,14 +22,16 @@ The locked system for every page under `/proposals/` that is generated from `pro
 - Focus: 3px outline, navy on light surfaces and gold on navy, offset 3px, instant.
 
 ## Components
-Each is rendered by `proposals/_template/build.mjs` from `prospect.json` and styled in `proposals/assets/proposal.css`.
+Each is rendered by `proposals/_template/build.mjs` from `prospect.json` (ARI pages live at `ari/<slug>/`; the standings and the rubric come from `ari/_data/san-francisco.json` through `ari/_tools/release.mjs`, the same source that writes the scorecard guide) and styled in `proposals/assets/proposal.css`.
 
 | Component | Class | Data | What carries information |
 | --- | --- | --- | --- |
 | Standings table | `.ppStand` | `standings` | bar length is the score, shown at its final value; the prospect row is pinned last in gold |
-| Citations list | `.ppExhibits` | `evidence`, `evidenceMore` | a white panel on the `--pp-mist` band; the numeral is the citation index; every verdict value carries `.ppVerdict`; a gold top rule marks the side in error |
+| Citations list | `.ppCites` | `evidence`, `evidenceMore` | a white panel on the `--pp-mist` band; the numeral is the citation index; every verdict value carries `.ppVerdict`; a gold top rule marks the side in error |
 | Field map | `.ppMap` | `fieldMap` | each cell is lit (solid gold), dim (gold at a third, outlined) or dark (filled `--pp-dark-cell`, labelled with `darkLabel`); every cell carries its state in text; the header shows platform marks (Google, YouTube, LinkedIn, Instagram) from `build.mjs`, coloured by the `--mk-*` tokens; the name column is frozen while the map scrolls sideways |
-| Score simulator | `.ppSim` | `rubric`, `current`, `controls` | the published rubric, exactly; the engines band is hatched because it is locked |
+| Gap list | `.ppGaps` | `gaps`, `current` | the record line by line in rubric order (Google profile and reviews, citations, flagship, Google top results, YouTube); points held and points open on the right; the inspection tiles below, 16 in gold |
+| Rubric calculator | `.ppSim` | the release rubric, `current` | one control per rubric line, exactly as published; the engines band is hatched because it is locked |
+| About the record | `.ppRecord` | `record` | a measurement page closes on its method links and a corrections address, never an offer |
 | Full screen number chapter | `.ppChapter` | `buyer.screens` | one number per screen at `--t-mega`, one sentence, the source small at the foot |
 
 ## Motion

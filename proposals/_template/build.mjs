@@ -1,12 +1,14 @@
 #!/usr/bin/env node
-// Renders proposals/<slug>/index.html from proposals/<slug>/prospect.json.
-// Usage: node proposals/_template/build.mjs proposals/john-solaegui
-// Every prospect-specific value lives in prospect.json. The page is rendered
-// to static HTML (readable with scripting off), and the same JSON is embedded
-// for the film, the standings count-up, the simulator and the countdown.
+// Renders <dir>/index.html from <dir>/prospect.json.
+// Usage: node proposals/_template/build.mjs ari/john-solaegui
+// Every person-specific value lives in prospect.json. The standings and the rubric come from the ARI release
+// (ari/_data/san-francisco.json, scored by ari/_tools/release.mjs), the same source the scorecard guide is written from.
+// The page is rendered to static HTML (readable with scripting off), and the same JSON is embedded for the film,
+// the rubric calculator and the countdown.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rubric as R, standings as field } from '../../ari/_tools/release.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = resolve(process.argv[2] || '.');
@@ -15,6 +17,11 @@ const tpl = readFileSync(join(here, 'template.html'), 'utf8');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const P = d.prospect;
+// The rubric and the standings, from the release. The person's own total is computed from current the same way.
+const [engCol, ...lineCols] = R.columns;
+d.rubric = { max: R.max, engines: { label: engCol.label, max: engCol.max, rule: engCol.rule }, lines: lineCols.map(({ id, label, max, rule, options }) => ({ id, label, max, rule, options })) };
+for (const c of R.columns) if (!(c.id in d.current)) throw new Error(`current is missing ${c.id}`);
+d.standings = [...field.map((a) => ({ name: a.name, score: a.score })), { name: P.name, score: R.columns.reduce((s, c) => s + d.current[c.id], 0), prospect: true }];
 const others = d.standings.filter((r) => !r.prospect);
 const me = d.standings.find((r) => r.prospect);
 const N = d.test.answers;
@@ -64,12 +71,12 @@ const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${es
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppStandH">The agents the AI engines recommend</h2>
-<p>${esc(d.edition.scoreName)} out of ${d.rubric.max}, from the Open ${esc(d.edition.name)} Scorecard. The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
+<div class="ppHead"><h2 id="ppStandH">${esc(d.standingsHead.heading)}</h2>
+<p>${esc(d.standingsHead.sub)} The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
 <div class="ppTableWrap" data-standings>
 <table class="ppTable">
-<caption class="sr">${esc(d.edition.name)} standings by ${esc(d.edition.scoreName)}, with ${esc(P.name)} added</caption>
-<thead><tr><th scope="col">Agent or team</th><th scope="col" class="ppBarHead">Open ${esc(d.edition.name)} Scorecard</th><th scope="col">Score</th></tr></thead>
+<caption class="sr">The ${esc(d.edition.release)}, by ${esc(d.edition.scoreName)}, with ${esc(P.name)}</caption>
+<thead><tr><th scope="col">Agent or team</th><th scope="col" class="ppBarHead">${esc(d.edition.release)}</th><th scope="col">${esc(d.edition.scoreName)}</th></tr></thead>
 <tbody>${others.map(row).join('')}</tbody>
 <tfoot>${row(me)}</tfoot>
 </table>
@@ -92,8 +99,8 @@ const evidence = `
 <div class="wrap">
 <div class="ppHead"><h2 id="ppEvH">Five citations from John&rsquo;s public record</h2>
 <p>What an AI engine finds when it reads ${esc(P.first)}&rsquo;s name, and checked by hand.</p></div>
-<ol class="ppExhibits">${d.evidence.map((e, i) => `<li class="ppEx"><span class="ppExN" aria-hidden="true">${i + 1}</span><div class="ppExT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppExF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
-<p class="ppExMore">${esc(d.evidenceMore)}</p>` : ''}
+<ol class="ppCites">${d.evidence.map((e, i) => `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppCiteF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
+<p class="ppCiteMore">${esc(d.evidenceMore)}</p>` : ''}
 </div>
 </section>`;
 
@@ -120,9 +127,9 @@ const content = !C ? '' : `
 <p class="ppResult">${esc(C.buyerResult)}</p>
 </div>
 <div class="ppRunsPart">
-<dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
+${C.synthesis ? `<dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
 <p class="ppLead">${esc(C.synthesisClose)}</p>
-<p class="ppMethod">${esc(C.method)}</p>
+` : ''}<p class="ppMethod">${esc(C.method)}</p>
 </div>
 </div>
 </section>`;
@@ -189,29 +196,24 @@ const luxury = !X ? '' : `
 </div>
 </section>`;
 
-// ---------- 4. Simulator ----------
-const lineById = Object.fromEntries(d.rubric.lines.map((l) => [l.id, l]));
-const ctrl = (c, ci) => {
-  if (!c.line) {
-    return `<fieldset class="ppCtl"><legend>${esc(c.work)}</legend><p class="ppCtlSays">${esc(c.says)}</p><label class="ppCheck"><input type="checkbox" data-ctl="${ci}"><span>Done</span></label></fieldset>`;
-  }
-  const l = lineById[c.line];
-  const cur = d.current[c.line] ?? 0;
-  return `<fieldset class="ppCtl"><legend>${esc(c.work)}</legend><p class="ppCtlSays">${esc(c.says)}</p><div class="ppSeg">${l.options.map((o, oi) => `<label><input type="radio" name="ctl${ci}" value="${o.pts}" data-line="${l.id}"${o.pts === cur ? ' checked' : ''}><span>${esc(o.label)}<small>${o.pts}</small></span></label>`).join('')}</div></fieldset>`;
+// ---------- 4. Rubric calculator ----------
+// One control per rubric line, in rubric order. Being named is shown but locked: it is earned in the answers.
+const ctrl = (l) => {
+  const cur = d.current[l.id] ?? 0;
+  return `<fieldset class="ppCtl"><legend>${esc(l.label)}</legend><p class="ppCtlSays">${esc(l.rule)}</p><div class="ppSeg">${l.options.map((o) => `<label><input type="radio" name="ctl-${l.id}" value="${o.pts}" data-line="${l.id}"${o.pts === cur ? ' checked' : ''}><span>${esc(o.label)}<small>${o.pts}</small></span></label>`).join('')}</div></fieldset>`;
 };
-const controlled = new Set(d.controls.map((c) => c.line).filter(Boolean));
 const brk = [
-  `<li class="ppLock"><div class="ppBrkT"><b>${esc(d.rubric.engines.label)}</b><span>${esc(d.rubric.engines.locked)}. ${esc(d.rubric.engines.rule)}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${d.current.engines / d.rubric.engines.max}"></span></span><span class="ppBrkV"><b>${d.current.engines}</b> of ${d.rubric.engines.max}</span></li>`,
-  ...d.rubric.lines.map((l) => `<li${controlled.has(l.id) ? '' : ' class="ppFixed"'} data-brk="${l.id}"><div class="ppBrkT"><b>${esc(l.label)}</b><span>${controlled.has(l.id) ? esc(d.controls.find((c) => c.line === l.id).work) : 'Not on this roadmap'}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${(d.current[l.id] ?? 0) / l.max}"></span></span><span class="ppBrkV"><b>${d.current[l.id] ?? 0}</b> of ${l.max}</span></li>`),
+  `<li class="ppLock"><div class="ppBrkT"><b>${esc(d.rubric.engines.label)}</b><span>Earned in the answers, not set here. ${esc(d.rubric.engines.rule)}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${d.current.engines / d.rubric.engines.max}"></span></span><span class="ppBrkV"><b>${d.current.engines}</b> of ${d.rubric.engines.max}</span></li>`,
+  ...d.rubric.lines.map((l) => `<li data-brk="${l.id}"><div class="ppBrkT"><b>${esc(l.label)}</b></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${(d.current[l.id] ?? 0) / l.max}"></span></span><span class="ppBrkV"><b>${d.current[l.id] ?? 0}</b> of ${l.max}</span></li>`),
 ].join('');
-const startTotal = ['engines', ...d.rubric.lines.map((l) => l.id)].reduce((s, k) => s + (d.current[k] ?? 0), 0);
+const startTotal = me.score;
 const sim = `
-<section class="ppSec ppSim" id="simulator" aria-labelledby="ppSimH">
+<section class="ppSec ppSim" id="calculator" aria-labelledby="ppSimH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppSimH">Move the work, and watch the score</h2>
-<p>The published rubric, scored exactly. It starts where ${esc(P.first)} stands today.</p></div>
+<div class="ppHead"><h2 id="ppSimH">${esc(d.calc.heading)}</h2>
+<p>${esc(d.calc.sub)}</p></div>
 <form class="ppSimGrid" data-sim onsubmit="return false">
-<div class="ppCtls">${d.controls.map(ctrl).join('')}<button class="ppGhost ppReset" type="reset">Back to today</button></div>
+<div class="ppCtls">${d.rubric.lines.map(ctrl).join('')}<button class="ppGhost ppReset" type="reset">Back to John&rsquo;s record</button></div>
 <div class="ppBoard" aria-live="polite">
 <p class="ppTotal"><b data-total>${startTotal}</b><span>of ${d.rubric.max}</span></p>
 <p class="ppPlace" data-place></p>
@@ -221,8 +223,27 @@ const sim = `
 </div>
 </section>`;
 
+// ---------- 4b. Gap list ----------
+const G = d.gaps;
+const lineOf = Object.fromEntries(R.columns.map((c) => [c.id, c]));
+const gaps = !G ? '' : `
+<section class="ppSec ppWork ppGaps" id="gaps" aria-labelledby="ppGapsH">
+<div class="wrap">
+<div class="ppHead"><h2 id="ppGapsH">${esc(G.heading)}</h2><p>${esc(G.sub)}</p></div>
+<ol class="ppSteps">${G.items.map((g, i) => { const c = lineOf[g.id]; const have = d.current[g.id] ?? 0; return `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(c.label)}</h3><p>${esc(g.shows)}</p></div><p class="ppGapPts"><b>${have}</b> of ${c.max}<span>${c.max - have} points open</span></p></li>`; }).join('')}</ol>
+<p class="ppGapNamed">${esc(G.named)}</p>
+<p class="ppGapState">${esc(G.statement)}</p>
+<p class="ppGapIn">${esc(G.inspection.lead)}</p>
+<dl class="ppInspect">
+<div><dt>Points checked</dt><dd>${G.inspection.checked}</dd></div>
+<div><dt>In good shape</dt><dd>${G.inspection.good}</dd></div>
+<div class="ppInspectAttn"><dt>Need attention</dt><dd>${G.inspection.attention}</dd></div>
+</dl>
+</div>
+</section>`;
+
 // ---------- 5. Roadmap ----------
-const work = `
+const work = !d.work ? '' : `
 <section class="ppSec ppWork" id="roadmap" aria-labelledby="ppWorkH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppWorkH">${esc(d.roadmap?.heading || 'The work, in order')}</h2></div>
@@ -257,7 +278,7 @@ const glove = !W ? '' : `
 const timing = `
 <section class="ppTime" id="timing" aria-labelledby="ppTimeH">
 <div class="wrap ppTimeIn">
-<div><h2 id="ppTimeH">The ${esc(d.timing.label)}</h2><p>Opens ${esc(fmtDate(d.timing.target))}. ${esc(d.timing.line)}</p></div>
+<div><h2 id="ppTimeH">The ${esc(d.timing.label)}</h2><p>${d.timing.lead ? `${esc(d.timing.lead)} ` : 'Opens '}${esc(fmtDate(d.timing.target))}. ${esc(d.timing.line)}</p></div>
 <div class="ppClock" data-countdown="${esc(d.timing.target)}" role="timer" aria-label="Time until the ${esc(d.timing.label)}">
 ${['days', 'hours', 'minutes', 'seconds'].map((u) => `<div><b data-u="${u}">0</b><span>${u}</span></div>`).join('')}
 </div>
@@ -266,8 +287,8 @@ ${['days', 'hours', 'minutes', 'seconds'].map((u) => `<div><b data-u="${u}">0</b
 
 // ---------- 7. Close ----------
 const T = d.terms;
-const mail = `mailto:${T.email}?subject=${encodeURIComponent(T.emailSubject)}`;
-const close = `
+const mail = T ? `mailto:${T.email}?subject=${encodeURIComponent(T.emailSubject)}` : '';
+const close = !T ? '' : `
 <section class="ppSec ppClose" id="terms" aria-labelledby="ppCloseH">
 <div class="wrap ppCloseIn">
 <div><h2 id="ppCloseH">${esc(T.plan)}</h2>
@@ -280,7 +301,19 @@ ${T.priceFigure ? `<p class="ppPriceFig"><b>${esc(T.priceFigure)}</b><span>${esc
 </div>
 </section>`;
 
-const body = [hero, standings, evidence, content, buyer, map, luxury, sim, work, glove, timing, close].join('\n');
+// ---------- 7b. About the record (a measurement page closes on its method, not an offer) ----------
+const Rec = d.record;
+const record = !Rec ? '' : `
+<section class="ppSec ppClose ppRecord" id="record" aria-labelledby="ppRecH">
+<div class="wrap ppCloseIn">
+<div><h2 id="ppRecH">${esc(Rec.heading)}</h2>
+${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
+<div class="ppAskBox"><ul class="ppRecLinks">${Rec.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul>
+<p class="ppGuide">${esc(Rec.correction)} <a href="mailto:${esc(Rec.email)}">${esc(Rec.email)}</a>.</p></div>
+</div>
+</section>`;
+
+const body = [hero, standings, evidence, content, buyer, map, luxury, gaps, sim, work, glove, timing, close, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))

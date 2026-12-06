@@ -1,7 +1,7 @@
-/* Hallmark · v2.0.0 · theme: custom, locked in proposals/DESIGN.md (tokens: proposals/assets/tokens.css) · genre: editorial · shape: Long Document · idea: "a private screening of the Edition 1 record, ending on one name at zero, then the road out" · vibe: "case file, screening room, navy and gold" · paper #f7f8fb · ink navy #063978 · accent gold #DEB540 · faces: Archivo display, Inter body (the site's) · posture: navy and night as declared surfaces for the hero, the chapters and the close · nav: the site header, kept · footer: the site footer, kept · job: book the review meeting, action in the hero and the close · signature: the hero film counting 0 of 6, answered by the field map's dark row with one bright cell · copy: verbatim (the owner's words, given per chapter) · motion: calm, the film only */
+/* Hallmark · v2.0.0 · theme: custom, locked in proposals/DESIGN.md (tokens: proposals/assets/tokens.css) · genre: editorial · shape: Long Document · idea: "a private screening of the record, ending on one name at zero, then the record read line by line" · vibe: "case file, screening room, navy and gold" · paper #f7f8fb · ink navy #063978 · accent gold #DEB540 · faces: Archivo display, Inter body (the site's) · posture: navy and night as declared surfaces for the hero, the chapters and the close · nav: the site header, kept · footer: the site footer, kept · job: book the review meeting, action in the hero and the close · signature: the hero film counting 0 of 6, answered by the field map's dark row with one bright cell · copy: verbatim (the owner's words, given per chapter) · motion: calm, the film only */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: P and V, a long private document by request; each chapter carries one idea at scale so length reads as chapters, not as a wall */
-/* Hallmark · waive 59 · thirteen sections, every one named in the owner's brief, in the owner's order · a private proposal the owner specified chapter by chapter */
-/* Hallmark · waive 77 · the timing band is one countdown on gold · the Edition 2 countdown is a single fact and stays a band */
+/* Hallmark · waive 59 · twelve sections, every one named in the owner's brief, in the owner's order · a private ARI record page the owner specified chapter by chapter */
+/* Hallmark · waive 77 · the timing band is one countdown on gold · the countdown to the next read of the record is a single fact and stays a band */
 /* Hallmark · answered F19 · five weights come from the site's own Archivo and Inter usage, kept so the page matches the site chrome */
 /* Hallmark · waive 49b · footer sitemap links wrap at narrow widths · the site's own footer, reused unchanged so the page matches the site */
 /* Hallmark · dismissed F20 · the tally spans both rows of the static stage, so no item sits alone */
@@ -150,14 +150,14 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppMe .ppBar{background:var(--pp-gold-soft);border-color:var(--pp-navy)}
 .ppMe .ppScore{font-size:var(--t-lg)}
 
-/* ---------- component: exhibits list ---------- */
+/* ---------- component: citations list ---------- */
 .ppEv{background:var(--pp-mist)}
-.ppExhibits{list-style:none;margin:0;padding:0 var(--s-6);background:var(--pp-card);border:1px solid var(--pp-line);border-top:4px solid var(--pp-navy)}
-.ppEx:last-child{border-bottom:0}
-.ppEx{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.2fr);gap:var(--pp-col);padding:var(--s-6) 0;border-bottom:1px solid var(--pp-line);align-items:start}
-.ppExN{font:900 var(--t-2xl)/.8 var(--pp-display);color:var(--pp-navy)}
-.ppExT h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);max-width:22ch;margin:0}
-.ppExMore{margin:var(--s-7) 0 0;max-width:var(--pp-measure);font:800 var(--t-md)/1.4 var(--pp-display);color:var(--pp-navy)}
+.ppCites{list-style:none;margin:0;padding:0 var(--s-6);background:var(--pp-card);border:1px solid var(--pp-line);border-top:4px solid var(--pp-navy)}
+.ppCite:last-child{border-bottom:0}
+.ppCite{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1.2fr);gap:var(--pp-col);padding:var(--s-6) 0;border-bottom:1px solid var(--pp-line);align-items:start}
+.ppCiteN{font:900 var(--t-2xl)/.8 var(--pp-display);color:var(--pp-navy)}
+.ppCiteT h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);max-width:22ch;margin:0}
+.ppCiteMore{margin:var(--s-7) 0 0;max-width:var(--pp-measure);font:800 var(--t-md)/1.4 var(--pp-display);color:var(--pp-navy)}
 .ppRevSum{margin:var(--s-4) 0 0;font-weight:700;color:var(--pp-navy)}
 .ppRevSum b{font:900 var(--t-xl)/1 var(--pp-display);margin-right:var(--s-2);color:var(--pp-navy)}
 .ppCmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--s-4);align-items:stretch}
@@ -165,7 +165,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppCmp div:first-child{border-top-color:var(--pp-gold)}
 .ppCmp span{font-size:var(--t-xs);color:var(--pp-soft)}
 .ppCmp b{font:800 var(--t-base)/1.25 var(--pp-display);color:var(--pp-navy)}
-.ppEx .ppVerdict{font:800 var(--t-md)/1.25 var(--pp-display);color:var(--pp-navy)}
+.ppCite .ppVerdict{font:800 var(--t-md)/1.25 var(--pp-display);color:var(--pp-navy)}
 .ppCmp i{align-self:center;font:900 var(--t-sm)/1 var(--pp-display);font-style:normal;color:var(--pp-gold-deep)}
 
 /* ---------- distribution: your content is not the problem ---------- */
@@ -242,6 +242,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 /* ---------- luxury ---------- */
 .ppLux{padding-bottom:0}
 .ppLux + .ppSim{padding-top:var(--s-8)}
+.ppLux:has(+ .ppGaps){padding-bottom:var(--s-8)}
 .ppLuxGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pp-col)}
 .ppLuxCol{border-top:4px solid var(--pp-navy);padding-top:var(--s-5);display:grid;grid-template-rows:auto 1fr auto;gap:var(--s-4)}
 .ppLuxCol h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);margin:0}
@@ -307,6 +308,16 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppSteps h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);margin:0 0 var(--s-2)}
 .ppSteps p{margin:0;color:var(--pp-soft);max-width:58ch}
 
+/* ---------- gap list: the record line by line, in rubric order ---------- */
+.ppGaps .ppSteps li{grid-template-columns:88px minmax(0,1fr) auto}
+.ppGapPts{margin:0;display:grid;justify-items:end;gap:var(--s-1);color:var(--pp-soft);font-size:var(--t-sm);white-space:nowrap}
+.ppGapPts b{font:900 var(--t-xl)/.9 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
+.ppGapPts span{color:var(--pp-text);font-weight:700}
+.ppGapNamed{margin:var(--s-6) 0 0;color:var(--pp-soft);max-width:var(--pp-measure)}
+.ppGapState{margin:var(--s-4) 0 var(--s-8);max-width:var(--pp-measure);font:800 var(--t-md)/1.4 var(--pp-display);color:var(--pp-navy)}
+.ppGapIn{margin:0 0 var(--s-4);font-weight:700;color:var(--pp-navy)}
+.ppGaps .ppInspect{margin-bottom:0}
+
 /* ---------- White Glove Recommendation Service ---------- */
 .ppGlove{background:var(--pp-paper);padding:var(--s-8) 0}
 .ppInspect{margin:0 0 var(--s-8);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--pp-col)}
@@ -353,6 +364,10 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppGuide a{color:var(--pp-card);text-decoration-color:var(--pp-gold);text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
 .ppGuide a:hover{color:var(--pp-gold)}
 
+.ppRecLinks{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-3)}
+.ppRecLinks a{font:800 var(--t-md)/1.3 var(--pp-display);color:var(--pp-card);text-decoration-color:var(--pp-gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.ppRecLinks a:hover{color:var(--pp-gold)}
+
 /* ---------- footer: the site footer, closed tight under the copyright line ---------- */
 .pp .foot{padding-bottom:var(--s-4)}
 .pp .foot .copy{padding-bottom:0;margin-bottom:0}
@@ -362,8 +377,8 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppCredits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
-  .ppEx{grid-template-columns:64px minmax(0,1fr)}
-  .ppExF{grid-column:2}
+  .ppCite{grid-template-columns:64px minmax(0,1fr)}
+  .ppCiteF{grid-column:2}
   .ppSimGrid,.ppCloseIn,.ppTimeIn,.ppSplit,.ppSynth,.ppGloveGrid,.ppLuxGrid{grid-template-columns:minmax(0,1fr)}
   .ppBoard{position:static}
 }
@@ -406,15 +421,17 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppTable th,.ppTable td{padding:var(--s-3)}
   .ppTable thead th:first-child{width:46%}
   .ppTable thead th:last-child{width:64px}
-  .ppExhibits{padding:0 var(--s-4)}
-  .ppEx{grid-template-columns:36px minmax(0,1fr);gap:var(--s-4) var(--s-3);padding:var(--s-5) 0}
-  .ppExN{font-size:var(--t-xl)}
-  .ppExF{grid-column:1/-1}
+  .ppCites{padding:0 var(--s-4)}
+  .ppCite{grid-template-columns:36px minmax(0,1fr);gap:var(--s-4) var(--s-3);padding:var(--s-5) 0}
+  .ppCiteN{font-size:var(--t-xl)}
+  .ppCiteF{grid-column:1/-1}
   .ppCmp{grid-template-columns:minmax(0,1fr)}
   .ppCmp i{justify-self:start}
   .ppDl div{grid-template-columns:minmax(0,1fr)}
   .ppCredits,.ppInspect,.ppReadDl{grid-template-columns:minmax(0,1fr)}
   .ppSteps li{grid-template-columns:48px minmax(0,1fr);gap:var(--s-4)}
+  .ppGaps .ppSteps li{grid-template-columns:48px minmax(0,1fr)}
+  .ppGapPts{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:baseline;justify-content:start;gap:var(--s-3)}
   .ppClock{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-2)}
   .ppClock div{min-width:0;padding:var(--s-3) var(--s-1)}
   .ppBrk li{grid-template-columns:minmax(0,1fr) 56px 64px}
