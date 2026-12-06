@@ -72,7 +72,8 @@
           "k": "Google reviews behind his name",
           "v": "None"
         }
-      ]
+      ],
+      "points": "Google profile and reviews: 0 of 20 points"
     },
     {
       "title": "The reviews are not found on Google",
@@ -94,19 +95,21 @@
           "stars": "5.0"
         }
       ],
-      "note": "reviews on other sites, none on Google"
+      "note": "reviews on other sites, none on Google",
+      "points": "Counted in the same 20 points as the Google profile"
     },
     {
       "title": "Birdeye is unclaimed and lists the wrong address",
       "kind": "compare",
       "left": {
-        "k": "Birdeye, unclaimed",
+        "k": "Birdeye",
         "v": "1400 Van Ness Avenue"
       },
       "right": {
         "k": "Everywhere else",
         "v": "1699 Van Ness Avenue"
-      }
+      },
+      "points": "Citations and third party profiles: 0 of 15 points"
     },
     {
       "title": "LinkedIn tells a different career",
@@ -118,7 +121,8 @@
       "right": {
         "k": "His site and Compass",
         "v": "23 years, over 700 million"
-      }
+      },
+      "points": "Counted in the same 15 points as the citations"
     },
     {
       "title": "A YouTube channel nobody has built",
@@ -132,7 +136,8 @@
           "k": "Claimed and built",
           "v": "No, unclaimed and unbuilt"
         }
-      ]
+      ],
+      "points": "YouTube: 0 of 5 points"
     }
   ],
   "current": {
@@ -148,7 +153,6 @@
     "label": "next ARI measurement",
     "line": "Each release scores the public record as it stands when the questions are asked."
   },
-  "evidenceMore": "These five are what an engine finds when it reads John’s name today. The gap list below sets them in the order the scorecard weighs them.",
   "content": {
     "heading": "Your content is not the problem. Where it's placed is.",
     "creditLead": "Your production is real, and it is consistent.",
@@ -185,14 +189,6 @@
       {
         "k": "LinkedIn",
         "v": "Almost nothing. LinkedIn is where AI professionals spend their working day, and even Ruth Krishnan, who holds the only perfect score in this study, built a presence there and let it lapse about ten months ago."
-      },
-      {
-        "k": "YouTube",
-        "v": "Your channel sits unclaimed."
-      },
-      {
-        "k": "Google",
-        "v": "You have no profile at all."
       }
     ],
     "buyer": [
@@ -201,8 +197,6 @@
       "Some of your own clients work in AI.",
       "Buyers like that ask an AI assistant who to hire."
     ],
-    "buyerResult": "Across twelve answers from ChatGPT, Gemini, and Perplexity, your name came up zero times.",
-    "method": "The citations show what the record says. The 20 point record inspection is the full list behind them.",
     "synthesis": [
       {
         "k": "Trusted by Clients",
@@ -439,122 +433,9 @@
     ],
     "disputeEmail": "parry@moreprofitusa.com"
   },
-  "luxury": {
-    "heading": "The luxury question",
-    "segment": "John’s verified average sale is about two million dollars. Luxury is his home segment, so the luxury question was put to all three engines.",
-    "engines": [
-      {
-        "name": "Gemini",
-        "named": [
-          "Gregg Lynn Team",
-          "Nina Hatvany Team",
-          "Max Armour",
-          "Joel Goodrich",
-          "The Lurie Group",
-          "Philip Farr",
-          "Helena Zaludova"
-        ]
-      },
-      {
-        "name": "ChatGPT",
-        "named": [
-          "Gregg Lynn Team",
-          "Colleen Cotter Group",
-          "Charles Jacob",
-          "Mia Takami",
-          "Philip Farr"
-        ]
-      },
-      {
-        "name": "Perplexity",
-        "named": [
-          "Helena Zaludova",
-          "Philip Farr",
-          "Frank Nolan"
-        ]
-      }
-    ],
-    "absent": "John Solaegui was named in none of them.",
-    "read": [
-      {
-        "n": "0 of 9",
-        "k": "on the core questions"
-      },
-      {
-        "n": "0 of 3",
-        "k": "on luxury"
-      },
-      {
-        "n": "0",
-        "k": "mentions in twelve answers"
-      }
-    ],
-    "note": "This wider read sits beside the ARI Score, not inside it. His ARI Score stays 0 of 100, and he was named in 0 of 6 answers on the core questions."
-  },
   "standingsHead": {
     "heading": "The current ARI release for San Francisco",
     "sub": "ARI Score out of 100, on the corrected scorecard, for every agent the engines named."
-  },
-  "gaps": {
-    "heading": "John’s record, gap by gap",
-    "sub": "Each line of the scorecard, in the order it weighs a record, with what the record showed when it was read.",
-    "items": [
-      {
-        "id": "google",
-        "shows": "No claimed Google Business Profile was found in two direct checks, and no Google reviews sit behind his name. His 113 reviews are on FastExpert, Yelp and Birdeye."
-      },
-      {
-        "id": "citations",
-        "shows": "No portal, and his third-party profiles read as dim in the field map. Birdeye is unclaimed and lists 1400 Van Ness Avenue, against 1699 Van Ness Avenue everywhere else."
-      },
-      {
-        "id": "flagship",
-        "shows": "The field map reads his own site as dim: present but thin. It was not cited in any of the six answers."
-      },
-      {
-        "id": "top",
-        "shows": "Not found in Google’s top results for the same three buyer questions."
-      },
-      {
-        "id": "youtube",
-        "shows": "A channel under the Haven Group name appears to exist. It is unclaimed and unbuilt."
-      }
-    ],
-    "named": "Named by the engines, 0 of 35, is not on this list. It is earned in the answers themselves.",
-    "statement": "A completed record on this scorecard scores in the 30s to 40s before being named enters it."
-  },
-  "calc": {
-    "heading": "Score a record on the ARI scorecard",
-    "sub": "The published scorecard, scored exactly. It starts at John’s record as measured, and places any total against the current release."
-  },
-  "work": [
-    {
-      "title": "A Google Business Profile, built properly",
-      "body": "The profile the engines and Google Maps read, claimed and complete."
-    },
-    {
-      "title": "A review engine",
-      "body": "His review flow pointed at Google first and Zillow second."
-    },
-    {
-      "title": "A profile alignment pass",
-      "body": "Every profile claimed, and one set of facts everywhere."
-    },
-    {
-      "title": "His YouTube, claimed",
-      "body": "Claimed, built, and connected to the record."
-    },
-    {
-      "title": "The monthly scoreboard",
-      "body": "The same three questions re-run each month, and the field re-scored."
-    },
-    {
-      "title": "White Glove Service",
-      "body": "Your existing content, placed on the platforms AI reads before it names an agent."
-    }
-  ],
-  "roadmap": {
-    "heading": "Your road from 0 to named"
   },
   "whiteGlove": {
     "heading": "The White Glove Recommendation Service",
@@ -607,5 +488,46 @@
     "guide": "/scorecard/guide/",
     "guideLabel": "Read the public AI Recommendation Index guide",
     "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers, and named when customers ask search who to hire. He is not new to this, he is true to this. Now he is doing the same work for professionals."
+  },
+  "research": {
+    "heading": "The research: five citations from John’s public record",
+    "sub": "What an AI engine finds when it reads his name, checked by hand, in the order the scorecard weighs it.",
+    "rest": [
+      {
+        "k": "His own site",
+        "v": "Read as present but thin. 0 of 15 points."
+      },
+      {
+        "k": "Google top results",
+        "v": "Not found for the same three buyer questions. 0 of 10 points."
+      },
+      {
+        "k": "Named by the engines",
+        "v": "Earned in the answers themselves. 0 of 35 points."
+      }
+    ],
+    "restHead": "The rest of the scorecard"
+  },
+  "solutions": {
+    "heading": "Solutions",
+    "sub": "The first three steps on the road from 0 to named.",
+    "items": [
+      {
+        "title": "Claim and build the Google Business Profile",
+        "body": "Claim the profile under John’s name and fill in every field. It is the record Google Maps and the AI engines read first when they look for an agent. Built properly, it gives his reviews a place to count."
+      },
+      {
+        "title": "Put his reviews to work on Google",
+        "body": "His clients already write him strong reviews. Point every new review request at Google first and Zillow second. The praise then lands where the engines look."
+      },
+      {
+        "title": "Claim and correct the citation layer",
+        "body": "Claim every directory and portal profile that carries his name, starting with the unclaimed ones. Give all of them one set of facts: one address, one career history, one team name. When the directories agree, the engines trust what they say."
+      }
+    ],
+    "locked": 3,
+    "lockedLine": "The full plan, every remaining step on the road from 0 to named, is built in a full audit.",
+    "button": "Book the full audit",
+    "emailSubject": "Full audit, John Solaegui"
   }
 }

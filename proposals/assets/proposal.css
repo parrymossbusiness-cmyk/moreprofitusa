@@ -170,20 +170,20 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppCmp i{align-self:center;font:900 var(--t-sm)/1 var(--pp-display);font-style:normal;color:var(--pp-gold-deep)}
 
 /* ---------- distribution: your content is not the problem ---------- */
-.ppRuns .ppHead h2{max-width:22ch;font-size:var(--t-2xl)}
+.ppRuns .ppHead h2,.ppRunsH{max-width:22ch;font-size:var(--t-2xl)}
 .ppRunsPart{display:grid;gap:var(--s-6);padding:var(--s-7) 0;border-top:1px solid var(--pp-line);align-content:center}
 .ppCredits{margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s-5)}
 .ppCredits div{border-top:4px solid var(--pp-navy);padding-top:var(--s-4);display:grid;gap:var(--s-2);align-content:start}
 .ppCredits dt{font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-navy)}
 .ppCredits dd{margin:0;color:var(--pp-soft);font-size:var(--t-sm)}
 .ppSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:var(--pp-col);align-items:stretch}
-.ppSplit h3{font:700 var(--t-sm)/1.3 var(--pp-body);color:var(--pp-soft);margin:0 0 var(--s-4)}
+.ppSplit h3,.ppSplit h4{font:700 var(--t-sm)/1.3 var(--pp-body);color:var(--pp-soft);margin:0 0 var(--s-4)}
 .ppSplitOn{background:var(--pp-navy);color:var(--pp-on-navy);padding:var(--s-6)}
-.ppSplitOn h3{color:var(--pp-on-navy-soft)}
+.ppSplitOn h3,.ppSplitOn h4{color:var(--pp-on-navy-soft)}
 .ppSplitOn p{margin:0}
 .ppSplitBig{font:900 var(--t-xl)/1.05 var(--pp-display);color:var(--pp-gold);margin-bottom:var(--s-4)!important}
 .ppSplitOff{background:var(--pp-red);color:var(--pp-card);padding:var(--s-6)}
-.ppSplit .ppSplitOff h3{color:var(--pp-on-red-soft)}
+.ppSplit .ppSplitOff h3,.ppSplit .ppSplitOff h4{color:var(--pp-on-red-soft)}
 .ppSplitOff .ppDl dt{font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-card)}
 .ppSplitOff .ppDl dd{font-weight:400;color:var(--pp-card)}
 .ppSplitOff .ppDl div{border-color:var(--pp-red-line)}
@@ -324,7 +324,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppSteps h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);margin:0 0 var(--s-2)}
 .ppSteps p{margin:0;color:var(--pp-soft);max-width:58ch}
 
-/* ---------- gap list: the record line by line, in rubric order ---------- */
+/* ---------- gap list: the record line by line, in scorecard order ---------- */
 .ppGaps .ppSteps li{grid-template-columns:88px minmax(0,1fr) auto}
 .ppGapPts{margin:0;display:grid;justify-items:end;gap:var(--s-1);color:var(--pp-soft);font-size:var(--t-sm);white-space:nowrap}
 .ppGapPts b{font:900 var(--t-xl)/.9 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
@@ -466,3 +466,35 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppScene,.ppSlot,.ppMinor li,.ppEnd,.ppTrackWrap,.ppReplay,.ppBrkFill{transition:none}
 }
 .ppTableWrap[hidden]{display:none}
+
+/* ---------- research: the citations carry the points each factor weighs; the distribution argument closes it ---------- */
+.ppCitePts{margin:var(--s-3) 0 0;font:800 var(--t-sm)/1.3 var(--pp-display);color:var(--pp-gold-deep)}
+.ppRest{margin-top:var(--s-8);border-top:3px solid var(--pp-navy);padding-top:var(--s-5)}
+.ppRest h3{font:800 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-navy);margin:0 0 var(--s-4)}
+.ppEv .ppRuns{margin-top:var(--s-8)}
+.ppRunsH{font-weight:900;line-height:1.06;font-family:var(--pp-display);color:var(--pp-navy);letter-spacing:-.015em;margin:0 0 var(--s-4)}
+
+/* ---------- solutions: three shown, the rest of the road blurred until the full audit ---------- */
+.ppLocked{display:grid;user-select:none;pointer-events:none}
+.ppLockRow{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--s-5);padding:var(--s-6) 0;border-bottom:1px solid var(--pp-line);filter:blur(5px);opacity:.55}
+.ppLockRow > div{display:grid;gap:var(--s-3);align-content:start}
+.ppLockRow i{display:block;height:14px;width:var(--w);background:var(--pp-soft);border-radius:3px}
+.ppLockRow i:first-child{height:22px;background:var(--pp-navy)}
+.ppLockCta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-5);margin-top:var(--s-7);padding:var(--s-6);background:var(--pp-navy)}
+.ppLockCta p{margin:0;max-width:48ch;font:800 var(--t-md)/1.35 var(--pp-display);color:var(--pp-card)}
+.ppSol a:focus-visible{outline:3px solid var(--pp-gold);outline-offset:3px}
+@media (max-width:640px){.ppLockRow{grid-template-columns:48px minmax(0,1fr);gap:var(--s-4)}}
+
+/* ---------- the film's last card: the six answers, then the line; the deck above states the finding ---------- */
+.ppTally,.js.film .isFilm .ppScene.ppTally{grid-template-columns:minmax(0,1fr);gap:var(--s-5)}
+.ppSlots{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ppSlot{padding:var(--s-4) var(--s-3)}
+.ppSlot b{font-size:var(--t-sm)}
+@media (max-width:640px){
+  .ppSlots{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ppSlot{padding:var(--s-2)}
+  .ppSlot b{font-size:var(--t-xs)}
+  .ppTag{font-size:var(--t-md)}
+  .ppTally,.js.film .isFilm .ppScene.ppTally{gap:var(--s-3)}
+}
+.foot a:focus-visible{outline-color:var(--pp-gold)}

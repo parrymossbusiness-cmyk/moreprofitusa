@@ -4,7 +4,7 @@
 // Every person-specific value lives in prospect.json. The standings and the rubric come from the ARI release
 // (ari/_data/san-francisco.json, scored by ari/_tools/release.mjs), the same source the scorecard guide is written from.
 // The page is rendered to static HTML (readable with scripting off), and the same JSON is embedded for the film,
-// the rubric calculator and the countdown.
+// and the countdown.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,9 +29,8 @@ const engines = d.test.engines;
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
 
 // ---------- 1. Hero film ----------
-const slots = engines.flatMap((e) => d.test.questions.map((_, i) => `<li class="ppSlot"><b>${esc(e)}</b><span>Question ${i + 1}</span><em>Not named</em></li>`)).join('');
+const slots = engines.flatMap((e) => d.test.questions.map((_, i) => `<li class="ppSlot"><b>${esc(e)}</b><span>Question ${i + 1}</span></li>`)).join('');
 const cards = others.map((r) => `<li class="ppCard"><b>${esc(r.name)}</b></li>`).join('');
-const [lead, ...rest] = d.finding;
 const hero = `
 <section class="ppHero" id="film" aria-labelledby="ppHeroH">
 <div class="wrap ppHeroIn">
@@ -44,7 +43,7 @@ const hero = `
 </div>
 <div class="ppReel">
 <div class="ppStage isFilm" data-film tabindex="-1">
-<p class="sr">On ${esc(d.test.dateLabel)}, ${esc(engines.join(' and '))} were asked three buyer questions in ${esc(d.test.sessions)}. ${esc(P.name)} was named in ${lead.count} of ${N} answers, the ${esc(P.team)} in ${rest[0]?.count ?? 0} of ${N}, and his site was cited in ${rest[1]?.count ?? 0} of ${N}.</p>
+<p class="sr">A short film of the test: the three buyer questions, asked on ${esc(engines.join(' and '))}, and the six answers counted.</p>
 <div class="ppScene ppSlate on" data-scene="slate" aria-hidden="true">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
 <p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(engines.join(' and '))}.</p>
@@ -54,9 +53,7 @@ const hero = `
 <ol class="ppQs">${d.test.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
 </div>
 <div class="ppScene ppTally" data-scene="tally" aria-hidden="true">
-<div class="ppCount"><p class="ppCountN"><b data-count>${lead.count}</b> of <span data-of>${N}</span></p><p class="ppCountL">${esc(lead.label)}</p></div>
 <ol class="ppSlots" data-slots>${slots}</ol>
-<ul class="ppMinor">${rest.map((f) => `<li><span>${esc(f.label)}</span><b>${f.count} of ${N}</b></li>`).join('')}</ul>
 <div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p>${d.page.privateNote ? `<p class="ppNote">${esc(d.page.privateNote)}</p>` : ''}</div>
 </div>
 <button class="ppReplay" type="button" data-replay hidden>Replay</button>
@@ -98,22 +95,11 @@ const fig = (e) => {
   if (e.kind === 'compare') return `<div class="ppCmp"><div><span>${esc(e.left.k)}</span><b class="ppVerdict">${esc(e.left.v)}</b></div><i aria-hidden="true">vs</i><div><span>${esc(e.right.k)}</span><b class="ppVerdict">${esc(e.right.v)}</b></div></div>`;
   return '';
 };
-const evidence = `
-<section class="ppSec ppEv" id="evidence" aria-labelledby="ppEvH">
-<div class="wrap">
-<div class="ppHead"><h2 id="ppEvH">Five citations from John&rsquo;s public record</h2>
-<p>What an AI engine finds when it reads ${esc(P.first)}&rsquo;s name, and checked by hand.</p></div>
-<ol class="ppCites">${d.evidence.map((e, i) => `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppCiteF">${fig(e)}</div></li>`).join('')}</ol>${d.evidenceMore ? `
-<p class="ppCiteMore">${esc(d.evidenceMore)}</p>` : ''}
-</div>
-</section>`;
-
-// ---------- 3b. Content: where it runs ----------
+const Rs = d.research;
 const C = d.content;
-const content = !C ? '' : `
-<section class="ppSec ppRuns" id="distribution" aria-labelledby="ppRunsH">
-<div class="wrap">
-<div class="ppHead ppHeadWide"><h2 id="ppRunsH">${esc(C.heading)}</h2></div>
+const distribution = !C ? '' : `
+<div class="ppRuns" id="distribution">
+<div class="ppHead ppHeadWide"><h3 class="ppRunsH">${esc(C.heading)}</h3></div>
 <div class="ppRunsPart">
 <p class="ppLead">${esc(C.creditLead)}</p>
 <dl class="ppCredits">${C.credits.map((c) => `<div><dt>${esc(c.k)}</dt><dd>${esc(c.v)}</dd></div>`).join('')}</dl>
@@ -122,19 +108,26 @@ const content = !C ? '' : `
 <div class="ppRunsPart">
 <p class="ppLead">${esc(C.gapLead)}</p>
 <div class="ppSplit">
-<div class="ppSplitOn"><h3>${esc(C.runs.label)}</h3><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
-<div class="ppSplitOff"><h3>Where almost nothing runs</h3><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
+<div class="ppSplitOn"><h4>${esc(C.runs.label)}</h4><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
+<div class="ppSplitOff"><h4>Where almost nothing runs</h4><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
 <div class="ppBuyerBox"><ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
-<p class="ppResult">${esc(C.buyerResult)}</p>
 </div>
-<div class="ppRunsPart">
-${C.synthesis ? `<dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
+${C.synthesis ? `<div class="ppRunsPart">
+<dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
 <p class="ppLead">${esc(C.synthesisClose)}</p>
-` : ''}<p class="ppMethod">${esc(C.method)}</p>
-</div>
+</div>` : ''}
+</div>`;
+const research = `
+<section class="ppSec ppEv" id="research" aria-labelledby="ppEvH">
+<div class="wrap">
+<div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
+<p>${esc(Rs.sub)}</p></div>
+<ol class="ppCites">${d.evidence.map((e, i) => `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`).join('')}</ol>
+${Rs.rest ? `<div class="ppRest"><h3>${esc(Rs.restHead)}</h3><dl class="ppDl">${Rs.rest.map((r) => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl></div>` : ''}
+${distribution}
 </div>
 </section>`;
 
@@ -189,72 +182,16 @@ const map = !M ? '' : `
 </section>`;
 
 // ---------- 3e. Luxury ----------
-const X = d.luxury;
-const luxury = !X ? '' : `
-<section class="ppSec ppLux" id="luxury" aria-labelledby="ppLuxH">
+// ---------- 5. Solutions: three shown, the rest of the road held for the full audit ----------
+const S = d.solutions;
+const solutions = !S ? '' : `
+<section class="ppSec ppWork ppSol" id="solutions" aria-labelledby="ppSolH">
 <div class="wrap">
-<div class="ppHead"><h2 id="ppLuxH">${esc(X.heading)}</h2><p>${esc(X.segment)}</p></div>
-<div class="ppLuxGrid">${X.engines.map((e) => `<div class="ppLuxCol"><h3>${esc(e.name)} named</h3><ol>${e.named.map((n) => `<li>${esc(n)}</li>`).join('')}</ol><p class="ppLuxMiss">${esc(P.name)}: not named</p></div>`).join('')}</div>
-<div class="ppLuxRead">
-<p class="ppLead">${esc(X.absent)}</p>
-<dl class="ppReadDl">${X.read.map((r) => `<div><dd>${esc(r.n)}</dd><dt>${esc(r.k)}</dt></div>`).join('')}</dl>
-<p class="ppLuxNote">${esc(X.note)}</p>
-</div>
-</div>
-</section>`;
-
-// ---------- 4. Rubric calculator ----------
-// One control per rubric line, in rubric order. Being named is shown but locked: it is earned in the answers.
-const ctrl = (l) => {
-  const cur = d.current[l.id] ?? 0;
-  return `<fieldset class="ppCtl"><legend>${esc(l.label)}</legend><p class="ppCtlSays">${esc(l.rule)}</p><div class="ppSeg">${l.options.map((o) => `<label><input type="radio" name="ctl-${l.id}" value="${o.pts}" data-line="${l.id}"${o.pts === cur ? ' checked' : ''}><span>${esc(o.label)}<small>${o.pts}</small></span></label>`).join('')}</div></fieldset>`;
-};
-const brk = [
-  `<li class="ppLock"><div class="ppBrkT"><b>${esc(d.rubric.engines.label)}</b><span>Earned in the answers, not set here. ${esc(d.rubric.engines.rule)}</span></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${d.current.engines / d.rubric.engines.max}"></span></span><span class="ppBrkV"><b>${d.current.engines}</b> of ${d.rubric.engines.max}</span></li>`,
-  ...d.rubric.lines.map((l) => `<li data-brk="${l.id}"><div class="ppBrkT"><b>${esc(l.label)}</b></div><span class="ppBrkBar"><span class="ppBrkFill" style="--s:${(d.current[l.id] ?? 0) / l.max}"></span></span><span class="ppBrkV"><b>${d.current[l.id] ?? 0}</b> of ${l.max}</span></li>`),
-].join('');
-const startTotal = me.score;
-const sim = `
-<section class="ppSec ppSim" id="calculator" aria-labelledby="ppSimH">
-<div class="wrap">
-<div class="ppHead"><h2 id="ppSimH">${esc(d.calc.heading)}</h2>
-<p>${esc(d.calc.sub)}</p></div>
-<form class="ppSimGrid" data-sim onsubmit="return false">
-<div class="ppCtls">${d.rubric.lines.map(ctrl).join('')}<button class="ppGhost ppReset" type="reset">Back to John&rsquo;s record</button></div>
-<div class="ppBoard" aria-live="polite">
-<p class="ppTotal"><b data-total>${startTotal}</b><span>of ${d.rubric.max}</span></p>
-<p class="ppPlace" data-place></p>
-<ul class="ppBrk">${brk}</ul>
-</div>
-</form>
-</div>
-</section>`;
-
-// ---------- 4b. Gap list ----------
-const G = d.gaps;
-const lineOf = Object.fromEntries(R.columns.map((c) => [c.id, c]));
-const gaps = !G ? '' : `
-<section class="ppSec ppWork ppGaps" id="gaps" aria-labelledby="ppGapsH">
-<div class="wrap">
-<div class="ppHead"><h2 id="ppGapsH">${esc(G.heading)}</h2><p>${esc(G.sub)}</p></div>
-<ol class="ppSteps">${G.items.map((g, i) => { const c = lineOf[g.id]; const have = d.current[g.id] ?? 0; return `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(c.label)}</h3><p>${esc(g.shows)}</p></div><p class="ppGapPts"><b>${have}</b> of ${c.max}<span>${c.max - have} points open</span></p></li>`; }).join('')}</ol>
-<p class="ppGapNamed">${esc(G.named)}</p>
-<p class="ppGapState">${esc(G.statement)}</p>
-${G.inspection ? `<p class="ppGapIn">${esc(G.inspection.lead)}</p>
-<dl class="ppInspect">
-<div><dt>Points checked</dt><dd>${G.inspection.checked}</dd></div>
-<div><dt>In good shape</dt><dd>${G.inspection.good}</dd></div>
-<div class="ppInspectAttn"><dt>Need attention</dt><dd>${G.inspection.attention}</dd></div>
-</dl>` : ''}
-</div>
-</section>`;
-
-// ---------- 5. Roadmap ----------
-const work = !d.work ? '' : `
-<section class="ppSec ppWork" id="roadmap" aria-labelledby="ppWorkH">
-<div class="wrap">
-<div class="ppHead"><h2 id="ppWorkH">${esc(d.roadmap?.heading || 'The work, in order')}</h2></div>
-<ol class="ppSteps">${d.work.map((w, i) => `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p></div></li>`).join('')}</ol>
+<div class="ppHead"><h2 id="ppSolH">${esc(S.heading)}</h2><p>${esc(S.sub)}</p></div>
+<ol class="ppSteps">${S.items.map((w, i) => `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p></div></li>`).join('')}</ol>
+<div class="ppLocked" aria-hidden="true">${Array.from({ length: S.locked }, (_, i) => `<div class="ppLockRow"><span class="ppStepN">${S.items.length + i + 1}</span><div><i style="--w:${[62, 48, 56][i % 3]}%"></i><i style="--w:${[88, 80, 92][i % 3]}%"></i><i style="--w:${[54, 70, 40][i % 3]}%"></i></div></div>`).join('')}</div>
+<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
+<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>
 </div>
 </section>`;
 
@@ -320,13 +257,13 @@ ${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 </div>
 </section>`;
 
-const body = [hero, standings, map, evidence, content, buyer, luxury, gaps, sim, work, glove, timing, close, record].join('\n');
+const body = [hero, standings, map, research, buyer, solutions, timing, glove, close, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))
   .replace('{{DESCRIPTION}}', esc(d.page.description))
   .replaceAll('{{VERSION}}', version)
   .replace('{{BODY}}', () => body)
-  .replace('{{DATA}}', () => JSON.stringify(d).replace(/</g, '\\u003c'));
+  .replace('{{DATA}}', () => JSON.stringify({ test: d.test, finding: d.finding }).replace(/</g, '\\u003c'));
 writeFileSync(join(dir, 'index.html'), html);
 console.log(`wrote ${join(dir, 'index.html')} (${html.length} bytes)`);

@@ -70,8 +70,7 @@
       if (ticker) ticker.classList.add('on', 'isSettled');
       slots.concat(minor).forEach((x) => x.classList.add('on'));
       end.classList.add('on');
-      count.textContent = d.finding[0].count;
-      of.textContent = total;
+      if (count) { count.textContent = d.finding[0].count; of.textContent = total; }
       stage.classList.add('isDone');
       stage.dataset.state = 'done';
       if (replay) replay.hidden = false;
@@ -93,8 +92,7 @@
       stage.classList.remove('isDone');
       if (ticker) ticker.classList.remove('isSettled');
       if (replay) replay.hidden = true;
-      count.textContent = '0';
-      of.textContent = '0';
+      if (count) { count.textContent = '0'; of.textContent = '0'; }
       try {
         // beat 1: the title card, already on screen from the HTML
         await sleep(HOLD, id);
@@ -113,8 +111,7 @@
         await sleep(FADE, id);
         for (let k = 0; k < slots.length; k++) {
           slots[k].classList.add('on');
-          of.textContent = k + 1;
-          count.classList.remove('tick'); void count.offsetWidth; count.classList.add('tick');
+          if (count) { of.textContent = k + 1; count.classList.remove('tick'); void count.offsetWidth; count.classList.add('tick'); }
           await sleep(420, id);
         }
         for (const m of minor) { m.classList.add('on'); await sleep(500, id); }
@@ -143,57 +140,6 @@
     const edge = () => mapWrap.classList.toggle('isScrolled', mapWrap.scrollLeft > 2);
     mapWrap.addEventListener('scroll', edge, { passive: true });
     edge();
-  }
-
-  // ---------- 4. simulator ----------
-  const form = $('[data-sim]');
-  if (form) {
-    const R = d.rubric, cur = d.current;
-    const totalEl = $('[data-total]', form), placeEl = $('[data-place]', form);
-    const field = d.standings.filter((r) => !r.prospect);
-    const me = d.standings.find((r) => r.prospect);
-    const ord = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth'];
-    const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
-    let shown = +totalEl.textContent;
-    const values = () => {
-      const v = { engines: cur.engines || 0 };
-      R.lines.forEach((l) => {
-        const r = form.querySelector(`input[data-line="${l.id}"]:checked`);
-        v[l.id] = r ? +r.value : cur[l.id] || 0;
-      });
-      return v;
-    };
-    const place = (t) => {
-      const ahead = field.filter((r) => r.score > t);
-      const level = field.filter((r) => r.score === t).map((r) => r.name);
-      const pos = ahead.length + 1, of = field.length + 1;
-      let s = `At ${t}, a record places ${ord[pos - 1] || pos} of ${of} in the ${d.edition.release || `${d.edition.name} scores`}`;
-      if (level.length) s += `, level with ${list(level)}`;
-      if (ahead.length) { const a = ahead[ahead.length - 1]; s += `, behind ${a.name} at ${a.score}`; }
-      else s += ', at the top of the field';
-      return s + '.';
-    };
-    const update = () => {
-      const v = values();
-      const t = Object.values(v).reduce((a, b) => a + b, 0);
-      R.lines.forEach((l) => {
-        const li = form.querySelector(`[data-brk="${l.id}"]`);
-        li.querySelector('.ppBrkFill').style.setProperty('--s', v[l.id] / l.max);
-        li.querySelector('.ppBrkV b').textContent = v[l.id];
-      });
-      placeEl.textContent = place(t);
-      form.dataset.total = t;
-      const from = shown, t0 = performance.now(), dur = reduced ? 0 : 450;
-      const step = (n) => {
-        const p = dur ? Math.min(1, (n - t0) / dur) : 1;
-        totalEl.textContent = Math.round(from + (t - from) * p);
-        if (p < 1) requestAnimationFrame(step); else shown = t;
-      };
-      requestAnimationFrame(step);
-    };
-    form.addEventListener('change', update);
-    form.addEventListener('reset', () => setTimeout(update, 0));
-    update();
   }
 
   // ---------- 6. countdown ----------

@@ -57,7 +57,7 @@
         .attr('class', (r) => `ariRow${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
       g.selectAll('rect.ariTrack').data((r) => [r]).join('rect').attr('class', 'ariTrack')
         .attr('x', plotX).attr('y', barY).attr('width', plotW).attr('height', barH).attr('rx', 2);
-      g.selectAll('rect.ariBar').data((r) => [r]).join('rect').attr('class', 'ariBar')
+      g.selectAll('rect.ariBar').data((r) => [r]).join('rect').attr('class', 'ariBar').style('--i', (r) => rows.indexOf(r))
         .attr('x', plotX).attr('y', barY).attr('width', (r) => x(r.score)).attr('height', barH).attr('rx', 2);
       g.selectAll('text.ariName').data((r) => [r]).join('text').attr('class', 'ariName')
         .attr('x', 0).attr('y', (r) => (narrow ? 18 : r.sub ? rowH / 2 - 3 : rowH / 2 + 5)).text((r) => r.name);
@@ -80,6 +80,17 @@
         host.setAttribute('aria-label', `${fig.dataset.ariLabel || 'ARI Score by agent'}: ${data.rows.map((r) => `${r.name}, ${r.score}`).join('; ')}.`);
       }
     };
+    // the bars grow from zero the first time the chart comes into view (transform only; still under reduced motion)
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'IntersectionObserver' in window) {
+      fig.classList.add('isArmed');
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => requestAnimationFrame(() => { fig.classList.remove('isArmed'); fig.classList.add('isGrown'); }));
+      }, { threshold: 0.25 });
+      io.observe(fig);
+    }
     render();
     if (document.fonts) document.fonts.ready.then(render);
     if ('ResizeObserver' in window) {
