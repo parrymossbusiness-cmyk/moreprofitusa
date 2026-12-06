@@ -559,3 +559,29 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppMap .ppLockCta{margin-top:var(--s-8);outline:1px solid var(--pp-navy-line)}
 .ppBookEnd{padding-block:var(--s-8)}
 .ppBookEnd .ppLockCta{margin-top:0}
+
+/* ---------- the film's fixed header: the release and the test, on screen through every scene ---------- */
+.ppHero .ppBrand h1.ppBrandLine{margin:0;font:700 var(--t-md)/1.3 var(--pp-display);color:var(--pp-card);max-width:60ch;letter-spacing:0}
+.ppStageHead{position:relative;z-index:5;padding:var(--s-5) var(--s-6) var(--s-4);border-bottom:1px solid var(--pp-navy-line);background:var(--pp-navy)}
+.ppStageHead .ppSlateDate{margin:0 0 var(--s-2);font-size:var(--t-lg)}
+.ppStageHead .ppSlateLine{max-width:none}
+.ppScenes{display:grid;gap:var(--s-5)}
+html:not(.film) .ppStageHead{padding:0 0 var(--s-4);margin-bottom:var(--s-2)}
+.js.film .ppStage.isFilm{display:flex;flex-direction:column}
+.js.film .isFilm .ppScenes{position:relative;flex:1 1 auto;min-height:0;display:block}
+@media (min-width:641px){.js.film .ppStage.isFilm{height:clamp(380px,calc(100svh - 66px - 150px),470px)}}
+@media (min-width:1100px){
+  html:not(.film) .ppScenes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--pp-col);align-items:start}
+  html:not(.film) .ppScenes .ppAsk{grid-column:1;grid-row:1}
+  html:not(.film) .ppScenes .ppTally{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+}
+@media (max-width:640px){
+  .ppStageHead{padding:var(--s-4) var(--s-4) var(--s-3)}
+  .ppStageHead .ppSlateDate{font-size:var(--t-md)}
+  .ppStageHead .ppSlateLine{font-size:var(--t-sm)}
+  .js.film .ppStage.isFilm{display:grid}
+  .js.film .isFilm .ppScenes{display:grid}
+}
+.mkFb{fill:var(--mk-facebook)}.mkTtInk{fill:var(--mk-tiktok-ink)}.mkTtCyan{fill:var(--mk-tiktok-cyan)}.mkTtRed{fill:var(--mk-tiktok-red)}
+.ariMapMark{overflow:visible}
+@media (max-width:640px){.ppHero .ppBrand h1.ppBrandLine{font-size:var(--t-sm)}}

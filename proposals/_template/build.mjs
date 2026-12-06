@@ -35,22 +35,22 @@ const cards = others.map((r) => `<li class="ppCard"><b>${esc(r.name)}</b></li>`)
 const hero = `
 <section class="ppHero" id="film" aria-labelledby="ppHeroH">
 <div class="wrap ppHeroIn">
-<h1 id="ppHeroH" class="sr">${esc(d.page.heroHead)}</h1>
-<div class="ppBrand"><span class="ppAriMark" aria-hidden="true">ARI</span><p class="ppBrandLine">${esc(d.page.brandLine)}</p></div>
+<div class="ppBrand"><span class="ppAriMark" aria-hidden="true">ARI</span><h1 id="ppHeroH" class="ppBrandLine">${esc(d.page.brandLine)}</h1></div>
 <div class="ppReel">
 <div class="ppStage isFilm" data-film tabindex="-1">
-<p class="sr">A short film of the test: the three buyer questions, asked on ${esc(list(engines))}, and the ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][N] ?? N} answers counted.</p>
-<div class="ppScene ppSlate on" data-scene="slate" aria-hidden="true">
+<div class="ppStageHead">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
 <p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.</p>
 </div>
-<div class="ppScene ppAsk" data-scene="ask" aria-hidden="true">
+<div class="ppScenes">
+<div class="ppScene ppAsk on" data-scene="ask" aria-hidden="true">
 <div class="ppPrompt"><span class="ppPromptN" data-qn>Question 1 of 3</span><p class="ppPromptQ"><span data-qtyped></span><i class="ppCaret"></i><span class="ppQRest" data-qrest>${esc(d.test.questions[0])}</span></p></div>
 <ol class="ppQs">${d.test.questions.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>
 </div>
 <div class="ppScene ppTally" data-scene="tally" aria-hidden="true">
 <ol class="ppSlots" data-slots>${slots}</ol>
 <div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p>${d.page.privateNote ? `<p class="ppNote">${esc(d.page.privateNote)}</p>` : ''}</div>
+</div>
 </div>
 <button class="ppReplay" type="button" data-replay hidden>Replay</button>
 </div>
@@ -92,6 +92,10 @@ const fig = (e) => {
   return '';
 };
 const Rs = d.research;
+const S = d.solutions;
+const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
+<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
+
 const C = d.content;
 const St = d.stands;
 const stands = !St ? '' : `
@@ -129,6 +133,7 @@ ${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>
 <ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></div>` : ''}
+${bookBox}
 </div>
 </section>`;
 
@@ -143,10 +148,6 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 <p class="ppSource">Source: ${esc(x.source)}</p>
 </div></div>`).join('\n')}
 </section>`;
-
-const S = d.solutions;
-const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
-<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
 
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
@@ -181,16 +182,6 @@ ${bookBox}
 </section>`;
 
 // ---------- 3e. Luxury ----------
-// ---------- 5. Solutions: three shown, the rest of the road held for the full audit ----------
-const solutions = !S ? '' : `
-<section class="ppSec ppWork ppSol" id="solutions" aria-labelledby="ppSolH">
-<div class="wrap">
-<div class="ppHead"><h2 id="ppSolH">${esc(S.heading)}</h2><p>${esc(S.sub)}</p></div>
-<ol class="ppSteps">${S.items.map((w, i) => `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p></div></li>`).join('')}</ol>
-<div class="ppLocked" aria-hidden="true">${Array.from({ length: S.locked }, (_, i) => `<div class="ppLockRow"><span class="ppStepN">${S.items.length + i + 1}</span><div><i style="--w:${[62, 48, 56][i % 3]}%"></i><i style="--w:${[88, 80, 92][i % 3]}%"></i><i style="--w:${[54, 70, 40][i % 3]}%"></i></div></div>`).join('')}</div>
-${bookBox}
-</div>
-</section>`;
 const bookEnd = !S ? '' : `
 <section class="ppSec ppBookEnd" id="book" aria-label="${esc(S.button)}">
 <div class="wrap">${bookBox}</div>
@@ -258,7 +249,7 @@ ${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 </div>
 </section>`;
 
-const body = [hero, standings, map, stands, research, buyer, solutions, timing, glove, close, bookEnd, record].join('\n');
+const body = [hero, standings, map, stands, research, buyer, timing, glove, close, bookEnd, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))

@@ -51,7 +51,7 @@
     const qs = d.test.questions, total = d.test.answers;
     const FADE = 520, HOLD = 800, AFTER = 1100, TYPE = 36;
     let run = 0, t0 = 0, tick = 0;
-    let cur = Object.keys(scenes).find((k) => scenes[k].classList.contains('on')) || 'slate';
+    let cur = Object.keys(scenes).find((k) => scenes[k].classList.contains('on')) || 'ask';
     const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => (id === run ? ok() : no()), ms));
     const show = (name) => {
       if (name === cur) return;
@@ -94,7 +94,7 @@
       if (replay) replay.hidden = true;
       if (count) { count.textContent = '0'; of.textContent = '0'; }
       try {
-        // beat 1: the title card, already on screen from the HTML
+        // beat 1: the first question card, already on screen from the HTML, under the fixed header
         await sleep(HOLD, id);
         // beat 2: each question card arrives complete, then types over itself
         for (let i = 0; i < qs.length; i++) {
@@ -125,7 +125,7 @@
         slots.concat(minor).forEach((x) => x.classList.remove('on'));
         end.classList.remove('on');
         card(0);
-        show('slate');
+        show('ask');
         stage.focus({ preventScroll: true });
         play();
       });

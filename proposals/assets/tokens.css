@@ -40,6 +40,10 @@
   --mk-ig-4:#C1358F;
   --mk-ig-5:#6228D7;
   --mk-white:#ffffff;
+  --mk-facebook:#0866FF;
+  --mk-tiktok-ink:#010101;
+  --mk-tiktok-cyan:#25F4EE;
+  --mk-tiktok-red:#FE2C55;
 
   /* type: two faces, one scale */
   --pp-display:Archivo,Inter,-apple-system,"Segoe UI",sans-serif;
