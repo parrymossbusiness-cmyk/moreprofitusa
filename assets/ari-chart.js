@@ -127,12 +127,16 @@
       const W = Math.round(host.clientWidth);
       if (!W) return;
       const narrow = W < 640;
-      const nameW = narrow ? 128 : Math.min(260, Math.round(W * 0.23));
-      const colW = narrow ? 104 : Math.max(96, Math.floor((W - nameW) / cols.length));
+      // the tracked channels follow the scored factors after a gap, and carry no points
+      const nScored = cols.filter((c) => !c.tracked).length;
+      const split = nScored < cols.length ? (narrow ? 14 : 18) : 0;
+      const nameW = narrow ? 128 : Math.min(230, Math.round(W * 0.2));
+      const colW = narrow ? 96 : Math.max(84, Math.floor((W - nameW - split) / cols.length));
+      const colX = (i) => i * colW + (i >= nScored ? split : 0);
       const headH = narrow ? 92 : 84, rowH = narrow ? 54 : 52, gap = mine.length ? 26 : 0, pad = 3;
       const rows = [...field.map((r, i) => ({ ...r, y: headH + i * rowH })), ...mine.map((r, i) => ({ ...r, y: headH + (field.length + i) * rowH + gap }))];
       const H = headH + data.rows.length * rowH + gap + 4;
-      const gridW = colW * cols.length;
+      const gridW = colW * cols.length + split;
       names.attr('width', nameW).attr('height', H).attr('viewBox', `0 0 ${nameW} ${H}`);
       grid.attr('width', gridW).attr('height', H).attr('viewBox', `0 0 ${gridW} ${H}`);
 
@@ -158,8 +162,9 @@
         .selectAll('rect').data([0]).join('rect').attr('class', 'ariMapHatch').attr('width', 2).attr('height', 8);
 
       // header: the factor, then its points, in scorecard order; the points total 100
-      const hg = grid.selectAll('g.ariMapHead').data(cols).join('g').attr('class', 'ariMapHead').attr('transform', (c, i) => `translate(${i * colW},0)`);
-      hg.selectAll('text.ariMapPts').data((c) => [c]).join('text').attr('class', 'ariMapPts').attr('x', colW / 2).attr('y', 16).attr('text-anchor', 'middle').text((c) => `${c.max} points`);
+      const hg = grid.selectAll('g.ariMapHead').data(cols).join('g').attr('class', 'ariMapHead').attr('transform', (c, i) => `translate(${colX(i)},0)`);
+      hg.selectAll('text.ariMapPts').data((c) => [c]).join('text').attr('class', 'ariMapPts').attr('x', colW / 2).attr('y', 16).attr('text-anchor', 'middle').text((c) => (c.tracked ? 'No points' : `${c.max} points`));
+      hg.attr('class', (c) => `ariMapHead${c.tracked ? ' isTracked' : ''}`);
       hg.selectAll('line.ariMapPtsRule').data((c) => [c]).join('line').attr('class', 'ariMapPtsRule').attr('x1', pad + 4).attr('x2', colW - pad - 4).attr('y1', 25).attr('y2', 25);
       hg.selectAll('text.ariMapCol').data((c) => c.lines.map((t, i) => ({ t, i, n: c.lines.length }))).join('text').attr('class', 'ariMapCol')
         .attr('x', colW / 2).attr('text-anchor', 'middle').attr('y', (l) => headH - 14 - (l.n - 1 - l.i) * 15).text((l) => l.t);
@@ -168,14 +173,15 @@
       [names, grid].forEach((svg, k) => svg.selectAll('line.ariMapSep').data(mine.length ? [0] : []).join('line').attr('class', 'ariMapSep')
         .attr('x1', 0).attr('x2', k ? gridW : nameW).attr('y1', headH + field.length * rowH + gap / 2).attr('y2', headH + field.length * rowH + gap / 2));
 
-      const state = (v, max) => (v === max ? 'isLit' : v > 0 ? 'isDim' : 'isDark');
+      const words = { lit: 'Active', dim: 'Dormant', dark: 'None' };
+      const state = (v, max) => (max == null ? { lit: 'isLit', dim: 'isDim', dark: 'isDark' }[v] : v === max ? 'isLit' : v > 0 ? 'isDim' : 'isDark');
       const rg = grid.selectAll('g.ariMapRowG').data(rows, (r) => r.name).join('g').attr('class', (r) => `ariMapRowG${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
       const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i }))).join('g')
-        .attr('class', (c) => `ariMapCell ${state(c.v, c.max)}`).attr('transform', (c) => `translate(${c.i * colW},0)`);
+        .attr('class', (c) => `ariMapCell ${state(c.v, c.max)}${c.max == null ? ' isTracked' : ''}`).attr('transform', (c) => `translate(${colX(c.i)},0)`);
       cg.selectAll('rect.ariMapBox').data((c) => [c]).join('rect').attr('class', 'ariMapBox')
         .attr('x', pad).attr('y', pad).attr('width', colW - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
-        .style('fill', (c) => (c.v > 0 && c.v < c.max ? `url(#${hatchId})` : null));
-      cg.selectAll('text.ariMapV').data((c) => [c]).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => c.v);
+        .style('fill', (c) => ((c.max == null ? c.v === 'dim' : c.v > 0 && c.v < c.max) ? `url(#${hatchId})` : null));
+      cg.selectAll('text.ariMapV').data((c) => [c]).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => (c.max == null ? words[c.v] : c.v));
 
       fig.classList.add('isDrawn');
     };

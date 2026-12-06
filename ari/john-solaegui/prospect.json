@@ -155,32 +155,6 @@
     "line": "Each release scores the public record as it stands when the questions are asked."
   },
   "content": {
-    "heading": "Your content is not the problem. Where it's placed is.",
-    "creditLead": "Your production is real, and it is consistent.",
-    "credits": [
-      {
-        "k": "Daily video",
-        "v": "Published every day"
-      },
-      {
-        "k": "Instagram",
-        "v": "44,691 followers, the largest audience in this study"
-      },
-      {
-        "k": "Blog",
-        "v": "Current"
-      },
-      {
-        "k": "Facebook",
-        "v": "Regular video"
-      },
-      {
-        "k": "Reviews",
-        "v": "Nearly perfect wherever they exist"
-      }
-    ],
-    "creditClose": "Your content team is doing its job.",
-    "gapLead": "The gap is distribution.",
     "runs": {
       "label": "Where nearly everything runs",
       "channels": "Instagram and Facebook",
@@ -236,7 +210,8 @@
     "legend": {
       "lit": "Gold: the factor’s full points",
       "dim": "Hatched: part of the points",
-      "dark": "Dark: no points"
+      "dark": "Dark: no points",
+      "tracked": "Instagram, TikTok and Facebook are tracked and carry no points. Gold: active. Hatched: present but dormant. Dark: none found under the name or the brand."
     }
   },
   "standingsHead": {
@@ -343,5 +318,51 @@
     "lockedLine": "The full plan, every remaining step on the road from 0 to named, is built in a full audit.",
     "button": "Book the full audit",
     "emailSubject": "Full audit, John Solaegui"
+  },
+  "tracked": {
+    "instagram": {
+      "state": "lit",
+      "found": "@havengroupsf, 45K followers, posting December 2026"
+    },
+    "tiktok": {
+      "state": "lit",
+      "found": "@havengroupsf under the Haven Group brand, 297 videos and 3,697 followers"
+    },
+    "facebook": {
+      "state": "lit",
+      "found": "Haven Group SF page, posting December 2026"
+    }
+  },
+  "stands": {
+    "heading": "Where John Solaegui Stands",
+    "lead": "Your content is not the problem. Where it's placed is.",
+    "para": "Your production is real, and it is consistent. Your content team is doing its job. The gap is precise, and it is distribution.",
+    "strengthsHead": "Strengths",
+    "strengths": [
+      {
+        "k": "Daily video",
+        "v": "published every day"
+      },
+      {
+        "k": "Instagram",
+        "v": "44,691 followers, the largest audience in this study"
+      },
+      {
+        "k": "Blog",
+        "v": "current"
+      },
+      {
+        "k": "Facebook",
+        "v": "regular video"
+      },
+      {
+        "k": "TikTok",
+        "v": "active with 297 videos and 3,697 followers"
+      },
+      {
+        "k": "Reviews",
+        "v": "nearly perfect wherever they exist"
+      }
+    ]
   }
 }

@@ -535,3 +535,16 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppInspLocked i + i{justify-self:end;width:56px;background:var(--pp-red)}
 .ppInspNote{margin:var(--s-4) 0 0;font:800 var(--t-base)/1.35 var(--pp-display);color:var(--pp-navy)}
 @media (max-width:640px){.ppInspList{grid-template-columns:minmax(0,1fr)}.ppInspList li{grid-template-columns:28px minmax(0,1fr)}.ppInspV{grid-column:2}.ppInspLocked i + i{justify-self:start}}
+
+/* ---------- Where John Solaegui Stands ---------- */
+.ppStands{background:var(--pp-paper)}
+.ppStandsBig{margin:0;font:900 var(--t-xl)/1.05 var(--pp-display);color:var(--pp-navy);letter-spacing:-.015em;max-width:20ch}
+.ppStrengths{background:var(--pp-navy);color:var(--pp-on-navy);padding:var(--s-6);border-top:4px solid var(--pp-gold)}
+.ppStrengths h3{margin:0 0 var(--s-4);font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-gold)}
+.ppStrengths dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5) var(--pp-col)}
+.ppStrengths div{display:grid;gap:var(--s-1);align-content:start;border-top:1px solid var(--pp-navy-line);padding-top:var(--s-3)}
+.ppStrengths dt{font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-card)}
+.ppStrengths dd{margin:0;font-size:var(--t-sm);color:var(--pp-on-navy)}
+.ppLegendNote{margin:calc(var(--s-5) * -1) 0 var(--s-6);font-size:var(--t-sm);color:var(--pp-on-navy-soft);max-width:var(--pp-measure)}
+@media (max-width:900px){.ppStrengths dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ppStrengths dl{grid-template-columns:minmax(0,1fr)}.ppStandsBig{font-size:var(--t-xl)}}

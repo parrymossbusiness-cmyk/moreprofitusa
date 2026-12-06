@@ -117,7 +117,9 @@ function writeGuide() {
   m = swap(m, /(<table class="gRub">[\s\S]*?)<tbody>[\s\S]*?<\/tbody>/, (_, pre) => pre + rub, 'rubric tbody');
   const S = rubric.citationSources;
   const note = `<p class="gNote">${esc(rubric.notes)}</p>\n<p class="gNote" id="citations-sources">The citations column counts two sources. The portal is ${esc(S.portal)} The profiles are ${esc(S.profiles)} Google is scored in its own column, and YouTube in its own.</p>`;
-  m = swap(m, /<p class="gNote">[^\n]*<\/p>(\n<p class="gNote" id="citations-sources">[^\n]*<\/p>)?/, note, 'rubric note');
+  const Tk = release.tracked;
+  const tracked = Tk ? `\n<p class="gNote" id="tracked-channels">The ARI pages also track ${esc(Tk.channels.slice(0, -1).join(', '))} and ${esc(Tk.channels[Tk.channels.length - 1])} as channel columns beside the scored factors. ${esc(Tk.rule)}</p>` : '';
+  m = swap(m, /<p class="gNote">[^\n]*<\/p>(\n<p class="gNote" id="citations-sources">[^\n]*<\/p>)?(\n<p class="gNote" id="tracked-channels">[^\n]*<\/p>)?/, note + tracked, 'rubric note');
   writeFileSync(mPath, m);
 }
 

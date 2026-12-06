@@ -88,3 +88,7 @@
   .ariMapName.isMe .ariMapNm{font-size:14px}
   .ariMapCol,.ariMapPts{font-size:12px}
 }
+/* tracked channels: no points, so their header reads quieter and their cells carry a word */
+.ariMapHead.isTracked .ariMapPts{fill:var(--pp-on-navy-soft)}
+.ariMapHead.isTracked .ariMapPtsRule{stroke:var(--pp-on-navy-soft);stroke-dasharray:3 3}
+.ariMapCell.isTracked .ariMapV{font:700 13px/1 var(--ari-body)}

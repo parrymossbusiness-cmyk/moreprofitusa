@@ -93,29 +93,32 @@ const fig = (e) => {
 };
 const Rs = d.research;
 const C = d.content;
-const distribution = !C ? '' : `
-<div class="ppRuns" id="distribution">
-<div class="ppHead ppHeadWide"><h3 class="ppRunsH">${esc(C.heading)}</h3></div>
+const St = d.stands;
+const stands = !St ? '' : `
+<section class="ppSec ppRuns ppStands" id="where-he-stands" aria-labelledby="ppStandsH">
+<div class="wrap">
+<div class="ppHead ppHeadWide"><h2 id="ppStandsH">${esc(St.heading)}</h2></div>
+<div class="ppRunsPart ppStandsLead">
+<p class="ppStandsBig">${esc(St.lead)}</p>
+<p class="ppLead">${esc(St.para)}</p>
+<div class="ppStrengths"><h3>${esc(St.strengthsHead)}</h3>
+<dl>${St.strengths.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl></div>
+</div>${C ? `
 <div class="ppRunsPart">
-<p class="ppLead">${esc(C.creditLead)}</p>
-<dl class="ppCredits">${C.credits.map((c) => `<div><dt>${esc(c.k)}</dt><dd>${esc(c.v)}</dd></div>`).join('')}</dl>
-<p class="ppLead">${esc(C.creditClose)}</p>
-</div>
-<div class="ppRunsPart">
-<p class="ppLead">${esc(C.gapLead)}</p>
 <div class="ppSplit">
-<div class="ppSplitOn"><h4>${esc(C.runs.label)}</h4><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
-<div class="ppSplitOff"><h4>Where almost nothing runs</h4><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
+<div class="ppSplitOn"><h3>${esc(C.runs.label)}</h3><p class="ppSplitBig">${esc(C.runs.channels)}</p><p>${esc(C.runs.why)}</p></div>
+<div class="ppSplitOff"><h3>Where almost nothing runs</h3><dl class="ppDl">${C.missing.map((m) => `<div><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join('')}</dl></div>
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
 <div class="ppBuyerBox"><ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
-</div>
-${C.synthesis ? `<div class="ppRunsPart">
+</div>${C.synthesis ? `
+<div class="ppRunsPart">
 <dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
 <p class="ppLead">${esc(C.synthesisClose)}</p>
-</div>` : ''}
-</div>`;
+</div>` : ''}` : ''}
+</div>
+</section>`;
 const research = `
 <section class="ppSec ppEv" id="research" aria-labelledby="ppEvH">
 <div class="wrap">
@@ -126,7 +129,6 @@ ${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>
 <ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></div>` : ''}
-${distribution}
 </div>
 </section>`;
 
@@ -144,14 +146,19 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
-const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by the engines', google: 'Google profile and Google reviews', citations: 'Citations', flagship: 'Flagship site', top: 'Google top results', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'the engines'], google: ['Google profile and', 'Google reviews'], citations: ['Citations'], flagship: ['Flagship site'], top: ['Google top', 'results'], youtube: ['YouTube'] }[c.id], max: c.max }));
-const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => a.points[c.id]) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => d.current[c.id]) }];
-const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
+const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by the engines', google: 'Google profile and Google reviews', citations: 'Citations', flagship: 'Flagship site', top: 'Google top results', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'the engines'], google: ['Google profile', 'and Google', 'reviews'], citations: ['Citations'], flagship: ['Flagship site'], top: ['Google top', 'results'], youtube: ['YouTube'] }[c.id], max: c.max }));
+const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [label], max: null, tracked: true }));
+const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
+mapCols.push(...trackCols);
+const cellOf = (c, pts, tr) => (c.tracked ? tr[c.id].state : pts[c.id]);
+const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked)) }];
+const cellState = (v, max) => (max == null ? v : v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppMapH">${esc(M.heading)}</h2><p>${esc(M.sub)}</p></div>
-<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>
+<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>${M.legend.tracked ? `
+<p class="ppLegendNote">${esc(M.legend.tracked)}</p>` : ''}
 <figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.heading)}">
 <div class="ariMapHost"></div>
 <script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows }).replace(/</g, '\\u003c')}</script>
@@ -160,8 +167,8 @@ const map = !M ? '' : `
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
-<thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span><span class="ppMapPts">${c.max} points</span></th>`).join('')}</tr></thead>
-<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${cellState(v, mapCols[i].max)}"><span>${v}</span></i><span class="sr"> of ${mapCols[i].max} points</span></td>`).join('')}</tr>`).join('')}</tbody>
+<thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span><span class="ppMapPts">${c.tracked ? 'Tracked, no points' : `${c.max} points`}</span></th>`).join('')}</tr></thead>
+<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${cellState(v, mapCols[i].max)}"><span>${mapCols[i].tracked ? stateWords[v] : v}</span></i>${mapCols[i].tracked ? '' : `<span class="sr"> of ${mapCols[i].max} points</span>`}</td>`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
 </div>
@@ -243,7 +250,7 @@ ${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 </div>
 </section>`;
 
-const body = [hero, standings, map, research, buyer, solutions, timing, glove, close, record].join('\n');
+const body = [hero, standings, map, stands, research, buyer, solutions, timing, glove, close, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))

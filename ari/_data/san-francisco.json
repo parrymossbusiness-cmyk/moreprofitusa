@@ -165,6 +165,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@thekrishnanteam, The Krishnan Team, 9,183 followers, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@thekrishnanteam, bio links ruthkrishnan.com, last post November 2022"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Ruth Krishnan, San Francisco Real Estate page, posting November 2026"
+        }
       }
     },
     {
@@ -203,6 +217,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "dim",
+          "found": "@daniellelazierrealestate, Danielle Lazier + Associates, last post February 2021"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Danielle Lazier, Danielle Lazier + Associates, or Vivre"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Danielle Lazier + Associates page, posting November 2026"
+        }
       }
     },
     {
@@ -241,6 +269,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@sanfranciscohomes, Bellings Brothers Real Estate Team, posting December 2026"
+        },
+        "tiktok": {
+          "state": "lit",
+          "found": "@bellingsbrothers, Aaron & Michael Bellings, last post September 14, 2026"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Bellings Brothers Real Estate Team page, posting November 2026"
+        }
       }
     },
     {
@@ -279,6 +321,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@mosaikrealestate, Mosaik Real Estate, founder Michelle Kim, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@mosaikrealestatesf, Mosaik tagline, last post January 2025"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Mosaik Real Estate page, posting November 2026"
+        }
       }
     },
     {
@@ -317,6 +373,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@nealwardproperties, Neal Ward Properties, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Neal Ward or Neal Ward Properties; @nealward has no bio tying it to him"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Neal Ward Properties page, posting November 2026"
+        }
       }
     },
     {
@@ -356,6 +426,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@montgomeryleesf, Montgomery & Lee San Francisco, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@montgomeryleesf, Montgomery + Lee, last post May 2020"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Montgomery & Lee Team page, posting November 2026"
+        }
       }
     },
     {
@@ -394,6 +478,20 @@
         "t": "No",
         "c": "n",
         "yes": false
+      },
+      "tracked": {
+        "instagram": {
+          "state": "dim",
+          "found": "@gullicksengroup, The Gullicksen Group, last post November 2024"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Tim Gullicksen or the Gullicksen Group"
+        },
+        "facebook": {
+          "state": "dark",
+          "found": "The Gullicksen Group page is no longer available"
+        }
       }
     },
     {
@@ -432,6 +530,20 @@
         "t": "Yes",
         "c": "y",
         "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@carriegsf, Carrie Goodman, San Francisco Real Estate, posting November 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@carriegsf, one video, June 2021"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Carrie Goodman (CarrieGSF), posting November 2026"
+        }
       }
     },
     {
@@ -470,6 +582,20 @@
         "t": "No",
         "c": "n",
         "yes": false
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@calvinkamsf, Calvin Kam, posting November 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@calvinkamsfc, Born & Bred SF realtor with Compass, last post February 2026"
+        },
+        "facebook": {
+          "state": "dim",
+          "found": "Calvin Kam, Top San Francisco Realtor page, last post August 2026"
+        }
       }
     },
     {
@@ -508,6 +634,20 @@
         "t": "No",
         "c": "n",
         "yes": false
+      },
+      "tracked": {
+        "instagram": {
+          "state": "dark",
+          "found": "No account found under Janet Feinberg Schindler"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Janet Feinberg Schindler"
+        },
+        "facebook": {
+          "state": "dark",
+          "found": "No account found that could be tied to her"
+        }
       }
     }
   ],
@@ -563,5 +703,15 @@
         "Kinoko Real Estate"
       ]
     }
+  },
+  "tracked": {
+    "checked": "2026-12-06",
+    "channels": [
+      "Instagram",
+      "TikTok",
+      "Facebook"
+    ],
+    "points": 0,
+    "rule": "Tracked channels carry no points. Each is checked under both the agent's own name and the agency or team brand the agent owns, never the name alone. Active means a post in the 90 days before the check; dormant means an account that is present with no post in that window; none means no account was found under the name or the brand."
   }
 }
