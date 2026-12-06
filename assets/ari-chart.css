@@ -92,3 +92,9 @@
 .ariMapHead.isTracked .ariMapPts{fill:var(--pp-on-navy-soft)}
 .ariMapHead.isTracked .ariMapPtsRule{stroke:var(--pp-on-navy-soft);stroke-dasharray:3 3}
 .ariMapCell.isTracked .ariMapV{font:700 13px/1 var(--ari-body)}
+/* blurred marks where a number would be: drawn shapes, no digits in the page or its source */
+.ariMapBlur{fill:var(--pp-on-navy-soft);opacity:.85}
+.ariMapCell.isLit .ariMapBlur{fill:var(--ari-navy)}
+.ariMapCell.isDim .ariMapBlur{fill:var(--pp-card)}
+.gBlur{display:block;height:11px;width:var(--w,60%);max-width:96px;margin-top:5px;border-radius:3px;background:currentColor;opacity:.55;filter:blur(3.5px)}
+.gTable td.y .gBlur,.gTable td.n .gBlur{opacity:.7}

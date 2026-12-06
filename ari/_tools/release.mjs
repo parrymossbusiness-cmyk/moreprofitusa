@@ -70,7 +70,7 @@ function writeGuide() {
   const stPath = join(root, 'scorecard/guide/standings/index.html');
   let st = readFileSync(stPath, 'utf8');
   const head = `<thead><tr><th scope="col">Agent / team</th>${cols.map((c) => `<th scope="col">${esc(c.head)}</th>`).join('')}<th scope="col" class="gScoreH">${scoreName}</th></tr></thead>`;
-  const body = `<tbody>${standings.map((a) => `<tr><th scope="row"><a href="/scorecard/guide/agents/#${a.id}">${esc(a.name)}</a><span class="gRest">${esc(a.rest)}</span></th>${cols.map((c) => { const x = cells(a)[c.id]; return `<td class="${x.c}" data-col="${esc(c.head)}">${esc(x.t)}</td>`; }).join('')}<td class="gScore" data-col="${scoreName}"><b>${a.score}</b><span>of ${rubric.max}</span></td></tr>`).join('')}</tbody>`;
+  const body = `<tbody>${standings.map((a) => `<tr><th scope="row"><a href="/scorecard/guide/agents/#${a.id}">${esc(a.name)}</a><span class="gRest">${esc(a.rest)}</span></th>${cols.map((c) => { const x = cells(a)[c.id]; return `<td class="${x.c}" data-col="${esc(c.head)}"><b class="gBlur" aria-hidden="true" style="--w:${[64, 48, 80, 40, 56][(a.score + c.max) % 5]}%"></b></td>`; }).join('')}<td class="gScore" data-col="${scoreName}"><b>${a.score}</b><span>of ${rubric.max}</span></td></tr>`).join('')}</tbody>`;
   st = swap(st, /<thead>[\s\S]*?<\/thead>/, head, 'standings thead');
   st = swap(st, /<tbody>[\s\S]*?<\/tbody>/, body, 'standings tbody');
   // the D3 chart of the same totals, with share controls, above the table

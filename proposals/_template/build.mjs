@@ -124,7 +124,7 @@ const research = `
 <div class="wrap">
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p></div>
-<ol class="ppCites">${d.evidence.map((e, i) => `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`).join('')}</ol>
+<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? `<li class="ppCite ppCiteHeld"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><p class="sr">Citation ${i + 1} is set out in the full audit.</p><div class="ppHeldBars" aria-hidden="true"><i style="--w:${[78, 64][i % 2]}%"></i><i style="--w:${[46, 58][i % 2]}%"></i><i class="isPts" style="--w:${[52, 40][i % 2]}%"></i></div></div><div class="ppCiteF ppHeldBars ppHeldFig" aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<i style="--w:${[92, 70, 84, 60, 76][k]}%"></i>`).join('')}</div></li>` : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}</ol>
 ${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>${esc(Rs.inspection.lead)}</p>
 <ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
@@ -144,15 +144,20 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 </div></div>`).join('\n')}
 </section>`;
 
+const S = d.solutions;
+const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
+<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
+
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
 const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by the engines', google: 'Google profile and Google reviews', citations: 'Citations', flagship: 'Flagship site', top: 'Google top results', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'the engines'], google: ['Google profile', 'and Google', 'reviews'], citations: ['Citations'], flagship: ['Flagship site'], top: ['Google top', 'results'], youtube: ['YouTube'] }[c.id], max: c.max }));
 const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [label], max: null, tracked: true }));
 const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
 mapCols.push(...trackCols);
-const cellOf = (c, pts, tr) => (c.tracked ? tr[c.id].state : pts[c.id]);
+const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
+const cellOf = (c, pts, tr) => (c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
 const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked)) }];
-const cellState = (v, max) => (max == null ? v : v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
+const pointWords = { lit: 'full points', dim: 'part of the points', dark: 'no points' };
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
 <div class="wrap">
@@ -168,24 +173,27 @@ const map = !M ? '' : `
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
 <thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span><span class="ppMapPts">${c.tracked ? 'Tracked, no points' : `${c.max} points`}</span></th>`).join('')}</tr></thead>
-<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${cellState(v, mapCols[i].max)}"><span>${mapCols[i].tracked ? stateWords[v] : v}</span></i>${mapCols[i].tracked ? '' : `<span class="sr"> of ${mapCols[i].max} points</span>`}</td>`).join('')}</tr>`).join('')}</tbody>
+<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<b class="ppNumBlur" aria-hidden="true"></b><span class="sr">${pointWords[v]}</span>`}</i></td>`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
+${bookBox}
 </div>
 </section>`;
 
 // ---------- 3e. Luxury ----------
 // ---------- 5. Solutions: three shown, the rest of the road held for the full audit ----------
-const S = d.solutions;
 const solutions = !S ? '' : `
 <section class="ppSec ppWork ppSol" id="solutions" aria-labelledby="ppSolH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppSolH">${esc(S.heading)}</h2><p>${esc(S.sub)}</p></div>
 <ol class="ppSteps">${S.items.map((w, i) => `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(w.title)}</h3><p>${esc(w.body)}</p></div></li>`).join('')}</ol>
 <div class="ppLocked" aria-hidden="true">${Array.from({ length: S.locked }, (_, i) => `<div class="ppLockRow"><span class="ppStepN">${S.items.length + i + 1}</span><div><i style="--w:${[62, 48, 56][i % 3]}%"></i><i style="--w:${[88, 80, 92][i % 3]}%"></i><i style="--w:${[54, 70, 40][i % 3]}%"></i></div></div>`).join('')}</div>
-<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
-<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>
+${bookBox}
 </div>
+</section>`;
+const bookEnd = !S ? '' : `
+<section class="ppSec ppBookEnd" id="book" aria-label="${esc(S.button)}">
+<div class="wrap">${bookBox}</div>
 </section>`;
 
 // ---------- 5b. White Glove Recommendation Service ----------
@@ -250,7 +258,7 @@ ${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 </div>
 </section>`;
 
-const body = [hero, standings, map, stands, research, buyer, solutions, timing, glove, close, record].join('\n');
+const body = [hero, standings, map, stands, research, buyer, solutions, timing, glove, close, bookEnd, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))

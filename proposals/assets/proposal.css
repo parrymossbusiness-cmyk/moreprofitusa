@@ -548,3 +548,14 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppLegendNote{margin:calc(var(--s-5) * -1) 0 var(--s-6);font-size:var(--t-sm);color:var(--pp-on-navy-soft);max-width:var(--pp-measure)}
 @media (max-width:900px){.ppStrengths dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ppStrengths dl{grid-template-columns:minmax(0,1fr)}.ppStandsBig{font-size:var(--t-xl)}}
+
+/* ---------- blurred numbers, held citations, the end booking box ---------- */
+.ppNumBlur{display:inline-block;width:22px;height:11px;border-radius:3px;background:currentColor;filter:blur(3px);opacity:.85;vertical-align:middle}
+.ppCiteHeld .ppHeldBars{display:grid;gap:var(--s-3);user-select:none;pointer-events:none;filter:blur(4px);opacity:.6}
+.ppHeldBars i{display:block;height:14px;width:var(--w);background:var(--pp-soft);border-radius:2px}
+.ppCiteT .ppHeldBars i:first-child,.ppCiteT .ppHeldBars i:nth-child(2){height:20px;background:var(--pp-navy)}
+.ppHeldBars i.isPts{background:var(--pp-red);height:12px}
+.ppHeldFig{padding:var(--s-5);background:var(--pp-card);border:1px solid var(--pp-line)}
+.ppMap .ppLockCta{margin-top:var(--s-8);outline:1px solid var(--pp-navy-line)}
+.ppBookEnd{padding-block:var(--s-8)}
+.ppBookEnd .ppLockCta{margin-top:0}

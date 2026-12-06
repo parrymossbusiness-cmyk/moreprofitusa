@@ -173,15 +173,21 @@
       [names, grid].forEach((svg, k) => svg.selectAll('line.ariMapSep').data(mine.length ? [0] : []).join('line').attr('class', 'ariMapSep')
         .attr('x1', 0).attr('x2', k ? gridW : nameW).attr('y1', headH + field.length * rowH + gap / 2).attr('y2', headH + field.length * rowH + gap / 2));
 
+      // every cell arrives as a state (lit, dim, dark); scored cells show a blurred mark, never a number
       const words = { lit: 'Active', dim: 'Dormant', dark: 'None' };
-      const state = (v, max) => (max == null ? { lit: 'isLit', dim: 'isDim', dark: 'isDark' }[v] : v === max ? 'isLit' : v > 0 ? 'isDim' : 'isDark');
+      const state = (v) => ({ lit: 'isLit', dim: 'isDim', dark: 'isDark' }[v]);
+      const blurId = `${hatchId}-blur`;
+      defs.selectAll('filter').data([0]).join('filter').attr('id', blurId).attr('x', '-50%').attr('y', '-100%').attr('width', '200%').attr('height', '300%')
+        .selectAll('feGaussianBlur').data([0]).join('feGaussianBlur').attr('stdDeviation', 2.6);
       const rg = grid.selectAll('g.ariMapRowG').data(rows, (r) => r.name).join('g').attr('class', (r) => `ariMapRowG${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
       const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i }))).join('g')
-        .attr('class', (c) => `ariMapCell ${state(c.v, c.max)}${c.max == null ? ' isTracked' : ''}`).attr('transform', (c) => `translate(${colX(c.i)},0)`);
+        .attr('class', (c) => `ariMapCell ${state(c.v)}${c.max == null ? ' isTracked' : ''}`).attr('transform', (c) => `translate(${colX(c.i)},0)`);
       cg.selectAll('rect.ariMapBox').data((c) => [c]).join('rect').attr('class', 'ariMapBox')
         .attr('x', pad).attr('y', pad).attr('width', colW - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
-        .style('fill', (c) => ((c.max == null ? c.v === 'dim' : c.v > 0 && c.v < c.max) ? `url(#${hatchId})` : null));
-      cg.selectAll('text.ariMapV').data((c) => [c]).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => (c.max == null ? words[c.v] : c.v));
+        .style('fill', (c) => (c.v === 'dim' ? `url(#${hatchId})` : null));
+      cg.selectAll('text.ariMapV').data((c) => (c.max == null ? [c] : [])).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => words[c.v]);
+      cg.selectAll('rect.ariMapBlur').data((c) => (c.max == null ? [] : [c])).join('rect').attr('class', 'ariMapBlur')
+        .attr('x', (c) => colW / 2 - [11, 8, 13][c.i % 3]).attr('y', rowH / 2 - 6).attr('width', (c) => 2 * [11, 8, 13][c.i % 3]).attr('height', 12).attr('rx', 3).attr('filter', `url(#${blurId})`);
 
       fig.classList.add('isDrawn');
     };
@@ -193,7 +199,7 @@
       // the table is the no-script source; once drawn, the matrix carries one label with every row's points
       rep.hidden = true;
       row.setAttribute('role', 'img');
-      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].label} ${v} of ${cols[i].max}`).join(', ')}`).join('; ')}.`);
+      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].label} ${cols[i].max == null ? words[v] : { lit: 'full points', dim: 'part of the points', dark: 'no points' }[v]}`).join(', ')}`).join('; ')}.`);
     }
     if (document.fonts) document.fonts.ready.then(render);
     if ('ResizeObserver' in window) {

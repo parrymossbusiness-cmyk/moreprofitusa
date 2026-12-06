@@ -401,7 +401,11 @@
       ],
       "total": 20,
       "lockedLine": "Points 4 to 20 are set out in full in the audit."
-    }
+    },
+    "heldCitations": [
+      4,
+      5
+    ]
   },
   "solutions": {
     "heading": "Solutions",
