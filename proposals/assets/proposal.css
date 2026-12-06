@@ -527,7 +527,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppInspList li::before{content:counter(ins);font:800 var(--t-sm)/1 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
 .ppInspK{font-weight:700;color:var(--pp-navy)}
 .ppInspV{font-weight:800;color:var(--pp-red)}
-.ppInspR{grid-column:2;color:var(--pp-soft);font-size:var(--t-xs)}
+.ppInspR{grid-column:2;color:var(--pp-soft);font-size:var(--t-sm);max-width:var(--pp-measure)}
 .ppInspList:not(.ppInspLocked){grid-template-columns:minmax(0,1fr)}
 .ppInspLocked{--start:3;margin-top:var(--s-1);filter:blur(4px);opacity:.6;user-select:none;pointer-events:none}
 .ppInspLocked li{grid-template-columns:32px minmax(0,1fr) auto;align-items:center}

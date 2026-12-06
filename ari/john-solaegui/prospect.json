@@ -224,7 +224,113 @@
       "lead": "The inspection checked 20 points.",
       "checked": 20,
       "good": 4,
-      "attention": 16
+      "attention": 16,
+      "record": [
+        {
+          "n": 1,
+          "title": "Google Business Profile",
+          "state": "attention",
+          "finding": "No claimed profile under his control could be found in two direct checks."
+        },
+        {
+          "n": 2,
+          "title": "Google reviews",
+          "state": "attention",
+          "finding": "No reviews behind his name on Google, and this is the heaviest item in the score at 20 of the 100 points."
+        },
+        {
+          "n": 3,
+          "title": "Where your reviews live",
+          "state": "attention",
+          "finding": "He has 37 reviews at 4.9 stars on FastExpert, 31 at 4.9 on Yelp, and 45 at 5.0 on Birdeye, and the assistants read Google and Zillow first, where his reviews are not."
+        },
+        {
+          "n": 4,
+          "title": "Zillow presence",
+          "state": "attention"
+        },
+        {
+          "n": 5,
+          "title": "ChatGPT answers",
+          "state": "attention"
+        },
+        {
+          "n": 6,
+          "title": "Gemini answers",
+          "state": "attention"
+        },
+        {
+          "n": 7,
+          "title": "Your website in the answers",
+          "state": "attention"
+        },
+        {
+          "n": 8,
+          "title": "Google search results",
+          "state": "attention"
+        },
+        {
+          "n": 9,
+          "title": "Your website",
+          "state": "attention"
+        },
+        {
+          "n": 10,
+          "title": "A second site for buyers moving here",
+          "state": "attention"
+        },
+        {
+          "n": 11,
+          "title": "YouTube",
+          "state": "attention"
+        },
+        {
+          "n": 12,
+          "title": "Instagram",
+          "state": "good"
+        },
+        {
+          "n": 13,
+          "title": "Facebook",
+          "state": "good"
+        },
+        {
+          "n": 14,
+          "title": "Your blog",
+          "state": "good"
+        },
+        {
+          "n": 15,
+          "title": "LinkedIn",
+          "state": "good"
+        },
+        {
+          "n": 16,
+          "title": "The numbers on LinkedIn",
+          "state": "attention"
+        },
+        {
+          "n": 17,
+          "title": "Your Birdeye profile",
+          "state": "attention"
+        },
+        {
+          "n": 18,
+          "title": "Facts matching across your profiles",
+          "state": "attention"
+        },
+        {
+          "n": 19,
+          "title": "Your RealTrends ranking",
+          "state": "attention"
+        },
+        {
+          "n": 20,
+          "title": "A system for new reviews",
+          "state": "attention"
+        }
+      ],
+      "recordNote": "The standing record of the White Glove inspection. state 'good' is in good shape; 'attention' needs attention or updating (the inspection does not split those two here)."
     },
     "stepsHead": "What the service does",
     "steps": [
@@ -278,19 +384,19 @@
       "lead": "The citations above come from this inspection. 4 points are in good shape and 16 need attention.",
       "items": [
         {
-          "k": "Google Business Profile, claimed and complete",
+          "k": "Google Business Profile",
           "v": "Needs attention",
-          "ref": "Citation 1"
+          "ref": "No claimed profile under his control could be found in two direct checks."
         },
         {
-          "k": "Google reviews behind his name",
+          "k": "Google reviews",
           "v": "Needs attention",
-          "ref": "Citation 2"
+          "ref": "No reviews behind his name on Google, and this is the heaviest item in the score at 20 of the 100 points."
         },
         {
-          "k": "Birdeye listing, claimed and correct",
+          "k": "Where your reviews live",
           "v": "Needs attention",
-          "ref": "Citation 3"
+          "ref": "He has 37 reviews at 4.9 stars on FastExpert, 31 at 4.9 on Yelp, and 45 at 5.0 on Birdeye, and the assistants read Google and Zillow first, where his reviews are not."
         }
       ],
       "total": 20,
