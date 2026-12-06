@@ -102,3 +102,7 @@
 .ariMapScore{font:900 22px/1 var(--ari-display);fill:var(--pp-card);font-variant-numeric:tabular-nums}
 .ariMapRowG.isMe .ariMapScore{fill:var(--ari-gold)}
 @media (max-width:599px){.ariMapScore{font-size:18px}}
+/* held cells: no state shown, a placeholder bar under the record inspection's blur (points 4 to 20: blur 4px, opacity .6) */
+.ariMapCell.isHeld{filter:blur(4px);opacity:.6}
+.ariMapCell.isHeld .ariMapBox{fill:var(--pp-dark-cell)}
+.ariMapHeldBar{fill:var(--pp-on-navy-soft)}

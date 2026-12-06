@@ -188,12 +188,17 @@
       const words = { lit: 'Active', dim: 'Dormant', dark: 'None' };
       const state = (v) => ({ lit: 'isLit', dim: 'isDim', dark: 'isDark' }[v]);
       const rg = grid.selectAll('g.ariMapRowG').data(rows, (r) => r.name).join('g').attr('class', (r) => `ariMapRowG${r.me ? ' isMe' : ''}`).attr('transform', (r) => `translate(0,${r.y})`);
-      const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i, score: !!cols[i].score }))).join('g')
-        .attr('class', (c) => (c.score ? 'ariMapCell isScore' : `ariMapCell ${state(c.v)}${c.max == null ? ' isTracked' : ''}`)).attr('transform', (c) => `translate(${colX(c.i)},0)`);
+      const barF = [0.64, 0.48, 0.72, 0.56, 0.4];
+      const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i, score: !!cols[i].score, f: barF[(rows.indexOf(r) + i) % barF.length] }))).join('g')
+        .attr('class', (c) => (c.score ? 'ariMapCell isScore' : c.v === 'held' ? 'ariMapCell isHeld' : `ariMapCell ${state(c.v)}${c.max == null ? ' isTracked' : ''}`)).attr('transform', (c) => `translate(${colX(c.i)},0)`);
       cg.selectAll('rect.ariMapBox').data((c) => (c.score ? [] : [c])).join('rect').attr('class', 'ariMapBox')
         .attr('x', pad).attr('y', pad).attr('width', colW - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
         .style('fill', (c) => (c.v === 'dim' ? `url(#${hatchId})` : null));
-      cg.selectAll('text.ariMapV').data((c) => (c.max == null && !c.score ? [c] : [])).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => words[c.v]);
+      // a held cell carries no state: one placeholder bar of varied width, blurred like the record inspection's points 4 to 20
+      cg.selectAll('rect.ariMapHeldBar').data((c) => (c.v === 'held' ? [c] : [])).join('rect').attr('class', 'ariMapHeldBar')
+        .attr('x', (c) => (colW - (colW - 2 * pad - 16) * c.f) / 2).attr('width', (c) => (colW - 2 * pad - 16) * c.f)
+        .attr('y', rowH / 2 - 5).attr('height', 10).attr('rx', 2);
+      cg.selectAll('text.ariMapV').data((c) => (c.max == null && !c.score && c.v !== 'held' ? [c] : [])).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => words[c.v]);
       cg.selectAll('text.ariMapScore').data((c) => (c.score ? [c] : [])).join('text').attr('class', 'ariMapScore').attr('x', colW / 2).attr('y', rowH / 2 + 8).attr('text-anchor', 'middle').text((c) => c.v);
 
       fig.classList.add('isDrawn');
@@ -206,7 +211,7 @@
       // the table is the no-script source; once drawn, the matrix carries one label with every row's points
       rep.hidden = true;
       row.setAttribute('role', 'img');
-      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.map((v, i) => `${cols[i].score ? `ARI score ${v}` : `${cols[i].label} ${cols[i].max == null ? { lit: 'Active', dim: 'Dormant', dark: 'None' }[v] : { lit: 'full points', dim: 'part of the points', dark: 'no points' }[v]}`}`).join(', ')}`).join('; ')}.`);
+      row.setAttribute('aria-label', `${fig.dataset.ariLabel || 'The ARI'}: ${data.rows.map((r) => `${r.name}, ${r.pts.every((v, i) => cols[i].score || v === 'held') ? `ARI score ${r.pts[cols.findIndex((c) => c.score)]}, every factor held until the full audit` : r.pts.map((v, i) => `${cols[i].score ? `ARI score ${v}` : `${cols[i].label} ${cols[i].max == null ? { lit: 'Active', dim: 'Dormant', dark: 'None' }[v] : { lit: 'full points', dim: 'part of the points', dark: 'no points' }[v]}`}`).join(', ')}`).join('; ')}.`);
     }
     if (document.fonts) document.fonts.ready.then(render);
     if ('ResizeObserver' in window) {

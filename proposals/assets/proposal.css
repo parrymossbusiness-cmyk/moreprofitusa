@@ -243,6 +243,8 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppCell.is-lit{background:var(--pp-gold);border-color:var(--pp-gold)}
 .ppCell.is-dim{border:1.5px solid var(--pp-gold);background:repeating-linear-gradient(135deg,var(--pp-gold-dim) 0 2px,transparent 2px 8px)}
 .ppCell.is-dark{background:var(--pp-dark-cell)}
+.ppCell.is-held{background:var(--pp-dark-cell);filter:blur(4px);opacity:.6}
+.ppCell.is-held i{display:block;height:10px;width:var(--w);background:var(--pp-on-navy-soft);border-radius:2px}
 .ppCell span{font:600 var(--t-xs)/1.1 var(--pp-body);color:var(--pp-on-navy-soft);text-align:center;padding:0 var(--s-1)}
 .ppCell.is-bright{box-shadow:0 0 0 3px var(--pp-card);background:var(--pp-gold)}
 .ppCell b{font:900 var(--t-xs)/1 var(--pp-display);color:var(--pp-night);font-variant-numeric:tabular-nums}

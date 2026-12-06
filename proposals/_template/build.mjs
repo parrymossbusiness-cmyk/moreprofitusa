@@ -169,7 +169,9 @@ const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook'
 const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
 mapCols.push(...trackCols, { id: 'score', label: 'ARI score', lines: ['ARI score'], max: null, score: true });
 const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
-const cellOf = (c, pts, tr, total) => (c.score ? total : c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
+// every factor and social cell is held until the full audit: the page carries no cell's state, only a blurred placeholder; the ARI score stays readable
+const HELD = true;
+const cellOf = (c, pts, tr, total) => (c.score ? total : HELD ? 'held' : c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
 const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked, a.score)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked, me.score)) }];
 const pointWords = { lit: 'full points', dim: 'part of the points', dark: 'no points' };
 const map = !M ? '' : `
@@ -187,7 +189,7 @@ const map = !M ? '' : `
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
 <thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span></th>`).join('')}</tr></thead>
-<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td><i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i></td>`}`).join('')}</tr>`).join('')}</tbody>
+<tbody>${mapRows.map((r, ri) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td>${v === 'held' ? `<i class="ppCell is-held" aria-hidden="true"><i style="--w:${[64, 48, 72, 56, 40][(ri + i) % 5]}%"></i></i>` : `<i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i>`}</td>`}`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
 ${bookBox}
