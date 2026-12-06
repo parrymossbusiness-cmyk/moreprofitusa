@@ -164,7 +164,7 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
-const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by AI', google: 'Google Business Profile', citations: 'Citations, LinkedIn', flagship: 'Flagship site', top: 'Search', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'AI'], google: ['Google', 'Business', 'Profile'], citations: [], flagship: ['Flagship site'], top: ['Search'], youtube: [] }[c.id], max: c.max }));
+const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by AI', google: 'Google Business Profile', citations: 'Citations, LinkedIn', flagship: 'Flagship site', top: 'Search', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'AI'], google: ['Business', 'Profile'], citations: [], flagship: ['Flagship site'], top: ['Search'], youtube: [] }[c.id], max: c.max }));
 const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [], max: null, tracked: true }));
 const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
 mapCols.push(...trackCols, { id: 'score', label: 'ARI score', lines: ['ARI score'], max: null, score: true });
