@@ -165,13 +165,13 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
-const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by the engines', google: 'Google profile and Google reviews', citations: 'Citations', flagship: 'Flagship site', top: 'Google top results', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'the engines'], google: ['Google profile', 'and Google', 'reviews'], citations: ['Citations'], flagship: ['Flagship site'], top: ['Google top', 'results'], youtube: ['YouTube'] }[c.id], max: c.max }));
-const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [label], max: null, tracked: true }));
+const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by AI', google: 'Google Business Profile', citations: 'Citations, LinkedIn', flagship: 'Flagship site', top: 'Search', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'AI'], google: ['Google', 'Business', 'Profile'], citations: [], flagship: ['Flagship site'], top: ['Search'], youtube: [] }[c.id], max: c.max }));
+const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [], max: null, tracked: true }));
 const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
-mapCols.push(...trackCols);
+mapCols.push(...trackCols, { id: 'score', label: 'ARI score', lines: ['ARI score'], max: null, score: true });
 const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
-const cellOf = (c, pts, tr) => (c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
-const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked)) }];
+const cellOf = (c, pts, tr, total) => (c.score ? total : c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
+const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked, a.score)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked, me.score)) }];
 const pointWords = { lit: 'full points', dim: 'part of the points', dark: 'no points' };
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
@@ -187,8 +187,8 @@ const map = !M ? '' : `
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
-<thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span><span class="ppMapPts">${c.tracked ? 'Tracked, no points' : `${c.max} points`}</span></th>`).join('')}</tr></thead>
-<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `<td><i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<b class="ppNumBlur" aria-hidden="true"></b><span class="sr">${pointWords[v]}</span>`}</i></td>`).join('')}</tr>`).join('')}</tbody>
+<thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span></th>`).join('')}</tr></thead>
+<tbody>${mapRows.map((r) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td><i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i></td>`}`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
 ${bookBox}

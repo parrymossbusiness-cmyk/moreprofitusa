@@ -98,3 +98,7 @@
 .ariMapCell.isDim .ariMapBlur{fill:var(--pp-card)}
 .gBlur{display:block;height:11px;width:var(--w,60%);max-width:96px;margin-top:5px;border-radius:3px;background:currentColor;opacity:.55;filter:blur(3.5px)}
 .gTable td.y .gBlur,.gTable td.n .gBlur{opacity:.7}
+/* the ARI score column: each total set like the standings chart's numbers */
+.ariMapScore{font:900 22px/1 var(--ari-display);fill:var(--pp-card);font-variant-numeric:tabular-nums}
+.ariMapRowG.isMe .ariMapScore{fill:var(--ari-gold)}
+@media (max-width:599px){.ariMapScore{font-size:18px}}
