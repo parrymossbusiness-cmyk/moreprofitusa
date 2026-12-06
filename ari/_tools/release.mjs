@@ -56,7 +56,7 @@ const swap = (s, re, to, what) => {
   if (!re.test(s)) throw new Error(`guide: could not find ${what}`);
   return s.replace(re, to);
 };
-const scoreName = 'AI Recommendation Score';
+const scoreName = 'ARI Score';
 function writeGuide() {
   const cols = rubric.columns;
   // standings table
@@ -66,6 +66,31 @@ function writeGuide() {
   const body = `<tbody>${standings.map((a) => `<tr><th scope="row"><a href="/scorecard/guide/agents/#${a.id}">${esc(a.name)}</a><span class="gRest">${esc(a.rest)}</span></th>${cols.map((c) => { const x = cells(a)[c.id]; return `<td class="${x.c}" data-col="${esc(c.head)}">${esc(x.t)}</td>`; }).join('')}<td class="gScore" data-col="${scoreName}"><b>${a.score}</b><span>of ${rubric.max}</span></td></tr>`).join('')}</tbody>`;
   st = swap(st, /<thead>[\s\S]*?<\/thead>/, head, 'standings thead');
   st = swap(st, /<tbody>[\s\S]*?<\/tbody>/, body, 'standings tbody');
+  // the D3 chart of the same totals, with share controls, above the table
+  const pageUrl = 'https://moreprofitusa.com/scorecard/guide/standings/';
+  const shareText = 'The AI Recommendation Index, San Francisco, December 2026 release: who the AI engines name, and why.';
+  const chartJson = JSON.stringify({ max: rubric.max, rows: standings.map((a) => ({ name: a.name, score: a.score })) }).replace(/</g, '\\u003c');
+  const ic = {
+    link: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a1 1 0 1 1 1.4 1.4l-3 3a1 1 0 0 1-1.4 0zM8.5 19.6a4 4 0 0 1-2.8-6.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4 4 0 0 1-2.8 1.2zm7.1-6.1a1 1 0 0 1-.7-1.7l2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4 4 0 0 1 5.6 5.6l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg>',
+  };
+  const u = encodeURIComponent(pageUrl), t = encodeURIComponent(shareText);
+  const block = `<!-- ARI chart: written by ari/_tools/release.mjs -->
+<figure class="ariFig gAriFig" data-ari-chart aria-labelledby="ari-fig-cap">
+<figcaption id="ari-fig-cap" class="gAriCap">ARI Score by agent, San Francisco, December 2026 release</figcaption>
+<div class="ariPlot" aria-hidden="true"></div>
+<script type="application/json">${chartJson}</script>
+</figure>
+<div class="ariShare" data-ari-share data-url="${pageUrl}" data-text="${esc(shareText)}"><p class="ariShareH">Share this chart</p><button type="button" data-copy hidden>${ic.link}Copy link</button><a data-net="x" href="https://twitter.com/intent/tweet?url=${u}&amp;text=${t}" target="_blank" rel="noopener">${ic.x}Post on X</a><a data-net="linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">${ic.linkedin}LinkedIn</a><a data-net="facebook" href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">${ic.facebook}Facebook</a><span class="ariCopied" data-copied role="status" aria-live="polite"></span></div>
+<!-- /ARI chart -->`;
+  st = st.replace(/<!-- ARI chart: written by ari\/_tools\/release\.mjs -->[\s\S]*?<!-- \/ARI chart -->\n?/, '');
+  st = swap(st, /<div class="gFull"><div class="gTableWrap"/, `<div class="gFull">${block}\n<div class="gTableWrap"`, 'standings table start');
+  if (!st.includes('/assets/ari-chart.css')) st = swap(st, /<link rel="stylesheet" href="\/assets\/site\.css">/, '<link rel="stylesheet" href="/assets/site.css">\n<link rel="stylesheet" href="/assets/ari-chart.css">', 'site.css link');
+  if (!st.includes('/assets/ari-chart.js')) st = swap(st, /<\/body>/, '<script src="/assets/vendor/d3.v7.9.2.min.js" defer></script>\n<script src="/assets/ari-chart.js" defer></script>\n</body>', 'body end');
+  const og = 'https://moreprofitusa.com/images/ari-standings-og.png';
+  st = st.replace(/<meta property="og:image" content="[^"]*">(\n<meta property="og:image:[^\n]*>)*(\n<meta name="twitter:image"[^\n]*>)?/, `<meta property="og:image" content="${og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="Bar chart of ARI Scores for the ten agents and teams the AI engines named in San Francisco, December 2026 release">\n<meta name="twitter:image" content="${og}">`);
   writeFileSync(stPath, st);
 
   // agent chips

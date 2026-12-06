@@ -228,6 +228,11 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .mkLine{fill:none;stroke:var(--mk-white);stroke-width:1.9}
 .mkIg1{stop-color:var(--mk-ig-1)}.mkIg2{stop-color:var(--mk-ig-2)}.mkIg3{stop-color:var(--mk-ig-3)}.mkIg4{stop-color:var(--mk-ig-4)}.mkIg5{stop-color:var(--mk-ig-5)}
 .ppMapT thead th:first-child{text-align:left;width:22%;padding-left:0}
+.ppColName{width:22%}
+.ppPtsRow th{padding:0 var(--s-1) var(--s-3);vertical-align:bottom}
+.ppPtsRow th span{display:block;padding-bottom:var(--s-2);border-bottom:2px solid var(--pp-gold);font:800 var(--t-sm)/1 var(--pp-display);color:var(--pp-gold);text-align:center;font-variant-numeric:tabular-nums}
+.ppPtsRow td{padding:0}
+.ppPtsCorner{position:sticky;left:0;z-index:2;background:var(--pp-night)}
 .ppMapT thead th:first-child .ppMarkIn{align-items:flex-start}
 .ppMapT thead th:first-child .ppMarkWord{text-align:left}
 .ppMapT tbody th{font:700 var(--t-sm)/1.15 var(--pp-display);color:var(--pp-card);text-align:left;padding:0 var(--s-3) 0 0;vertical-align:middle}
@@ -325,6 +330,8 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
 .ppGapPts b{font:900 var(--t-xl)/.9 var(--pp-display);color:var(--pp-navy);font-variant-numeric:tabular-nums}
 .ppGapPts span{color:var(--pp-text);font-weight:700}
 .ppGapNamed{margin:var(--s-6) 0 0;color:var(--pp-soft);max-width:var(--pp-measure)}
+.ppGapState:last-child{margin-bottom:0}
+.ppStand .ariFig{margin-bottom:0}
 .ppGapState{margin:var(--s-4) 0 var(--s-8);max-width:var(--pp-measure);font:800 var(--t-md)/1.4 var(--pp-display);color:var(--pp-navy)}
 .ppGapIn{margin:0 0 var(--s-4);font-weight:700;color:var(--pp-navy)}
 .ppGaps .ppInspect{margin-bottom:0}
@@ -397,6 +404,7 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   /* the map scrolls sideways under a frozen name column */
   .ppMapT{min-width:800px}
   .ppMapT thead th:first-child{width:124px}
+  .ppColName{width:124px}
   .ppMapWrap{margin-right:calc(-1 * max(5vw,18px))}
   .ppLegend{margin-bottom:var(--s-5)}
   .ppMapWrap.isScrolled .ppMapT tbody th::after,.ppMapWrap.isScrolled .ppMapT thead th:first-child::after{content:"";position:absolute;top:0;bottom:0;right:calc(-1 * var(--s-5));width:var(--s-5);background:linear-gradient(90deg,var(--pp-night),transparent);pointer-events:none}
@@ -457,3 +465,4 @@ body.pp{background:var(--pp-paper);color:var(--pp-text);font-family:var(--pp-bod
   .ppCaret,.ppTrack,.ppCountN b.tick,.ppRule,.ppSlateLine{animation:none}
   .ppScene,.ppSlot,.ppMinor li,.ppEnd,.ppTrackWrap,.ppReplay,.ppBrkFill{transition:none}
 }
+.ppTableWrap[hidden]{display:none}

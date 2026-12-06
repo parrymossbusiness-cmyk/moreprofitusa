@@ -55,7 +55,7 @@
     "qualifier": "about"
   },
   "edition": {
-    "name": "Edition 1",
+    "name": "December 2026 release",
     "release": "San Francisco ARI release, December 2026",
     "scoreName": "ARI Score"
   },
@@ -148,7 +148,7 @@
     "label": "next ARI measurement",
     "line": "Each release scores the public record as it stands when the questions are asked."
   },
-  "evidenceMore": "These five are what an engine finds when it reads John’s name today. The gap list below sets them in the order the rubric weighs them.",
+  "evidenceMore": "These five are what an engine finds when it reads John’s name today. The gap list below sets them in the order the scorecard weighs them.",
   "content": {
     "heading": "Your content is not the problem. Where it's placed is.",
     "creditLead": "Your production is real, and it is consistent.",
@@ -202,7 +202,18 @@
       "Buyers like that ask an AI assistant who to hire."
     ],
     "buyerResult": "Across twelve answers from ChatGPT, Gemini, and Perplexity, your name came up zero times.",
-    "method": "The citations show what the record says. The 20 point record inspection is the full list behind them."
+    "method": "The citations show what the record says. The 20 point record inspection is the full list behind them.",
+    "synthesis": [
+      {
+        "k": "Trusted by Clients",
+        "v": "is what your content already earns with people."
+      },
+      {
+        "k": "Recommended by AI",
+        "v": "is what the same content earns when it is distributed where the engines read, kept current on a steady cadence, and measured every month."
+      }
+    ],
+    "synthesisClose": "One content engine, doing both jobs."
   },
   "buyerChapter": {
     "label": "What buyers already do",
@@ -225,8 +236,8 @@
     ]
   },
   "fieldMap": {
-    "heading": "The field map",
-    "sub": "Every named agent, and John, across nine channels, from the Edition 1 audit.",
+    "heading": "The ARI",
+    "sub": "Every named agent, and John, across every factor the index weighs, in the order the factors weigh. From the December 2026 release.",
     "legend": {
       "lit": "Gold: claimed and current",
       "dim": "Muted: present but thin, dormant, unclaimed, or lapsed",
@@ -234,15 +245,15 @@
     },
     "darkLabel": "None",
     "channels": [
-      "Own site",
-      "Portal",
       "Google profile",
       "Google reviews",
+      "Citations",
+      "Third party profiles",
+      "Own site",
       "YouTube",
-      "LinkedIn",
-      "Instagram",
       "Blog",
-      "Third party profiles"
+      "LinkedIn",
+      "Instagram"
     ],
     "rows": [
       {
@@ -253,9 +264,9 @@
           "lit",
           "lit",
           "lit",
+          "lit",
+          "lit",
           "dim",
-          "lit",
-          "lit",
           "lit"
         ]
       },
@@ -263,27 +274,27 @@
         "name": "Danielle Lazier",
         "cells": [
           "lit",
+          "lit",
           "dim",
           "lit",
           "lit",
           "lit",
-          "dark",
-          "dark",
           "lit",
-          "lit"
+          "dark",
+          "dark"
         ]
       },
       {
         "name": "Bellings Brothers",
         "cells": [
           "lit",
-          "dark",
-          "lit",
-          "lit",
           "lit",
           "dark",
           "lit",
           "lit",
+          "lit",
+          "lit",
+          "dark",
           "lit"
         ]
       },
@@ -291,69 +302,69 @@
         "name": "Michelle Kim",
         "cells": [
           "lit",
+          "lit",
           "dark",
           "lit",
           "lit",
           "dim",
+          "dark",
           "lit",
-          "dark",
-          "dark",
-          "lit"
+          "dark"
         ]
       },
       {
         "name": "Neal Ward",
         "cells": [
+          "dark",
+          "dark",
+          "dark",
+          "lit",
           "lit",
           "dark",
           "dark",
           "dark",
-          "dark",
-          "dark",
-          "dark",
-          "dark",
-          "lit"
+          "dark"
         ]
       },
       {
         "name": "Todd Montgomery",
         "cells": [
+          "dim",
+          "dim",
+          "dim",
           "lit",
-          "dim",
-          "dim",
-          "dim",
+          "lit",
           "dark",
           "dark",
           "dark",
-          "dark",
-          "lit"
+          "dark"
         ]
       },
       {
         "name": "Gullicksen Group",
         "cells": [
           "lit",
+          "lit",
           "dark",
           "lit",
           "lit",
           "dark",
-          "dark",
-          "dark",
           "lit",
-          "lit"
+          "dark",
+          "dark"
         ]
       },
       {
         "name": "Carrie Goodman",
         "cells": [
+          "dark",
+          "dark",
+          "dark",
           "lit",
-          "dark",
-          "dark",
-          "dark",
+          "lit",
           "dim",
+          "lit",
           "dark",
-          "lit",
-          "lit",
           "lit"
         ]
       },
@@ -361,49 +372,72 @@
         "name": "Calvin Kam",
         "cells": [
           "lit",
+          "lit",
           "dark",
           "lit",
           "lit",
           "dark",
           "dark",
           "dark",
-          "dark",
-          "lit"
+          "dark"
         ]
       },
       {
         "name": "Janet Feinberg Schindler",
         "cells": [
+          "dark",
+          "dark",
+          "dark",
+          "lit",
           "lit",
           "dark",
           "dark",
           "dark",
-          "dark",
-          "dark",
-          "dark",
-          "dark",
-          "lit"
+          "dark"
         ]
       },
       {
         "name": "John Solaegui",
         "prospect": true,
         "cells": [
+          "dark",
+          "dark",
+          "dark",
           "dim",
-          "dark",
-          "dark",
-          "dark",
           "dim",
           "dim",
           "lit",
-          "lit",
-          "dim"
+          "dim",
+          "lit"
         ],
-        "bright": 6,
+        "bright": 8,
         "brightNote": "44,691"
       }
     ],
-    "dispute": "Any agent can dispute a cell: write to"
+    "dispute": "Any agent can dispute a cell: write to",
+    "points": [
+      {
+        "span": 2,
+        "pts": 20
+      },
+      {
+        "span": 2,
+        "pts": 15
+      },
+      {
+        "span": 1,
+        "pts": 15
+      },
+      {
+        "span": 1,
+        "pts": 5
+      },
+      {
+        "span": 3,
+        "pts": null
+      }
+    ],
+    "disputeEmail": "parry@moreprofitusa.com"
   },
   "luxury": {
     "heading": "The luxury question",
@@ -459,11 +493,11 @@
   },
   "standingsHead": {
     "heading": "The current ARI release for San Francisco",
-    "sub": "ARI Score out of 100, on the corrected rubric, for every agent the engines named."
+    "sub": "ARI Score out of 100, on the corrected scorecard, for every agent the engines named."
   },
   "gaps": {
     "heading": "John’s record, gap by gap",
-    "sub": "Each line of the rubric, in the order it weighs a record, with what the record showed when it was read.",
+    "sub": "Each line of the scorecard, in the order it weighs a record, with what the record showed when it was read.",
     "items": [
       {
         "id": "google",
@@ -487,35 +521,91 @@
       }
     ],
     "named": "Named by the engines, 0 of 35, is not on this list. It is earned in the answers themselves.",
-    "statement": "A completed record on this rubric scores in the 30s to 40s before being named enters it.",
+    "statement": "A completed record on this scorecard scores in the 30s to 40s before being named enters it."
+  },
+  "calc": {
+    "heading": "Score a record on the ARI scorecard",
+    "sub": "The published scorecard, scored exactly. It starts at John’s record as measured, and places any total against the current release."
+  },
+  "work": [
+    {
+      "title": "A Google Business Profile, built properly",
+      "body": "The profile the engines and Google Maps read, claimed and complete."
+    },
+    {
+      "title": "A review engine",
+      "body": "His review flow pointed at Google first and Zillow second."
+    },
+    {
+      "title": "A profile alignment pass",
+      "body": "Every profile claimed, and one set of facts everywhere."
+    },
+    {
+      "title": "His YouTube, claimed",
+      "body": "Claimed, built, and connected to the record."
+    },
+    {
+      "title": "The monthly scoreboard",
+      "body": "The same three questions re-run each month, and the field re-scored."
+    },
+    {
+      "title": "White Glove Service",
+      "body": "Your existing content, placed on the platforms AI reads before it names an agent."
+    }
+  ],
+  "roadmap": {
+    "heading": "Your road from 0 to named"
+  },
+  "whiteGlove": {
+    "heading": "The White Glove Recommendation Service",
     "inspection": {
-      "lead": "The record inspection checked 20 points.",
+      "lead": "The inspection checked 20 points.",
       "checked": 20,
       "good": 4,
       "attention": 16
-    }
-  },
-  "calc": {
-    "heading": "Score a record on the ARI rubric",
-    "sub": "The published rubric, scored exactly. It starts at John’s record as measured, and places any total against the current release."
-  },
-  "record": {
-    "heading": "About this record",
-    "lines": [
-      "The AI Recommendation Index is published by More Profit USA. It asks the same buyer questions each month and scores every named agent, and John, on one rubric from the public record.",
-      "This page is John’s ARI record. It measures; it does not rate the service any agent gives."
+    },
+    "stepsHead": "What the service does",
+    "steps": [
+      "Your Google profile, built completely.",
+      "A simple review system that sends reviews to Google first and Zillow second.",
+      "Every fact brought up to date.",
+      "Every profile telling the same story.",
+      "YouTube claimed, and your profiles connected.",
+      "A check every month, in writing."
     ],
-    "links": [
+    "outcomeHead": "What to expect",
+    "outcome": "From 0 into the 30s and 40s on the buildable record.",
+    "outcomeLines": [
       {
-        "href": "/scorecard/guide/standings/",
-        "label": "The full San Francisco standings"
+        "k": "Google reviews",
+        "v": "Growing toward their full 20 points"
       },
       {
-        "href": "/scorecard/guide/method/#the-score",
-        "label": "The rubric, the method and the sources"
+        "k": "YouTube",
+        "v": "Adds 5"
+      },
+      {
+        "k": "Google top results",
+        "v": "Appearing there adds 10"
       }
     ],
-    "correction": "To correct a fact in this record, write to",
-    "email": "parry@moreprofitusa.com"
+    "engines": "The 35 points for being named are earned by the record the service builds.",
+    "assurance": "If a monthly check still does not find your name in the answers after the work has had time to take hold, More Profit USA keeps working at no charge until your name is there."
+  },
+  "terms": {
+    "plan": "Done For You",
+    "priceFigure": "$850",
+    "pricePer": "a month",
+    "priceAlt": "or $2,250 up front",
+    "monthly": "Eight hundred fifty dollars a month on a three month term",
+    "upfront": "or two thousand two hundred fifty dollars paid up front",
+    "setup": "The five hundred dollar setup fee is waived for signings by December 21, 2026.",
+    "ask": "The next step is a thirty minute review meeting.",
+    "askButton": "Book the thirty minute review",
+    "email": "parry@moreprofitusa.com",
+    "emailSubject": "Thirty minute review, John Solaegui",
+    "guide": "/scorecard/guide/",
+    "guideLabel": "Read the public AI Recommendation Index guide",
+    "proof": "Parry Moss has worked with major brands to get them seen and trusted by customers, and named when customers ask search who to hire. He is not new to this, he is true to this. Now he is doing the same work for professionals."
   }
 }

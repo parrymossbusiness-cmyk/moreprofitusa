@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ARI standings share image (source)</title>
+<!-- Source for /images/ari-standings-og.png. Capture at 1200x630:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars --window-size=1200,630 --screenshot=images/ari-standings-og.png http://localhost:8765/ari/_og/standings.html -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/ari-chart.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--ari-navy)}
+.og{box-sizing:border-box;width:1200px;height:630px;padding:44px 56px 40px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:44px;align-items:center;font-family:var(--ari-body)}
+.ogK{margin:0 0 18px;font:700 17px/1.2 var(--ari-body);color:var(--ari-gold)}
+.ogH{margin:0;font:900 50px/1.02 var(--ari-display);color:var(--ari-card);letter-spacing:-.02em}
+.ogRule{display:block;width:88px;height:5px;background:var(--ari-gold);margin:26px 0 22px}
+.ogS{margin:0;font:500 19px/1.4 var(--ari-body);color:var(--ari-line)}
+.ogBrand{margin:34px 0 0;font:900 20px/1 var(--ari-display);color:var(--ari-card);letter-spacing:.01em}
+.ogBrand span{color:var(--ari-gold)}
+.ogCard{background:var(--ari-card);border-top:5px solid var(--ari-gold);padding:22px 26px 10px}
+.ogCard .ariFig{margin:0}
+</style>
+</head>
+<body>
+<div class="og">
+<div>
+<p class="ogK">The AI Recommendation Index</p>
+<h1 class="ogH">Who the AI engines name in San Francisco</h1>
+<span class="ogRule"></span>
+<p class="ogS">ARI Score out of 100,<br>December 2026 release</p>
+<p class="ogBrand">MORE PROFIT <span>USA</span></p>
+</div>
+<div class="ogCard">
+<figure class="ariFig" data-ari-chart data-row-h="47" data-bar-h="18">
+<div class="ariPlot" aria-hidden="true"></div>
+<script type="application/json" id="og-data"></script>
+</figure>
+</div>
+</div>
+<script>
+// the same totals the guide prints, read from the guide page itself
+fetch('/scorecard/guide/standings/').then(r => r.text()).then(html => {
+  const m = html.match(/<figure class="ariFig gAriFig"[\s\S]*?<script type="application\/json">([\s\S]*?)<\/script>/);
+  document.getElementById('og-data').textContent = m[1];
+  const s1 = document.createElement('script'); s1.src = '/assets/vendor/d3.v7.9.2.min.js';
+  s1.onload = () => { const s2 = document.createElement('script'); s2.src = '/assets/ari-chart.js'; document.body.appendChild(s2); };
+  document.body.appendChild(s1);
+});
+</script>
+</body>
+</html>

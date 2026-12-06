@@ -710,3 +710,10 @@ html{scroll-padding-top:116px}
 .gChips li.gChipScore span{text-transform:none;letter-spacing:0;font-size:12px;color:var(--navy)}
 .gChips li{font-size:13px;overflow-wrap:break-word;hyphens:auto}
 .gChips li b{display:block}
+/* About The ARI: the scorecard's weights, in order */
+.gWeighs{list-style:none;counter-reset:w;margin:18px 0 0;padding:0;border-top:3px solid var(--navy)}
+.gWeighs li{counter-increment:w;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #d6deea}
+.gWeighs li::before{content:counter(w);font:900 24px/1 Archivo,sans-serif;color:var(--navy)}
+.gWeighs b{font:700 18px/1.35 Archivo,sans-serif;color:var(--navy)}
+.gWeighs span{font:800 16px/1 Archivo,sans-serif;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.gWeighs li{grid-template-columns:32px minmax(0,1fr)}.gWeighs span{grid-column:2}}

@@ -1,0 +1,53 @@
+/* ARI standings chart and share controls. Profit Navy and Profit Gold only; every SVG mark is styled here by class. */
+:root{
+  --ari-navy:#063978;      /* Profit Navy */
+  --ari-navy-deep:#04295a;
+  --ari-gold:#DEB540;      /* Profit Gold */
+  --ari-gold-soft:#f6e7b8;
+  --ari-gold-deep:#7a5c0c;
+  --ari-ink:#0b1b33;
+  --ari-soft:#4f6283;
+  --ari-line:#d6deea;
+  --ari-track:#e9eef6;
+  --ari-card:#ffffff;
+  --ari-display:Archivo,sans-serif;
+  --ari-body:Inter,sans-serif;
+}
+.ariFig{margin:0 0 28px}
+.ariFig:not(.isDrawn) .ariPlot{height:0;overflow:hidden}
+.ariPlot svg{display:block;width:100%;height:auto;overflow:visible}
+.ariGrid{stroke:var(--ari-line);stroke-width:1;shape-rendering:crispEdges}
+.ariTick{font:600 12px/1 var(--ari-body);fill:var(--ari-soft);font-variant-numeric:tabular-nums}
+.ariTrack{fill:var(--ari-track)}
+.ariBar{fill:var(--ari-navy)}
+.ariName{font:700 15px/1 var(--ari-display);fill:var(--ari-ink)}
+.ariSub{font:500 12px/1 var(--ari-body);fill:var(--ari-soft)}
+.ariScore{font:900 22px/1 var(--ari-display);fill:var(--ari-navy);font-variant-numeric:tabular-nums}
+.ariMeBand{fill:var(--ari-gold)}
+.ariRow.isMe .ariTrack{fill:var(--ari-gold-soft)}
+.ariRow.isMe .ariBar{fill:var(--ari-navy)}
+.ariRow.isMe .ariName{fill:var(--ari-navy-deep);font-size:17px}
+.ariRow.isMe .ariSub{fill:var(--ari-navy-deep)}
+.ariRow.isMe .ariScore{fill:var(--ari-navy-deep)}
+.ariSep{stroke:var(--ari-navy);stroke-width:2;shape-rendering:crispEdges}
+@media (max-width:599px){
+  .ariName{font-size:14px}
+  .ariRow.isMe .ariName{font-size:15px}
+  .ariScore{font-size:18px}
+}
+.ariSrOnly{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+
+/* share controls */
+.ariShare{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 28px;padding:16px 0 0;border-top:1px solid var(--ari-line)}
+.ariShareH{margin:0 6px 0 0;font:700 15px/1.2 var(--ari-display);color:var(--ari-navy)}
+.ariShare a,.ariShare button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ari-navy);border-radius:8px;background:var(--ari-card);color:var(--ari-navy);font:700 14px/1 var(--ari-body);text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.ariShare a:hover,.ariShare button:hover{background:var(--ari-navy);color:var(--ari-card)}
+.ariShare a:focus-visible,.ariShare button:focus-visible{outline:3px solid var(--ari-gold);outline-offset:2px}
+.ariShare button[hidden]{display:none}
+.ariShare svg{width:16px;height:16px;fill:currentColor;flex:none}
+.ariCopied{font:600 14px/1 var(--ari-body);color:var(--ari-gold-deep);min-width:7em}
+
+/* the guide's chart heading */
+.gAriFig{padding:24px 24px 8px;background:var(--ari-card);border:1px solid var(--ari-line);border-top:4px solid var(--ari-navy)}
+.gAriCap{margin:0 0 20px;font:800 20px/1.2 var(--ari-display);color:var(--ari-navy)}
+@media (max-width:599px){.gAriFig{padding:18px 16px 6px}}

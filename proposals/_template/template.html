@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/proposals/assets/tokens.css?v={{VERSION}}">
 <link rel="stylesheet" href="/proposals/assets/proposal.css?v={{VERSION}}">
+<link rel="stylesheet" href="/assets/ari-chart.css?v={{VERSION}}">
 </head>
 <body class="pp">
 <a class="ppSkip" href="#film">Skip to the page</a>
@@ -44,7 +45,7 @@
 <div>
 <a class="logo" href="/">MORE PROFIT <span>USA</span></a>
 <p class="footLine">Trusted By Clients. Recommended By AI.</p>
-<p id="contact">Email <a href="mailto:parry@moreprofitusa.com">parry@moreprofitusa.com</a><br>Pine Bluff, Arkansas. Serving clients in Northern California.</p>
+<p id="contact">Email <a href="mailto:parry@moreprofitusa.com">parry@moreprofitusa.com</a><br>More Profit USA serves clients in Northern California.</p>
 <div class="footSocial"><a class="social" href="https://www.linkedin.com/in/parry-moss-344b76/" aria-label="Parry Moss on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z"/></svg></a></div>
 </div>
 <nav aria-label="Sitemap: home page">
@@ -65,7 +66,8 @@
 <a href="/med-spas/">For med spas</a>
 <a href="/free-audit/">Free audit</a>
 <a href="/case-studies/">Case studies</a>
-<a href="/scorecard/">AI Recommended Scorecard</a>
+<a href="/scorecard/">AI Recommendation Index</a>
+<a href="/ari/about/">About The ARI</a>
 <a href="/about/">My story</a>
 <a href="/sitemap.xml">XML sitemap</a>
 </nav>
@@ -94,5 +96,7 @@ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.hidde
 </script>
 <script type="application/json" id="prospect-data">{{DATA}}</script>
 <script src="/proposals/assets/proposal.js?v={{VERSION}}" defer></script>
+<script src="/assets/vendor/d3.v7.9.2.min.js" defer></script>
+<script src="/assets/ari-chart.js?v={{VERSION}}" defer></script>
 </body>
 </html>

@@ -73,7 +73,11 @@ const standings = `
 <div class="wrap">
 <div class="ppHead"><h2 id="ppStandH">${esc(d.standingsHead.heading)}</h2>
 <p>${esc(d.standingsHead.sub)} The search &ldquo;${esc(d.demand.term)}&rdquo; runs ${esc(d.demand.qualifier)} ${esc(d.demand.monthly)} times a month at ${esc(d.demand.cpc)} a click, and the city sees roughly ${esc(d.demand.city)} real estate service searches a month.</p></div>
-<div class="ppTableWrap" data-standings>
+<figure class="ariFig" data-ari-chart data-ari-replaces="#ppStandTable" data-ari-label="ARI Score out of ${d.rubric.max}, ${esc(d.edition.release)}">
+<div class="ariPlot" aria-hidden="true"></div>
+<script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name, score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })) }).replace(/</g, '\\u003c')}</script>
+</figure>
+<div class="ppTableWrap" id="ppStandTable" data-standings>
 <table class="ppTable">
 <caption class="sr">The ${esc(d.edition.release)}, by ${esc(d.edition.scoreName)}, with ${esc(P.name)}</caption>
 <thead><tr><th scope="col">Agent or team</th><th scope="col" class="ppBarHead">${esc(d.edition.release)}</th><th scope="col">${esc(d.edition.scoreName)}</th></tr></thead>
@@ -172,14 +176,15 @@ const map = !M ? '' : `
 <div class="ppMapWrap" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
-<thead><tr><th scope="col">Agent or team</th>${M.channels.map(chanHead).join('')}</tr></thead>
+<colgroup><col class="ppColName">${M.channels.map(() => '<col>').join('')}</colgroup>
+<thead>${M.points ? `<tr class="ppPtsRow"><td class="ppPtsCorner"></td>${M.points.map((g) => g.pts ? `<th scope="colgroup" colspan="${g.span}"><span>${g.pts} points</span></th>` : `<td colspan="${g.span}"></td>`).join('')}</tr>` : ''}<tr><th scope="col">Agent or team</th>${M.channels.map(chanHead).join('')}</tr></thead>
 <tbody>${M.rows.map((r) => `${r.prospect ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${M.channels.length + 1}"></td></tr>` : ''}<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? `<span class="ppMapTeam">${esc(P.teamLine)}</span>` : ''}</th>${r.cells.map((c, ci) => {
     const bright = r.bright === ci;
     return `<td><i class="ppCell is-${c}${bright ? ' is-bright' : ''}" aria-hidden="true">${bright && r.brightNote ? `<b>${esc(r.brightNote)}</b><small>followers</small>` : c === 'dark' && M.darkLabel ? `<span>${esc(M.darkLabel)}</span>` : ''}</i><span class="sr">${esc(M.channels[ci])}: ${stateWord[c]}${bright && r.brightNote ? `, ${esc(r.brightNote)} followers` : ''}</span></td>`;
   }).join('')}</tr>`).join('')}</tbody>
 </table>
-</div>${M.dispute && d.record?.email ? `
-<p class="ppMapNote">${esc(M.dispute)} <a href="mailto:${esc(d.record.email)}">${esc(d.record.email)}</a>.</p>` : ''}
+</div>${M.dispute && M.disputeEmail ? `
+<p class="ppMapNote">${esc(M.dispute)} <a href="mailto:${esc(M.disputeEmail)}">${esc(M.disputeEmail)}</a>.</p>` : ''}
 </div>
 </section>`;
 
@@ -235,12 +240,12 @@ const gaps = !G ? '' : `
 <ol class="ppSteps">${G.items.map((g, i) => { const c = lineOf[g.id]; const have = d.current[g.id] ?? 0; return `<li><span class="ppStepN" aria-hidden="true">${i + 1}</span><div><h3>${esc(c.label)}</h3><p>${esc(g.shows)}</p></div><p class="ppGapPts"><b>${have}</b> of ${c.max}<span>${c.max - have} points open</span></p></li>`; }).join('')}</ol>
 <p class="ppGapNamed">${esc(G.named)}</p>
 <p class="ppGapState">${esc(G.statement)}</p>
-<p class="ppGapIn">${esc(G.inspection.lead)}</p>
+${G.inspection ? `<p class="ppGapIn">${esc(G.inspection.lead)}</p>
 <dl class="ppInspect">
 <div><dt>Points checked</dt><dd>${G.inspection.checked}</dd></div>
 <div><dt>In good shape</dt><dd>${G.inspection.good}</dd></div>
 <div class="ppInspectAttn"><dt>Need attention</dt><dd>${G.inspection.attention}</dd></div>
-</dl>
+</dl>` : ''}
 </div>
 </section>`;
 
@@ -315,7 +320,7 @@ ${Rec.lines.map((t) => `<p>${esc(t)}</p>`).join('\n')}</div>
 </div>
 </section>`;
 
-const body = [hero, standings, evidence, content, buyer, map, luxury, gaps, sim, work, glove, timing, close, record].join('\n');
+const body = [hero, standings, map, evidence, content, buyer, luxury, gaps, sim, work, glove, timing, close, record].join('\n');
 const version = Date.now().toString(36);
 const html = tpl
   .replace('{{TITLE}}', esc(d.page.title))
