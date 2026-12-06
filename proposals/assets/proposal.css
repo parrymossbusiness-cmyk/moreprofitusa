@@ -598,3 +598,20 @@ html:not(.film) .ppStageHead{padding:0 0 var(--s-4);margin-bottom:var(--s-2)}
 .ppHead .ppInspCounts{margin-top:var(--s-3);font-weight:700;color:var(--pp-navy)}
 .ppCite.ppInspRest{display:block}
 .ppInspRest .ppInspLocked{margin-top:0}
+
+/* the navy buyer box as a feature: larger open body, a clear gap between paragraphs, a gold pull-quote set apart */
+.ppBuyerBox:has(.ppBuyerPara){max-width:none;padding:var(--s-8) var(--s-8)}
+.ppBuyerPara + .ppBuyerPara{margin-top:var(--s-7)}
+.ppBuyerPara .ppBuyerText{font-size:19px;line-height:1.7;color:var(--pp-card);max-width:64ch}
+.ppBuyerQuote{position:relative;margin:var(--s-6) 0;padding:0 0 0 var(--s-8);max-width:40ch}
+.ppBuyerQuote blockquote{margin:0}
+.ppBuyerQuote blockquote p{margin:0;font:800 clamp(22px,2.4vw,28px)/1.35 var(--pp-display);color:var(--pp-gold)}
+.ppBuyerQuote blockquote p::before{content:"\201C";position:absolute;left:0;top:-.08em;font:900 64px/1 var(--pp-display);color:var(--pp-gold)}
+.ppBuyerQuote blockquote p::after{content:"\201D";display:inline-block;margin-left:.08em;font:900 64px/0 var(--pp-display);vertical-align:-.42em;color:var(--pp-gold)}
+.ppBuyerQuote figcaption{margin-top:var(--s-3);font:700 var(--t-sm)/1.2 var(--pp-body);color:var(--pp-on-navy)}
+@media (max-width:640px){
+  .ppBuyerBox:has(.ppBuyerPara){padding:var(--s-6) var(--s-5)}
+  .ppBuyerPara .ppBuyerText{font-size:17px;line-height:1.65}
+  .ppBuyerQuote{padding-left:var(--s-7)}
+  .ppBuyerQuote blockquote p::before,.ppBuyerQuote blockquote p::after{font-size:52px}
+}

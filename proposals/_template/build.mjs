@@ -100,6 +100,8 @@ const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
 <a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
 
 const C = d.content;
+// the navy buyer box as a feature: paragraphs of plain text, any of which can carry a pull-quote block ({ quote, cite }) mid-paragraph
+const buyerParas = (paras) => paras.map((parts) => `<div class="ppBuyerPara">${parts.map((x) => (typeof x === 'string' ? `<p class="ppBuyerText">${esc(x)}</p>` : `<figure class="ppBuyerQuote"><blockquote><p>${esc(x.quote)}</p></blockquote><figcaption>${esc(x.cite)}</figcaption></figure>`)).join('')}</div>`).join('');
 // the inspection counts, read from the stored 20 point record whenever there is one
 const recStates = d.whiteGlove?.inspection?.record ? [['In good shape', 'In good shape', 'in good shape', 'are'], ['Needs attention', 'Need attention', 'need attention', ''], ['Worth knowing', 'Worth knowing', 'worth knowing', 'are'], ['Needs updating', 'Need updating', 'needs updating', ''], ['Needs to be set up', 'Need to be set up', 'needs to be set up', '']]
   .map(([state, label, phrase, verb]) => ({ state, label, phrase, verb, n: d.whiteGlove.inspection.record.filter((r) => r.state === state).length })).filter((s) => s.n) : null;
@@ -129,7 +131,7 @@ const stands = !St ? '' : `
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
-<div class="ppBuyerBox">${Array.isArray(C.buyer) ? `<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="ppBuyerText">${esc(C.buyer)}</p>`}</div>
+<div class="ppBuyerBox">${C.buyer.paragraphs ? buyerParas(C.buyer.paragraphs) : Array.isArray(C.buyer) ? `<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="ppBuyerText">${esc(C.buyer)}</p>`}</div>
 </div>${C.synthesis ? `
 <div class="ppRunsPart">
 <dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
