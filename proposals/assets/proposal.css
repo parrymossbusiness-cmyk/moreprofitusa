@@ -596,6 +596,8 @@ html:not(.film) .ppStageHead{padding:0 0 var(--s-4);margin-bottom:var(--s-2)}
 .ppMapScore{font:900 var(--t-md)/1 var(--pp-display);color:var(--pp-card);font-variant-numeric:tabular-nums;text-align:center}
 /* the merged record inspection: the counts on their own line, the blurred grid where the fourth card was */
 .ppHead .ppInspCounts{margin-top:var(--s-3);font-weight:700;color:var(--pp-navy)}
+ul.ppInspCounts{margin:var(--s-3) 0 0;padding-left:1.25em;display:grid;gap:var(--s-1)}
+ul.ppInspCounts li::marker{color:var(--pp-gold)}
 .ppCite.ppInspRest{display:block}
 .ppInspRest .ppInspLocked{margin-top:0}
 

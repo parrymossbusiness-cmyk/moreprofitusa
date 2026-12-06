@@ -105,13 +105,14 @@ const buyerParas = (paras) => paras.map((parts) => `<div class="ppBuyerPara">${p
 // the inspection counts, read from the stored 20 point record whenever there is one
 const recStates = d.whiteGlove?.inspection?.record ? [['In good shape', 'In good shape', 'in good shape', 'are'], ['Needs attention', 'Need attention', 'need attention', ''], ['Worth knowing', 'Worth knowing', 'worth knowing', 'are'], ['Needs updating', 'Need updating', 'needs updating', ''], ['Needs to be set up', 'Need to be set up', 'needs to be set up', '']]
   .map(([state, label, phrase, verb]) => ({ state, label, phrase, verb, n: d.whiteGlove.inspection.record.filter((r) => r.state === state).length })).filter((s) => s.n) : null;
-const countLine = !recStates ? '' : (() => {
+// the inspection counts as a list, one state per line
+const countLine = !recStates ? null : (() => {
   const parts = recStates.map((s, i) => {
     const plural = s.n !== 1;
     const p = s.phrase.replace(/^needs /, plural ? 'need ' : 'needs ');
     return i === 0 ? `${s.n} ${plural ? 'points' : 'point'} ${plural ? 'are' : 'is'} ${p}` : `${s.n} ${s.verb ? `${plural ? 'are' : 'is'} ` : ''}${p}`;
   });
-  return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}.`;
+  return parts;
 })();
 const St = d.stands;
 const stands = !St ? '' : `
@@ -144,7 +145,7 @@ const research = `
 <div class="wrap">
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p>${countLine ? `
-<p class="ppInspCounts">${esc(countLine)}</p>` : ''}</div>
+<ul class="ppInspCounts">${countLine.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
 <ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}${Rs.inspection ? `<li class="ppCite ppInspRest">
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></li>` : ''}</ol>
