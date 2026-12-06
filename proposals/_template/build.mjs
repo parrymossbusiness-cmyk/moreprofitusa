@@ -100,6 +100,17 @@ const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
 <a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
 
 const C = d.content;
+// the inspection counts, read from the stored 20 point record whenever there is one
+const recStates = d.whiteGlove?.inspection?.record ? [['In good shape', 'In good shape', 'in good shape', 'are'], ['Needs attention', 'Need attention', 'need attention', ''], ['Worth knowing', 'Worth knowing', 'worth knowing', 'are'], ['Needs updating', 'Need updating', 'needs updating', ''], ['Needs to be set up', 'Need to be set up', 'needs to be set up', '']]
+  .map(([state, label, phrase, verb]) => ({ state, label, phrase, verb, n: d.whiteGlove.inspection.record.filter((r) => r.state === state).length })).filter((s) => s.n) : null;
+const countLine = !recStates ? '' : (() => {
+  const parts = recStates.map((s, i) => {
+    const plural = s.n !== 1;
+    const p = s.phrase.replace(/^needs /, plural ? 'need ' : 'needs ');
+    return i === 0 ? `${s.n} ${plural ? 'points' : 'point'} ${plural ? 'are' : 'is'} ${p}` : `${s.n} ${s.verb ? `${plural ? 'are' : 'is'} ` : ''}${p}`;
+  });
+  return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}.`;
+})();
 const St = d.stands;
 const stands = !St ? '' : `
 <section class="ppSec ppRuns ppStands" id="where-he-stands" aria-labelledby="ppStandsH">
@@ -132,7 +143,7 @@ const research = `
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p></div>
 <ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? `<li class="ppCite ppCiteHeld"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><p class="sr">Citation ${i + 1} is set out in the full audit.</p><div class="ppHeldBars" aria-hidden="true"><i style="--w:${[78, 64][i % 2]}%"></i><i style="--w:${[46, 58][i % 2]}%"></i><i class="isPts" style="--w:${[52, 40][i % 2]}%"></i></div></div><div class="ppCiteF ppHeldBars ppHeldFig" aria-hidden="true">${Array.from({ length: 5 }, (_, k) => `<i style="--w:${[92, 70, 84, 60, 76][k]}%"></i>`).join('')}</div></li>` : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}</ol>
-${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>${esc(Rs.inspection.lead)}</p>
+${Rs.inspection ? `<div class="ppInsp"><h3>${esc(Rs.inspection.heading)}</h3><p>${esc(Rs.inspection.lead)}${countLine ? ` ${esc(countLine)}` : ''}</p>
 <ol class="ppInspList">${Rs.inspection.items.map((x) => `<li><span class="ppInspK">${esc(x.k)}</span><span class="ppInspV">${esc(x.v)}</span><span class="ppInspR">${esc(x.ref)}</span></li>`).join('')}</ol>
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></div>` : ''}
@@ -198,8 +209,8 @@ const glove = !W ? '' : `
 <div class="ppHead"><h2 id="ppGloveH">${esc(W.heading)}</h2><p>${esc(W.inspection.lead)}</p></div>
 <dl class="ppInspect">
 <div><dt>Points checked</dt><dd>${W.inspection.checked}</dd></div>
-<div><dt>In good shape</dt><dd>${W.inspection.good}</dd></div>
-<div class="ppInspectAttn"><dt>Need attention</dt><dd>${W.inspection.attention}</dd></div>
+${recStates ? recStates.map((s) => `<div${s.state === 'Needs attention' ? ' class="ppInspectAttn"' : ''}><dt>${esc(s.label)}</dt><dd>${s.n}</dd></div>`).join('\n') : `<div><dt>In good shape</dt><dd>${W.inspection.good}</dd></div>
+<div class="ppInspectAttn"><dt>Need attention</dt><dd>${W.inspection.attention}</dd></div>`}
 </dl>
 <div class="ppGloveGrid">
 <div><h3>${esc(W.stepsHead)}</h3>
