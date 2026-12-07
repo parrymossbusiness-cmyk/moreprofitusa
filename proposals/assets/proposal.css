@@ -627,3 +627,18 @@ ul.ppInspCounts li::marker{color:var(--pp-gold)}
 .js.film .ppStage.isFilm .ppHeroNote{flex:none}
 html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
 @media (max-width:640px){.ppHeroNote{padding:var(--s-1) calc(var(--s-3) + 84px) var(--s-4) var(--s-3)}}
+
+/* John Solaegui first screen (pages whose hero carries the names footnote): the standings heading and its sentence on the first screen.
+   Desktop: the film box 420px tall at most and 24px above the heading. Phone: smaller engine boxes, the footnote on 2 lines, Replay beside the tagline. */
+@media (min-width:641px){
+  .js.film .pp:has(.ppHeroNote) .ppStage.isFilm{height:clamp(380px,calc(100svh - 66px - 150px),420px)}
+  .pp:has(.ppHeroNote) #standings{padding-top:var(--s-5)}
+}
+@media (max-width:640px){
+  .pp:has(.ppHeroNote) .ppSlots{gap:var(--s-1)}
+  .pp:has(.ppHeroNote) .ppSlot{padding:3px 6px;line-height:1.15}
+  .pp:has(.ppHeroNote) .ppSlot b,.pp:has(.ppHeroNote) .ppSlot span{font-size:12px}
+  .pp:has(.ppHeroNote) .ppHeroNote{font-size:10px;line-height:1.4;margin-top:calc(-1 * var(--s-4));padding:0 var(--s-2) var(--s-3) var(--s-3)}
+  .pp:has(.ppHeroNote) .ppReplay{bottom:48px}
+  .pp:has(.ppHeroNote) #standings{padding-top:var(--s-5)}
+}
