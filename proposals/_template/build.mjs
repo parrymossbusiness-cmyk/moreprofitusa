@@ -102,9 +102,9 @@ const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
 const C = d.content;
 // the navy buyer box as a feature: paragraphs of plain text, any of which can carry a pull-quote block ({ quote, cite }) mid-paragraph
 const buyerParas = (paras) => paras.map((parts) => `<div class="ppBuyerPara">${parts.map((x) => (typeof x === 'string' ? `<p class="ppBuyerText">${esc(x)}</p>` : `<figure class="ppBuyerQuote"><blockquote><p>${esc(x.quote)}</p></blockquote><figcaption>${esc(x.cite)}</figcaption></figure>`)).join('')}</div>`).join('');
-// the inspection counts, read from the stored 20 point record whenever there is one
+// the inspection counts, read from the stored 20 point record whenever there is one; the needs updating line always shows, even at 0
 const recStates = d.whiteGlove?.inspection?.record ? [['In good shape', 'In good shape', 'in good shape', 'are'], ['Needs attention', 'Need attention', 'need attention', ''], ['Worth knowing', 'Worth knowing', 'worth knowing', 'are'], ['Needs updating', 'Need updating', 'needs updating', ''], ['Needs to be set up', 'Need to be set up', 'needs to be set up', '']]
-  .map(([state, label, phrase, verb]) => ({ state, label, phrase, verb, n: d.whiteGlove.inspection.record.filter((r) => r.state === state).length })).filter((s) => s.n) : null;
+  .map(([state, label, phrase, verb]) => ({ state, label, phrase, verb, n: d.whiteGlove.inspection.record.filter((r) => r.state === state).length })).filter((s) => s.n || s.state === 'Needs updating') : null;
 // the inspection counts as a list, one state per line
 const countLine = !recStates ? null : (() => {
   const parts = recStates.map((s, i) => {
