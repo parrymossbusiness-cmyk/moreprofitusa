@@ -58,7 +58,8 @@ p{margin:0 0 14px}
 .heroQuote{margin:4px 0 12px;border-left:4px solid var(--green);padding-left:14px}
 .heroQuote p{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(19px,1.9vw,25px);margin:0 0 2px}
 .heroQuote cite{font-style:normal;font-size:14px;opacity:.9}
-@media(min-width:1000px) and (min-aspect-ratio:5/4){.heroMore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:0 32px}}
+/* wide screens: the brand line with the quote directly under it on the left, the realtors line on the right */
+@media(min-width:1000px) and (min-aspect-ratio:5/4){.heroMore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:0 32px}}
 /* tall screens: the copy sits in a sky band that matches the photo, and the photo runs below it edge to edge */
 @media(max-aspect-ratio:4/5){
 .heroPhoto{flex-direction:column}
