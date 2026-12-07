@@ -180,7 +180,7 @@ const research = `
 <p>${esc(Rs.sub)}</p>${countLine ? `
 <ul class="ppInspCounts">${countLine.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
 <ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Finding ${i + 1}. </span>${esc(e.title)}</h3>${Rs.showPoints && e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}${e.fix ? `
-<p class="ppFix"><b>The fix:</b> ${esc(e.fix.text)} <span class="ppFixPrice">${esc(e.fix.price)}</span></p>` : ''}</div></li>`)).join('')}${Rs.afterFindings ? `<li class="ppCite ppCiteAfter">${Rs.afterFindings.map((t) => `<p class="ppLead">${esc(t)}</p>`).join('')}</li>` : ''}${Rs.inspection ? `<li class="ppCite ppInspRest">
+<p class="ppFix"><b>The fix:</b> ${esc(e.fix.text)}${e.fix.price ? ` <span class="ppFixPrice">${esc(e.fix.price)}</span>` : ''}</p>` : ''}</div></li>`)).join('')}${Rs.afterFindings ? `<li class="ppCite ppCiteAfter">${Rs.afterFindings.map((t) => `<p class="ppLead">${esc(t)}</p>`).join('')}</li>` : ''}${Rs.inspection ? `<li class="ppCite ppInspRest">
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></li>` : ''}</ol>
 ${researchBox}
