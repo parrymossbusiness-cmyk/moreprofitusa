@@ -725,3 +725,7 @@ html{scroll-padding-top:116px}
 .home .top:not(.isScrolled) .btn.ghost:hover{background:var(--ink)}
 .home .heroPhoto{min-height:100svh;padding-top:67px}
 @media(max-width:600px){.home .heroPhoto{min-height:100svh;padding-top:107px}}
+/* homepage on tall screens: the photo stays a full-bleed background behind the whole hero, header included, as on desktop; the copy stays on top of it */
+@media(max-aspect-ratio:4/5){
+.home .heroPhoto picture{position:absolute;inset:0;order:0;flex:none;min-height:0;margin-top:0;-webkit-mask-image:none;mask-image:none}
+}
