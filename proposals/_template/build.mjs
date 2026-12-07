@@ -6,7 +6,7 @@
 // The page is rendered to static HTML (readable with scripting off), and the same JSON is embedded for the film,
 // and the countdown.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname, resolve, relative } from 'node:path';
+import { join, dirname, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as REL from '../../ari/_tools/release.mjs';
 // the East Bay and Richmond releases carry no footnote marks, so these two are optional
@@ -22,6 +22,11 @@ const dir = resolve(process.argv[2] || '.');
 const privateData = join(here, '..', '..', '_private', relative(join(here, '..', '..'), dir), 'prospect.json');
 const d = JSON.parse(readFileSync(existsSync(privateData) ? privateData : join(dir, 'prospect.json'), 'utf8'));
 const tpl = readFileSync(join(here, 'template.html'), 'utf8');
+// Pages whose footer never carries the service-area line. Kept here in the shared builder, not in the
+// private data, so the line stays off on every build from any machine.
+const REGION_LINE = '<br>More Profit USA serves clients in Northern California.';
+const NO_REGION_LINE = new Set(['ari/john-solaegui']);
+const pagePath = relative(join(here, '..', '..'), dir).split(sep).join('/');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const P = d.prospect;
@@ -292,7 +297,8 @@ const html = tpl
   .replaceAll('{{VERSION}}', version)
   .replace('{{BODY}}', () => body)
   .replace('{{DATA}}', () => JSON.stringify({ test: d.test, finding: d.finding }).replace(/</g, '\\u003c'))
-  // footer.region: false leaves the template's service-area line off this page; the email line stays
-  .replace('<br>More Profit USA serves clients in Northern California.', () => (d.footer?.region === false ? '' : '<br>More Profit USA serves clients in Northern California.'));
+  // The template's service-area line is left off the pages listed in NO_REGION_LINE, whatever their data says;
+  // any other page can still drop it with footer.region: false. The email line stays either way.
+  .replace(REGION_LINE, () => (NO_REGION_LINE.has(pagePath) || d.footer?.region === false ? '' : REGION_LINE));
 writeFileSync(join(dir, 'index.html'), html);
 console.log(`wrote ${join(dir, 'index.html')} (${html.length} bytes)`);
