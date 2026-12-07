@@ -55,7 +55,7 @@ p{margin:0 0 14px}
 .heroProof{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:clamp(15px,1.4vw,18px)}
 .heroProof b{font-family:Archivo,sans-serif;font-weight:900;font-size:1.22em;color:#7dffbf}
 .heroNow{font-size:clamp(15px,1.4vw,18px);margin-bottom:10px}
-.heroQuote{margin:0;border-left:4px solid var(--green);padding-left:14px}
+.heroQuote{margin:4px 0 12px;border-left:4px solid var(--green);padding-left:14px}
 .heroQuote p{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(19px,1.9vw,25px);margin:0 0 2px}
 .heroQuote cite{font-style:normal;font-size:14px;opacity:.9}
 @media(min-width:1000px) and (min-aspect-ratio:5/4){.heroMore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-auto-flow:column;gap:0 32px}}
