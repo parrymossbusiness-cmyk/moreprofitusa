@@ -195,11 +195,11 @@ const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
 <div class="wrap">
 <div class="ppHead"><h2 id="ppMapH">${esc(M.heading)}</h2><p>${esc(M.sub)}</p></div>
-<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>${M.legend.tracked ? `
+${M.legend.hide ? '' : `<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>`}${M.legend.tracked ? `
 <p class="ppLegendNote">${esc(M.legend.tracked)}</p>` : ''}
 <figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.heading)}">
 <div class="ariMapHost"></div>
-<script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows, ...(myRow ? { inRank: true } : {}) }).replace(/</g, '\\u003c')}</script>
+<script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows, ...(myRow ? { inRank: true } : {}), ...(M.fit ? { fit: true } : {}) }).replace(/</g, '\\u003c')}</script>
 </figure>
 <div class="ppMapWrap" id="ppMapTable" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">

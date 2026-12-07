@@ -132,10 +132,20 @@
       // the scored factors, then the tracked channels after a gap, then the ARI score after another
       const nScored = cols.filter((c) => !c.tracked && !c.score).length;
       const nTracked = cols.filter((c) => c.tracked).length;
-      const gapW = narrow ? 14 : 18;
       const splits = (nTracked ? 1 : 0) + (cols.some((c) => c.score) ? 1 : 0);
-      const nameW = narrow ? 128 : Math.min(230, Math.round(W * 0.2));
-      const colW = narrow ? 96 : Math.max(80, Math.floor((W - nameW - splits * gapW) / cols.length));
+      // fit (set per page): on desktop the whole table fits its container. The name column takes only the width the
+      // names need, the factor cells (fills only, no text) share what is left, and the ARI score keeps a fixed column with room to spare.
+      const fit = !!data.fit && !narrow;
+      const nameNeed = () => {
+        const probe = (cls, t) => { const el = names.append('text').attr('class', cls).text(t); const w = el.node().getComputedTextLength(); el.remove(); return w; };
+        return Math.ceil(Math.max(probe('ariMapCorner', 'Agent or team'), ...data.rows.map((r) => Math.max(probe('ariMapNm', r.name) * (r.me ? 16 / 15 : 1), r.sub ? probe('ariMapSub', r.sub) : 0)))) + 18;
+      };
+      const gapW = fit ? 12 : narrow ? 14 : 18;
+      const scoreW = fit ? 76 : 0, fitMargin = fit ? 16 : 0;
+      const nameW = narrow ? 128 : fit ? Math.min(230, nameNeed()) : Math.min(230, Math.round(W * 0.2));
+      const nCells = cols.length - (fit && cols.some((c) => c.score) ? 1 : 0);
+      const colW = narrow ? 96 : fit ? Math.max(60, Math.min(96, Math.floor((W - nameW - scoreW - fitMargin - splits * gapW) / nCells))) : Math.max(80, Math.floor((W - nameW - splits * gapW) / cols.length));
+      const cw = (i) => (fit && cols[i].score ? scoreW : colW);
       const colX = (i) => i * colW + (nTracked && i >= nScored ? gapW : 0) + (cols[i].score ? gapW : 0);
       // platform marks sit under the factor names: Google, LinkedIn (on Citations, where LinkedIn is counted), YouTube, Instagram, TikTok and Facebook
       const MARKS = {"citations": ["0 0 24 24", "<rect class=\"mkLi\" width=\"24\" height=\"24\" rx=\"3\"/><path class=\"mkW\" d=\"M7.1 9.6H4.4V19h2.7V9.6zM5.75 5a1.56 1.56 0 1 0 0 3.12A1.56 1.56 0 0 0 5.75 5zM19.6 13.8c0-2.53-.54-4.47-3.5-4.47-1.42 0-2.37.78-2.76 1.52h-.04V9.6h-2.6V19h2.7v-4.65c0-1.23.23-2.42 1.75-2.42 1.5 0 1.52 1.4 1.52 2.5V19h2.7z\"/>"], "google": ["0 0 48 48", "<path class=\"mkGr\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path class=\"mkGb\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path class=\"mkGy\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path class=\"mkGg\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/>"], "top": ["0 0 48 48", "<path class=\"mkGr\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path class=\"mkGb\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path class=\"mkGy\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path class=\"mkGg\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/>"], "youtube": ["0 0 28 20", "<path class=\"mkYt\" d=\"M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z\"/><path class=\"mkW\" d=\"M11.2 14.3 18.5 10l-7.3-4.3z\"/>"], "instagram": ["0 0 24 24", "<defs><radialGradient id=\"ariIgGrad\" cx=\".28\" cy=\"1.05\" r=\"1.25\"><stop offset=\"0\" class=\"mkIg1\"/><stop offset=\".25\" class=\"mkIg2\"/><stop offset=\".55\" class=\"mkIg3\"/><stop offset=\".8\" class=\"mkIg4\"/><stop offset=\"1\" class=\"mkIg5\"/></radialGradient></defs><rect width=\"24\" height=\"24\" rx=\"6\" fill=\"url(#ariIgGrad)\"/><rect class=\"mkLine\" x=\"5\" y=\"5\" width=\"14\" height=\"14\" rx=\"4\"/><circle class=\"mkLine\" cx=\"12\" cy=\"12\" r=\"3.3\"/><circle class=\"mkW\" cx=\"16.4\" cy=\"7.6\" r=\"1.05\"/>"], "tiktok": ["0 0 24 24", "<rect class=\"mkTtInk\" width=\"24\" height=\"24\" rx=\"5\"/><g transform=\"translate(1.6 1.6) scale(.87)\"><path class=\"mkTtCyan\" transform=\"translate(-.8 -.8)\" d=\"M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z\"/><path class=\"mkTtRed\" transform=\"translate(.8 .8)\" d=\"M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z\"/><path class=\"mkW\" d=\"M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z\"/></g>"], "facebook": ["0 0 24 24", "<circle class=\"mkFb\" cx=\"12\" cy=\"12\" r=\"12\"/><path class=\"mkW\" d=\"M15.1 23.6v-8.1h2.7l.4-3.2h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V5.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H9.2v3.2h2.7v8.1z\"/>"]};
@@ -145,10 +155,10 @@
       const markY = (hd) => hd - markGap - markS;
       const wordsBottom = (c, hd) => (MARKS[c.id] ? markY(hd) - wordGap : hd - wordBase);
       const stackH = (c) => (MARKS[c.id] ? markGap + markS + (c.lines.length ? wordGap : 0) : wordBase) + (c.lines.length ? capH + (c.lines.length - 1) * lineH : 0);
-      const headH = Math.max(...cols.map(stackH)) + 10, rowH = narrow ? 54 : 52, gap = mine.length ? 26 : 0, pad = 3;
+      const headH = Math.max(...cols.map(stackH)) + 10, rowH = narrow ? 54 : 52, gap = mine.length ? 26 : 0, pad = fit ? 5 : 3;
       const rows = [...field.map((r, i) => ({ ...r, y: headH + i * rowH })), ...mine.map((r, i) => ({ ...r, y: headH + (field.length + i) * rowH + gap }))];
       const H = headH + data.rows.length * rowH + gap + 4;
-      const gridW = colW * cols.length + splits * gapW;
+      const gridW = cols.reduce((s, c, i) => s + cw(i), 0) + splits * gapW + fitMargin;
       names.attr('width', nameW).attr('height', H).attr('viewBox', `0 0 ${nameW} ${H}`);
       grid.attr('width', gridW).attr('height', H).attr('viewBox', `0 0 ${gridW} ${H}`);
 
@@ -176,10 +186,10 @@
       // header: the factor, then its points, in scorecard order; the points total 100
       const hg = grid.selectAll('g.ariMapHead').data(cols).join('g').attr('class', 'ariMapHead').attr('transform', (c, i) => `translate(${colX(i)},0)`);
       hg.attr('class', (c) => `ariMapHead${c.tracked ? ' isTracked' : ''}${c.score ? ' isScore' : ''}`);
-      hg.selectAll('text.ariMapCol').data((c) => c.lines.map((t, i) => ({ t, i, n: c.lines.length, b: wordsBottom(c, headH) }))).join('text').attr('class', 'ariMapCol')
-        .attr('x', colW / 2).attr('text-anchor', 'middle').attr('y', (l) => l.b - (l.n - 1 - l.i) * lineH).text((l) => l.t);
+      hg.selectAll('text.ariMapCol').data((c) => c.lines.map((t, i) => ({ t, i, n: c.lines.length, b: wordsBottom(c, headH), w: cw(cols.indexOf(c)) }))).join('text').attr('class', 'ariMapCol')
+        .attr('x', (l) => l.w / 2).attr('text-anchor', 'middle').attr('y', (l) => l.b - (l.n - 1 - l.i) * lineH).text((l) => l.t);
       hg.selectAll('svg.ariMapMark').data((c) => (MARKS[c.id] ? [c] : [])).join('svg').attr('class', 'ariMapMark').attr('aria-hidden', 'true')
-        .attr('viewBox', (c) => MARKS[c.id][0]).attr('width', 20).attr('height', 20).attr('x', colW / 2 - 10)
+        .attr('viewBox', (c) => MARKS[c.id][0]).attr('width', 20).attr('height', 20).attr('x', (c) => cw(cols.indexOf(c)) / 2 - 10)
         .attr('y', markY(headH)).html((c) => MARKS[c.id][1]);
 
       // the rule that sets John's row apart
@@ -194,14 +204,14 @@
       const cg = rg.selectAll('g.ariMapCell').data((r) => r.pts.map((v, i) => ({ v, max: cols[i].max, i, score: !!cols[i].score, f: barF[(rows.indexOf(r) + i) % barF.length] }))).join('g')
         .attr('class', (c) => (c.score ? 'ariMapCell isScore' : c.v === 'held' ? 'ariMapCell isHeld' : `ariMapCell ${state(c.v)}${c.max == null ? ' isTracked' : ''}`)).attr('transform', (c) => `translate(${colX(c.i)},0)`);
       cg.selectAll('rect.ariMapBox').data((c) => (c.score ? [] : [c])).join('rect').attr('class', 'ariMapBox')
-        .attr('x', pad).attr('y', pad).attr('width', colW - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
+        .attr('x', pad).attr('y', pad).attr('width', (c) => cw(c.i) - 2 * pad).attr('height', rowH - 2 * pad).attr('rx', 3)
         .style('fill', (c) => (c.v === 'dim' ? `url(#${hatchId})` : null));
       // a held cell carries no state: one placeholder bar of varied width, blurred like the record inspection's points 4 to 20
       cg.selectAll('rect.ariMapHeldBar').data((c) => (c.v === 'held' ? [c] : [])).join('rect').attr('class', 'ariMapHeldBar')
-        .attr('x', (c) => (colW - (colW - 2 * pad - 16) * c.f) / 2).attr('width', (c) => (colW - 2 * pad - 16) * c.f)
+        .attr('x', (c) => (cw(c.i) - (cw(c.i) - 2 * pad - 16) * c.f) / 2).attr('width', (c) => (cw(c.i) - 2 * pad - 16) * c.f)
         .attr('y', rowH / 2 - 5).attr('height', 10).attr('rx', 2);
-      cg.selectAll('text.ariMapV').data((c) => (c.max == null && !c.score && c.v !== 'held' ? [c] : [])).join('text').attr('class', 'ariMapV').attr('x', colW / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => words[c.v]);
-      cg.selectAll('text.ariMapScore').data((c) => (c.score ? [c] : [])).join('text').attr('class', 'ariMapScore').attr('x', colW / 2).attr('y', rowH / 2 + 8).attr('text-anchor', 'middle').text((c) => c.v);
+      cg.selectAll('text.ariMapV').data((c) => (c.max == null && !c.score && c.v !== 'held' ? [c] : [])).join('text').attr('class', 'ariMapV').attr('x', (c) => cw(c.i) / 2).attr('y', rowH / 2 + 6).attr('text-anchor', 'middle').text((c) => words[c.v]);
+      cg.selectAll('text.ariMapScore').data((c) => (c.score ? [c] : [])).join('text').attr('class', 'ariMapScore').attr('x', (c) => cw(c.i) / 2).attr('y', rowH / 2 + 8).attr('text-anchor', 'middle').text((c) => c.v);
 
       fig.classList.add('isDrawn');
     };
