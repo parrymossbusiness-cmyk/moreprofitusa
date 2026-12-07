@@ -642,3 +642,39 @@ html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
   .pp:has(.ppHeroNote) .ppReplay{bottom:48px}
   .pp:has(.ppHeroNote) #standings{padding-top:var(--s-5)}
 }
+
+/* the hero's second test line: how and when each release is run, set under the test line in the footnote's colour */
+.ppSlateSub{margin:var(--s-1) 0 0;font-size:var(--t-xs);line-height:1.4;color:var(--pp-on-navy-soft)}
+@media (max-width:640px){.ppSlateSub{font-size:10px;line-height:1.35}}
+/* strengths as plain lines, set in the strengths grid */
+.ppStrengths ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5) var(--pp-col)}
+.ppStrengths li{border-top:1px solid var(--pp-navy-line);padding-top:var(--s-3);font:800 var(--t-base)/1.3 var(--pp-display);color:var(--pp-card)}
+@media (max-width:900px){.ppStrengths ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ppStrengths ul{grid-template-columns:minmax(0,1fr)}}
+/* the navy buyer box's own heading */
+.ppBuyerHead{margin:0 0 var(--s-5);font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-gold)}
+/* each finding's fix and its price, set apart from the facts under a gold rule */
+.ppFix{margin:var(--s-5) 0 0;padding-top:var(--s-4);border-top:4px solid var(--pp-gold);font:700 var(--t-base)/1.4 var(--pp-body);color:var(--pp-navy)}
+.ppFix b{font:800 var(--t-md)/1.2 var(--pp-display);color:var(--pp-navy)}
+.ppFixPrice{display:inline-block;margin-left:var(--s-1);font:900 var(--t-md)/1.2 var(--pp-display);color:var(--pp-gold-deep);white-space:nowrap}
+/* the line after the findings, and the booking boxes that carry a heading */
+.ppCite.ppCiteAfter{display:block}
+.ppCiteAfter .ppLead{margin:0;font:800 var(--t-md)/1.4 var(--pp-display);color:var(--pp-navy);max-width:var(--pp-measure)}
+.ppLockText{display:grid;gap:var(--s-3)}
+.ppLockText h3{margin:0;font:900 var(--t-lg)/1.15 var(--pp-display);color:var(--pp-gold)}
+.ppLockText p{font-weight:600!important;font-family:var(--pp-body)!important;font-size:var(--t-base)!important;line-height:1.5!important}
+.ppAskBox h2{margin:0 0 var(--s-3);font:900 var(--t-xl)/1.1 var(--pp-display);color:var(--pp-card)}
+/* pages whose hero carries the second test line: the hero tightened on the phone so the standings heading stays on the first screen */
+@media (max-width:640px){
+  .pp:has(.ppSlateSub) .ppStage{gap:var(--s-3)}
+  .pp:has(.ppSlateSub) .ppHero{padding-bottom:var(--s-3)}
+  .pp:has(.ppSlateSub) .ppHeroIn{gap:10px}
+  .pp:has(.ppSlateSub) .ppStageHead .ppSlateDate{margin-bottom:var(--s-1)}
+  .pp:has(.ppSlateSub) .ppReplay{bottom:62px}
+}
+/* the header's booking button keeps its whole label on the phone: the two short buttons take their own width, the booking button the rest */
+@media (max-width:600px){
+  .pp .nav{grid-template-columns:auto auto minmax(0,1fr)}
+  .pp .nav .btn{padding:0 10px}
+  .pp .nav .btn.small:not(.ghost){font-size:13px;padding:0 6px}
+}

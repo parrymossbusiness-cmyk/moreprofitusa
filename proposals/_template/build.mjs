@@ -27,6 +27,12 @@ const tpl = readFileSync(join(here, 'template.html'), 'utf8');
 const REGION_LINE = '<br>More Profit USA serves clients in Northern California.';
 const NO_REGION_LINE = new Set(['ari/john-solaegui']);
 const pagePath = relative(join(here, '..', '..'), dir).split(sep).join('/');
+// Every ARI page books the same way: one label, one calendar link, on every booking button and the header button.
+// The next release date is set here too, so every ARI page counts down to the same day.
+const isAri = pagePath.startsWith('ari/');
+const BOOK_LABEL = 'Book my 30-minute review';
+const BOOK_URL = 'https://calendar.app.google/KGbY8LzQc6U6vZ6T6';
+const NEXT_RELEASE = '2027-01-04T00:00:00-08:00';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const P = d.prospect;
@@ -43,6 +49,7 @@ d.standings = myRow
   : [...field.map((a) => ({ name: a.name, score: a.score })), { name: P.name, score: myScore, prospect: true }];
 const others = d.standings.filter((r) => !r.prospect);
 const me = d.standings.find((r) => r.prospect);
+if (isAri) d.timing.target = NEXT_RELEASE;
 const N = d.test.answers;
 const engines = d.test.engines;
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
@@ -59,7 +66,8 @@ const hero = `
 <div class="ppStage isFilm" data-film tabindex="-1">
 <div class="ppStageHead">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
-<p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.</p>
+<p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.</p>${d.test.sessionLine ? `
+<p class="ppSlateSub">${esc(d.test.sessionLine)}</p>` : ''}
 </div>
 <div class="ppScenes">
 <div class="ppScene ppAsk on" data-scene="ask" aria-hidden="true">
@@ -106,15 +114,23 @@ const fig = (e) => {
   if (e.kind === 'status') return `<dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd class="ppVerdict">${esc(i.v)}</dd></div>`).join('')}</dl>`;
   if (e.kind === 'reviews') {
     const total = e.items.reduce((s, i) => s + i.count, 0);
-    return `<div class="ppRev"><dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd><b>${i.count}</b> reviews at ${esc(i.stars)} stars</dd></div>`).join('')}</dl><p class="ppRevSum"><b>${total}</b> ${esc(e.note)}</p></div>`;
+    return `<div class="ppRev"><dl class="ppDl">${e.items.map((i) => `<div><dt>${esc(i.k)}</dt><dd><b>${i.count}</b> reviews at ${esc(i.stars)} stars</dd></div>`).join('')}</dl><p class="ppRevSum">${e.totalLabel ? `${esc(e.totalLabel)} ` : ''}<b>${total}</b> ${esc(e.note)}</p></div>`;
   }
   if (e.kind === 'compare') return `<div class="ppCmp"><div><span>${esc(e.left.k)}</span><b class="ppVerdict">${esc(e.left.v)}</b></div><i aria-hidden="true">vs</i><div><span>${esc(e.right.k)}</span><b class="ppVerdict">${esc(e.right.v)}</b></div></div>`;
   return '';
 };
 const Rs = d.research;
 const S = d.solutions;
-const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
-<a class="ppBtn" href="${S.bookUrl ? esc(S.bookUrl) : `mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}`}">${esc(S.button)}</a></div>`;
+const bookHref = isAri ? BOOK_URL : S?.bookUrl || (S ? `mailto:${d.terms.email}?subject=${encodeURIComponent(S.emailSubject)}` : '');
+const bookBtn = !S ? '' : `<a class="ppBtn" href="${esc(bookHref)}">${esc(isAri ? BOOK_LABEL : S.button)}</a>`;
+// a booking box: an optional heading, its lines, and the booking button; with no lines, the button alone
+const ctaBox = (lines, head) => !S ? '' : `<div class="ppLockCta">${head || lines.length > 1 ? `<div class="ppLockText">${head ? `<h3>${esc(head)}</h3>` : ''}${lines.map((t) => `<p>${esc(t)}</p>`).join('')}</div>` : lines.map((t) => `<p>${esc(t)}</p>`).join('')}
+${bookBtn}</div>`;
+const bookBox = !S ? '' : ctaBox(S.lockedLine ? [S.lockedLine] : []);
+// the box after Inside The ARI; the box closing the audit; the box at the end of the page. Each can be set or left off in the data.
+const mapBox = !S ? '' : S.road ? ctaBox([S.road.text], S.road.heading) : bookBox;
+const researchBox = !S ? '' : S.researchClose ? ctaBox(S.researchClose.lines || []) : bookBox;
+const endBox = !S || S.endBox === false ? '' : bookBox;
 
 const C = d.content;
 // the navy buyer box as a feature: paragraphs of plain text, any of which can carry a pull-quote block ({ quote, cite }) mid-paragraph
@@ -140,7 +156,7 @@ const stands = !St ? '' : `
 <p class="ppStandsBig">${esc(St.lead)}</p>
 <p class="ppLead">${esc(St.para)}</p>
 <div class="ppStrengths"><h3>${esc(St.strengthsHead)}</h3>
-<dl>${St.strengths.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl></div>
+${typeof St.strengths[0] === 'string' ? `<ul>${St.strengths.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<dl>${St.strengths.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>`}</div>
 </div>${C ? `
 <div class="ppRunsPart">
 <div class="ppSplit">
@@ -149,7 +165,7 @@ const stands = !St ? '' : `
 </div>
 </div>
 <div class="ppRunsPart ppBuyerNote">
-<div class="ppBuyerBox">${C.buyer.paragraphs ? buyerParas(C.buyer.paragraphs) : Array.isArray(C.buyer) ? `<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="ppBuyerText">${esc(C.buyer)}</p>`}</div>
+<div class="ppBuyerBox">${C.buyer.heading ? `<h3 class="ppBuyerHead">${esc(C.buyer.heading)}</h3>` : ''}${C.buyer.paragraphs ? buyerParas(C.buyer.paragraphs) : Array.isArray(C.buyer) ? `<ul class="ppPlain">${C.buyer.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="ppBuyerText">${esc(C.buyer)}</p>`}</div>
 </div>${C.synthesis ? `
 <div class="ppRunsPart">
 <dl class="ppSynth">${C.synthesis.map((x) => `<div><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd></div>`).join('')}</dl>
@@ -163,10 +179,11 @@ const research = `
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p>${countLine ? `
 <ul class="ppInspCounts">${countLine.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
-<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}${Rs.inspection ? `<li class="ppCite ppInspRest">
+<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Finding ${i + 1}. </span>${esc(e.title)}</h3>${Rs.showPoints && e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}${e.fix ? `
+<p class="ppFix"><b>The fix:</b> ${esc(e.fix.text)} <span class="ppFixPrice">${esc(e.fix.price)}</span></p>` : ''}</div></li>`)).join('')}${Rs.afterFindings ? `<li class="ppCite ppCiteAfter">${Rs.afterFindings.map((t) => `<p class="ppLead">${esc(t)}</p>`).join('')}</li>` : ''}${Rs.inspection ? `<li class="ppCite ppInspRest">
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></li>` : ''}</ol>
-${bookBox}
+${researchBox}
 </div>
 </section>`;
 
@@ -215,14 +232,14 @@ ${M.legend.hide ? '' : `<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) =>
 <tbody>${mapRows.map((r, ri) => `${r.me && !myRow ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td>${v === 'held' ? `<i class="ppCell is-held" aria-hidden="true"><i style="--w:${[64, 48, 72, 56, 40][(ri + i) % 5]}%"></i></i>` : `<i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i>`}</td>`}`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
-${bookBox}
+${mapBox}
 </div>
 </section>`;
 
 // ---------- 3e. Luxury ----------
-const bookEnd = !S ? '' : `
-<section class="ppSec ppBookEnd" id="book" aria-label="${esc(S.button)}">
-<div class="wrap">${bookBox}</div>
+const bookEnd = !endBox ? '' : `
+<section class="ppSec ppBookEnd" id="book" aria-label="${esc(isAri ? BOOK_LABEL : S.button)}">
+<div class="wrap">${endBox}</div>
 </section>`;
 
 // ---------- 5b. White Glove Recommendation Service ----------
@@ -262,18 +279,19 @@ ${['days', 'hours', 'minutes', 'seconds'].map((u) => `<div><b data-u="${u}">0</b
 
 // ---------- 7. Close ----------
 const T = d.terms;
-const mail = T ? `mailto:${T.email}?subject=${encodeURIComponent(T.emailSubject)}` : '';
+const mail = isAri ? BOOK_URL : T ? `mailto:${T.email}?subject=${encodeURIComponent(T.emailSubject)}` : '';
+const askLabel = T ? (isAri ? BOOK_LABEL : T.askButton) : '';
 // showPlan: false leaves off the plan, the price and the proof, keeping only the review meeting ask and the guide link
 const close = !T ? '' : `
-${T.showPlan === false ? `<section class="ppSec ppClose ppCloseAskOnly" id="terms" aria-label="${esc(T.askButton)}">
+${T.showPlan === false ? `<section class="ppSec ppClose ppCloseAskOnly" id="terms" ${T.askHead ? 'aria-labelledby="ppAskH"' : `aria-label="${esc(askLabel)}"`}>
 <div class="wrap ppCloseIn">` : `<section class="ppSec ppClose" id="terms" aria-labelledby="ppCloseH">
 <div class="wrap ppCloseIn">
 <div><h2 id="ppCloseH">${esc(T.plan)}</h2>
 ${T.priceFigure ? `<p class="ppPriceFig"><b>${esc(T.priceFigure)}</b><span>${esc(T.pricePer)}</span><em>${esc(T.priceAlt)}</em></p>
 ` : ''}<p class="ppPrice">${esc(T.monthly)}, ${esc(T.upfront)}.</p>
 <p>${esc(T.setup)}</p>${T.proof ? `\n<p class="ppProof">${esc(T.proof)}</p>` : ''}</div>`}
-<div class="ppAskBox"><p>${esc(T.ask)}</p>
-<a class="ppBtn" href="${esc(mail)}">${esc(T.askButton)}</a>
+<div class="ppAskBox">${T.askHead ? `<h2 id="ppAskH">${esc(T.askHead)}</h2>` : ''}<p>${esc(T.ask)}</p>
+<a class="ppBtn" href="${esc(mail)}">${esc(askLabel)}</a>
 <p class="ppGuide"><a href="${esc(T.guide)}">${esc(T.guideLabel)}</a></p></div>
 </div>
 </section>`;
@@ -300,6 +318,9 @@ const html = tpl
   .replace('{{DATA}}', () => JSON.stringify({ test: d.test, finding: d.finding }).replace(/</g, '\\u003c'))
   // The template's service-area line is left off the pages listed in NO_REGION_LINE, whatever their data says;
   // any other page can still drop it with footer.region: false. The email line stays either way.
+  // the header button and the menu button book the review on every ARI page
+  .replace(/<a class="btn small" href="[^"]*">Free audit<\/a>/, (m) => (isAri ? `<a class="btn small" href="${BOOK_URL}">${BOOK_LABEL}</a>` : m))
+  .replace(/<a class="pill" href="[^"]*">Get my free audit<\/a>/, (m) => (isAri ? `<a class="pill" href="${BOOK_URL}">${BOOK_LABEL}</a>` : m))
   .replace(REGION_LINE, () => (NO_REGION_LINE.has(pagePath) || d.footer?.region === false ? '' : REGION_LINE));
 writeFileSync(join(dir, 'index.html'), html);
 console.log(`wrote ${join(dir, 'index.html')} (${html.length} bytes)`);
