@@ -717,3 +717,11 @@ html{scroll-padding-top:116px}
 .gWeighs b{font:700 18px/1.35 Archivo,sans-serif;color:var(--navy)}
 .gWeighs span{font:800 16px/1 Archivo,sans-serif;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:560px){.gWeighs li{grid-template-columns:32px minmax(0,1fr)}.gWeighs span{grid-column:2}}
+
+/* homepage: the hero photo runs to the top of the page and the header floats on it; the white bar comes back once the page scrolls */
+.home .top{position:fixed;left:0;right:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent;transition:background-color .2s,border-color .2s}
+.home .top.isScrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:var(--line)}
+.home .top:not(.isScrolled) .btn.ghost{background:rgba(255,255,255,.92)}
+.home .top:not(.isScrolled) .btn.ghost:hover{background:var(--ink)}
+.home .heroPhoto{min-height:100svh;padding-top:67px}
+@media(max-width:600px){.home .heroPhoto{min-height:100svh;padding-top:107px}}
