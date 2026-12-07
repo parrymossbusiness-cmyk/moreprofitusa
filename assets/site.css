@@ -48,18 +48,17 @@ p{margin:0 0 14px}
 .heroPhoto{position:relative;min-height:calc(100svh - 66px);display:flex;align-items:flex-start;overflow:hidden;background:linear-gradient(#3d92e0,#499eeb)}
 .heroPhoto picture,.heroPhoto img{position:absolute;inset:0;width:100%;height:100%}
 .heroPhoto img{object-fit:cover;object-position:50% 6%}
-.heroCopy{position:relative;z-index:1;margin:clamp(14px,2.4vh,30px) max(4vw,16px) 0;max-width:1180px;color:#fff;padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,30px);border-radius:20px;background:rgba(6,14,28,.40);box-shadow:0 0 50px 24px rgba(6,14,28,.24)}
+.heroCopy{position:relative;z-index:1;margin:clamp(14px,2.4vh,30px) max(4vw,16px) 0;max-width:1180px;color:#fff;padding:clamp(16px,2vw,26px) clamp(18px,2.4vw,30px);text-shadow:0 1px 2px rgba(6,14,28,.9),0 0 6px rgba(6,14,28,.75),0 0 22px rgba(6,14,28,.6)}
 .heroCopy h1{font-weight:900;text-transform:uppercase;font-size:clamp(30px,4.6vw,64px);line-height:.98;letter-spacing:-.02em;margin-bottom:14px}
 .heroCopy h1 span{display:block}
-.heroBrands{font-size:clamp(15px,1.4vw,18px);font-weight:600;margin-bottom:8px}
+/* the bio and the quote: one block, one column, one font */
+.heroMore{max-width:62ch;font-size:clamp(15px,1.4vw,18px);font-weight:600;line-height:1.45}
+.heroBio{margin-bottom:10px}
 .heroProof{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:clamp(15px,1.4vw,18px)}
 .heroProof b{font-family:Archivo,sans-serif;font-weight:900;font-size:1.22em;color:#7dffbf}
-.heroNow{font-size:clamp(15px,1.4vw,18px);margin-bottom:10px}
-.heroQuote{margin:4px 0 12px;border-left:4px solid var(--green);padding-left:14px}
-.heroQuote p{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(19px,1.9vw,25px);margin:0 0 2px}
-.heroQuote cite{font-style:normal;font-size:14px;opacity:.9}
-/* wide screens: the brand line with the quote directly under it on the left, the realtors line on the right */
-@media(min-width:1000px) and (min-aspect-ratio:5/4){.heroMore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:0 32px}}
+.heroQuote{margin:0 0 12px;padding:0;border:0;background:none}
+.heroQuote p{font:inherit;margin:0 0 2px}
+.heroQuote cite{display:block;font:inherit;font-style:normal;opacity:.9}
 /* tall screens: the copy sits in a sky band that matches the photo, and the photo runs below it edge to edge */
 @media(max-aspect-ratio:4/5){
 .heroPhoto{flex-direction:column}
