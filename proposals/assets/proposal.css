@@ -678,3 +678,6 @@ html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
   .pp .nav .btn{padding:0 10px}
   .pp .nav .btn.small:not(.ghost){font-size:13px;padding:0 6px}
 }
+/* the film's last line and the footnote under it: clear space between the gold names heading and the footnote */
+@media (min-width:641px){.js.film .pp:has(.ppHeroNote) .isFilm .ppTally{padding-top:20px;gap:var(--s-4)}.js.film .pp:has(.ppHeroNote) .isFilm .ppEnd{padding-top:var(--s-3)}}
+@media (max-width:640px){.pp:has(.ppHeroNote) .ppHeroNote{margin-top:0;padding-top:var(--s-1)}}

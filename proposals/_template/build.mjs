@@ -66,7 +66,7 @@ const hero = `
 <div class="ppStage isFilm" data-film tabindex="-1">
 <div class="ppStageHead">
 <p class="ppSlateDate">${esc(d.test.dateLabel)}</p>
-<p class="ppSlateLine">Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.</p>${d.test.sessionLine ? `
+<p class="ppSlateLine">${d.test.slateLine ? esc(d.test.slateLine) : `Three buyer questions, asked word for word in ${esc(d.test.sessions)} on ${esc(list(engines))}.`}</p>${d.test.sessionLine ? `
 <p class="ppSlateSub">${esc(d.test.sessionLine)}</p>` : ''}
 </div>
 <div class="ppScenes">
