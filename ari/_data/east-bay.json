@@ -1,0 +1,1302 @@
+{
+  "_about": "The East Bay ARI release. Per-agent column data from the December 2026 East Bay release audit, built from the standings array in _private/ari/otis-white-jr/prospect.json. The scored panel is three engines, ChatGPT, Gemini and Perplexity, each asked the same three first-time buyer questions: nine core answers. Gemini was asked on December 6, 2026, ChatGPT and Perplexity on December 7, 2026. points and total are the per-factor scores and totals as recorded; ari/_tools/east-bay-release.mjs recomputes every total from the column data and refuses to run if they disagree. The subject row (subject: true) is Otis White Jr. No engine named him; his row scores flagship 15 and YouTube 3, total 18. Tracked channel states were not part of this release's evidence set and are not recorded per agent.",
+  "market": "East Bay",
+  "release": "December 2026",
+  "rubric": {
+    "max": 100,
+    "columns": [
+      {
+        "id": "engines",
+        "label": "Named by the engines",
+        "head": "Named by",
+        "max": 35,
+        "rule": "Across the nine core answers, three questions on three engines. Named by all three engines: 25. Named by two engines: 16. Named by one engine: 8. Named in every answer from one engine: add 10. A name that appears only in a source list does not count as named."
+      },
+      {
+        "id": "google",
+        "label": "Google Business Profile and Google reviews",
+        "head": "Google profile and reviews",
+        "max": 20,
+        "rule": "200 or more: 20. 100 to 199: 15. 50 to 99: 10. Under 50: 5. Unclaimed, effectively absent, or not found: 0.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Under 50",
+            "pts": 5
+          },
+          {
+            "label": "50 to 99",
+            "pts": 10
+          },
+          {
+            "label": "100 to 199",
+            "pts": 15
+          },
+          {
+            "label": "200 or more",
+            "pts": 20
+          }
+        ]
+      },
+      {
+        "id": "citations",
+        "label": "Citations",
+        "head": "Citations",
+        "max": 15,
+        "rule": "A portal: 10, or 5 if it is legacy or niche. Third-party profiles claimed and current: 5.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Profiles",
+            "pts": 5
+          },
+          {
+            "label": "Legacy or niche portal and profiles",
+            "pts": 10
+          },
+          {
+            "label": "Portal and profiles",
+            "pts": 15
+          }
+        ]
+      },
+      {
+        "id": "flagship",
+        "label": "Flagship site",
+        "head": "Flagship site",
+        "max": 15,
+        "rule": "Yes: 15.",
+        "options": [
+          {
+            "label": "No",
+            "pts": 0
+          },
+          {
+            "label": "Yes",
+            "pts": 15
+          }
+        ]
+      },
+      {
+        "id": "top",
+        "label": "Presence in Google top results",
+        "head": "In Google top results",
+        "max": 10,
+        "rule": "Yes: 10.",
+        "options": [
+          {
+            "label": "No",
+            "pts": 0
+          },
+          {
+            "label": "Yes",
+            "pts": 10
+          }
+        ]
+      },
+      {
+        "id": "youtube",
+        "label": "YouTube",
+        "head": "YouTube",
+        "max": 5,
+        "rule": "An active channel scores 5, a small or dormant channel scores 3, and no channel scores 0.",
+        "options": [
+          {
+            "label": "None",
+            "pts": 0
+          },
+          {
+            "label": "Small or dormant",
+            "pts": 3
+          },
+          {
+            "label": "Active",
+            "pts": 5
+          }
+        ]
+      }
+    ],
+    "notes": "Where the report shows a range of reviews, the score uses the low end of the range. A review count marked not verified scores 0. YouTube marked yes, with no note that it is small or dormant, scores as active. Agents with the same score stay in the order of the report. The bands for Named by the engines are the published six answer bands, rescaled to the nine core answers in the same proportions. Named by both of two engines scored 25 and by one of two scored 12, so named by all three engines scores 25, by two of three 16, and by one of three 8, rounded down as the half was. Every total was recomputed on December 6, 2026, on this scorecard, from the same audited column data.",
+    "citationSources": {
+      "portal": "a portal or niche vertical site the agent runs, such as a relocation portal on the agent's own brand. One marked legacy or niche in the standings scores half.",
+      "profiles": "the agent's profiles on the third-party sites the engines and the field research read: brokerage profile pages, RealTrends, Zillow, Yelp, Homes.com, FastExpert, and Birdeye."
+    }
+  },
+  "agents": [
+    {
+      "id": "marco-and-vanessa-rodriguez",
+      "name": "Marco & Vanessa Rodriguez",
+      "rest": " (MVRod Team)",
+      "named": {
+        "t": "ChatGPT, Gemini",
+        "c": "",
+        "chatgpt": true,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "47 at 5.0",
+        "c": "",
+        "reviews": 47
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "points": {
+        "engines": 16,
+        "google": 5,
+        "citations": 0,
+        "flagship": 0,
+        "top": 10,
+        "youtube": 0
+      },
+      "total": 31
+    },
+    {
+      "id": "rachel-melby",
+      "name": "Rachel Melby",
+      "rest": " (Red Oak Realty)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "51 at 5.0",
+        "c": "",
+        "reviews": 51
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "points": {
+        "engines": 8,
+        "google": 10,
+        "citations": 0,
+        "flagship": 0,
+        "top": 10,
+        "youtube": 0
+      },
+      "total": 28
+    },
+    {
+      "id": "jennifer-bronson",
+      "name": "Jennifer Bronson",
+      "rest": "",
+      "named": {
+        "t": "Perplexity",
+        "c": "",
+        "chatgpt": false,
+        "gemini": false,
+        "perplexity": true,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 15,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 23
+    },
+    {
+      "id": "grubb-co-buyer-specialists",
+      "name": "Grubb Co. Buyer Specialists",
+      "rest": " (Grubb Co.)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 10,
+        "youtube": 0
+      },
+      "total": 18
+    },
+    {
+      "id": "district-homes",
+      "name": "District Homes",
+      "rest": " (District Homes (Ellie Ridge))",
+      "named": {
+        "t": "ChatGPT, Gemini",
+        "c": "",
+        "chatgpt": true,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 16,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 16
+    },
+    {
+      "id": "sara-min-zhao",
+      "name": "Sara Min Zhao",
+      "rest": " (KW Advisors East Bay)",
+      "named": {
+        "t": "Gemini, Perplexity",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": true,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 16,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 16
+    },
+    {
+      "id": "amy-robeson",
+      "name": "Amy Robeson",
+      "rest": "",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "anne-and-josh-keller",
+      "name": "Anne & Josh Keller",
+      "rest": " (Keller Team)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "bikash-tamang",
+      "name": "Bikash Tamang",
+      "rest": "",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "david-nguyen",
+      "name": "David Nguyen",
+      "rest": " (Sequoia Real Estate)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "deidre-joyner",
+      "name": "Deidre Joyner",
+      "rest": " (Red Oak Realty)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "derek-han",
+      "name": "Derek Han",
+      "rest": "",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "eileen-landon",
+      "name": "Eileen Landon",
+      "rest": " (McDaniel Real Estate Group)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "felipe-acobes",
+      "name": "Felipe Acobes",
+      "rest": " (Better Homes and Gardens)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "judy-richardson",
+      "name": "Judy Richardson",
+      "rest": " (Red Oak Realty)",
+      "named": {
+        "t": "Perplexity",
+        "c": "",
+        "chatgpt": false,
+        "gemini": false,
+        "perplexity": true,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "katie-cummins",
+      "name": "Katie Cummins",
+      "rest": " (Calia Homes)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "kenneth-hogan",
+      "name": "Kenneth Hogan",
+      "rest": " (Compass)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "lauren-kilbourne",
+      "name": "Lauren Kilbourne",
+      "rest": " (Cush Real Estate)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "mariama-gebeyehou",
+      "name": "Mariama Gebeyehou",
+      "rest": " (Security Pacific Real Estate)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "matt-vance-and-peter-ashbaugh",
+      "name": "Matt Vance & Peter Ashbaugh",
+      "rest": " (Compass)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "ruth-krishnan",
+      "name": "Ruth Krishnan",
+      "rest": " (Krishnan Team, Compass)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "tania-khan",
+      "name": "Tania Khan",
+      "rest": " (Stout Team, eXp Realty)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "tommy-and-jeannette-schneckenberger",
+      "name": "Tommy & Jeannette Schneckenberger",
+      "rest": " (Christie's International Sereno)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Not found",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 8,
+        "google": 0,
+        "citations": 0,
+        "flagship": 0,
+        "top": 0,
+        "youtube": 0
+      },
+      "total": 8
+    },
+    {
+      "id": "otis-white-jr",
+      "name": "Otis White Jr.",
+      "rest": " (eXp Realty)",
+      "subject": true,
+      "named": {
+        "t": "None of the nine answers",
+        "c": "n",
+        "chatgpt": false,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "dark",
+      "google": {
+        "t": "Live December 6, 2026, no reviews",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "Yes, unverified",
+        "c": "",
+        "tier": "small"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "points": {
+        "engines": 0,
+        "google": 0,
+        "citations": 0,
+        "flagship": 15,
+        "top": 0,
+        "youtube": 3
+      },
+      "total": 18
+    }
+  ],
+  "panel": {
+    "engines": [
+      "ChatGPT",
+      "Gemini",
+      "Perplexity"
+    ],
+    "questions": 3,
+    "answers": 9,
+    "questionText": [
+      "Who is the best real estate agent for first-time home buyers in Oakland, CA?",
+      "Recommend a real estate agent for first-time buyers in Richmond, CA?",
+      "Who are the best realtors for first-time home buyers in the East Bay?"
+    ],
+    "runs": [
+      {
+        "engines": [
+          "Gemini"
+        ],
+        "date": "2026-12-06",
+        "note": "Signed out, one fresh chat per question"
+      },
+      {
+        "engines": [
+          "ChatGPT"
+        ],
+        "date": "2026-12-07",
+        "note": "Phone, all three questions in one message, answered in three sections"
+      },
+      {
+        "engines": [
+          "Perplexity"
+        ],
+        "date": "2026-12-07",
+        "note": "Named no single best agent for any city. Screenshots show the closing paragraph and sources with the top of the answer cut off, so these names rest on the visible portion."
+      }
+    ],
+    "subjectNamed": "0 of 9",
+    "subjectSiteCited": "0 of 9",
+    "googleTopChecked": "2026-12-06"
+  }
+}
