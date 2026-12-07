@@ -664,13 +664,13 @@ html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
 .ppLockText h3{margin:0;font:900 var(--t-lg)/1.15 var(--pp-display);color:var(--pp-gold)}
 .ppLockText p{font-weight:600!important;font-family:var(--pp-body)!important;font-size:var(--t-base)!important;line-height:1.5!important}
 .ppAskBox h2{margin:0 0 var(--s-3);font:900 var(--t-xl)/1.1 var(--pp-display);color:var(--pp-card)}
-/* pages whose hero carries the second test line: the hero tightened on the phone so the standings heading stays on the first screen */
+/* pages whose hero carries the names footnote: the hero tightened on the phone so the standings heading stays on the first screen */
 @media (max-width:640px){
-  .pp:has(.ppSlateSub) .ppStage{gap:var(--s-3)}
-  .pp:has(.ppSlateSub) .ppHero{padding-bottom:var(--s-3)}
-  .pp:has(.ppSlateSub) .ppHeroIn{gap:10px}
-  .pp:has(.ppSlateSub) .ppStageHead .ppSlateDate{margin-bottom:var(--s-1)}
-  .pp:has(.ppSlateSub) .ppReplay{bottom:62px}
+  .pp:has(.ppHeroNote) .ppStage{gap:var(--s-3)}
+  .pp:has(.ppHeroNote) .ppHero{padding-bottom:var(--s-3)}
+  .pp:has(.ppHeroNote) .ppHeroIn{gap:10px}
+  .pp:has(.ppHeroNote) .ppStageHead .ppSlateDate{margin-bottom:var(--s-1)}
+  .pp:has(.ppHeroNote) .ppReplay{bottom:62px}
 }
 /* the header's booking button keeps its whole label on the phone: the two short buttons take their own width, the booking button the rest */
 @media (max-width:600px){
