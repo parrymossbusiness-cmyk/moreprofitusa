@@ -621,3 +621,9 @@ ul.ppInspCounts li::marker{color:var(--pp-gold)}
 /* the close with the plan left off: the review meeting ask stands alone */
 .ppCloseAskOnly .ppCloseIn{grid-template-columns:minmax(0,1fr)}
 .ppCloseAskOnly .ppAskBox{max-width:560px}
+
+/* the hero box's footnote on the names ticker: the box's last row, bottom left, set at the Question label size and kept clear of Replay */
+.ppHeroNote{position:relative;z-index:4;margin:0;padding:0 calc(var(--s-4) + 96px) var(--s-5) var(--s-6);font-size:var(--t-xs);line-height:1.4;color:var(--pp-on-navy-soft);background:var(--pp-navy)}
+.js.film .ppStage.isFilm .ppHeroNote{flex:none}
+html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
+@media (max-width:640px){.ppHeroNote{padding:var(--s-1) calc(var(--s-3) + 84px) var(--s-4) var(--s-3)}}

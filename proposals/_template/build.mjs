@@ -71,6 +71,7 @@ const hero = `
 <div class="ppEnd"><p class="ppTag">${esc(d.page.tagline)}</p>${d.page.privateNote ? `<p class="ppNote">${esc(d.page.privateNote)}</p>` : ''}</div>
 </div>
 </div>
+${d.test.namesNote ? `<p class="ppHeroNote">${esc(d.test.namesNote)}</p>` : ''}
 <button class="ppReplay" type="button" data-replay hidden>Replay</button>
 </div>
 <div class="ppTrackWrap" data-ticker><ul class="ppTrack">${cards}${cards.replace(/<li class="ppCard">/g, '<li class="ppCard" aria-hidden="true">')}</ul></div>
