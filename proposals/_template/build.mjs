@@ -11,8 +11,7 @@ import { fileURLToPath } from 'node:url';
 import * as REL from '../../ari/_tools/release.mjs';
 // the East Bay and Richmond releases carry no footnote marks, so these two are optional
 const { rubric: R, standings: ranked } = REL;
-const noteMark = REL.noteMark || (() => '');
-const notesUsed = REL.notesUsed || [];
+// the release's footnote marks stay in the record and the guide; this page prints neither the marks nor the notes
 // the release carries the page's own subject as a ranked row; the field is everyone else
 const field = ranked.filter((a) => !a.subject);
 
@@ -35,8 +34,8 @@ const myRow = ranked.find((a) => a.subject && a.subject === relative(join(here, 
 if (myRow && (myRow.score !== myScore || R.columns.some((c) => myRow.points[c.id] !== d.current[c.id]))) throw new Error(`current does not match the release row for ${page}`);
 // with a release row the person stands in their ranked place; without one, below the field
 d.standings = myRow
-  ? ranked.map((a) => (a === myRow ? { name: P.name, score: myScore, prospect: true } : { name: a.name, mark: noteMark(a), score: a.score }))
-  : [...field.map((a) => ({ name: a.name, mark: noteMark(a), score: a.score })), { name: P.name, score: myScore, prospect: true }];
+  ? ranked.map((a) => (a === myRow ? { name: P.name, score: myScore, prospect: true } : { name: a.name, score: a.score }))
+  : [...field.map((a) => ({ name: a.name, score: a.score })), { name: P.name, score: myScore, prospect: true }];
 const others = d.standings.filter((r) => !r.prospect);
 const me = d.standings.find((r) => r.prospect);
 const N = d.test.answers;
@@ -75,7 +74,7 @@ const hero = `
 </section>`;
 
 // ---------- 2. Standings ----------
-const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.mark ? `<sup class="ppMark">${esc(r.mark)}</sup>` : ''}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b>${r.score}</b></td></tr>`;
+const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b>${r.score}</b></td></tr>`;
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
@@ -83,7 +82,7 @@ const standings = `
 <p>${esc(d.standingsHead.sub)}</p></div>
 <figure class="ariFig" data-ari-chart data-ari-replaces="#ppStandTable" data-ari-label="ARI Score out of ${d.rubric.max}, ${esc(d.edition.release)}">
 <div class="ariPlot" aria-hidden="true"></div>
-<script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name + (r.mark ? ` ${r.mark}` : ''), score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })), ...(myRow ? { inRank: true } : {}) }).replace(/</g, '\\u003c')}</script>
+<script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name, score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })), ...(myRow ? { inRank: true } : {}) }).replace(/</g, '\\u003c')}</script>
 </figure>
 <div class="ppTableWrap" id="ppStandTable" data-standings>
 <table class="ppTable">
@@ -92,8 +91,7 @@ const standings = `
 ${myRow ? `<tbody>${d.standings.map(row).join('')}</tbody>` : `<tbody>${others.map(row).join('')}</tbody>
 <tfoot>${row(me)}</tfoot>`}
 </table>
-</div>${myRow && notesUsed.length ? `
-<p class="ppStandNotes">${notesUsed.map((n) => `${esc(n.mark)} ${esc(n.text)}`).join(' ')}</p>` : ''}
+</div>
 </div>
 </section>`;
 
@@ -159,7 +157,7 @@ const research = `
 <div class="ppHead"><h2 id="ppEvH">${esc(Rs.heading)}</h2>
 <p>${esc(Rs.sub)}</p>${countLine ? `
 <ul class="ppInspCounts">${countLine.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</div>
-<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3>${e.points ? `<p class="ppCitePts">${esc(e.points)}</p>` : ''}</div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}${Rs.inspection ? `<li class="ppCite ppInspRest">
+<ol class="ppCites">${d.evidence.map((e, i) => ((Rs.heldCitations || []).includes(i + 1) ? '' : `<li class="ppCite"><span class="ppCiteN" aria-hidden="true">${i + 1}</span><div class="ppCiteT"><h3><span class="sr">Citation ${i + 1}. </span>${esc(e.title)}</h3></div><div class="ppCiteF">${fig(e)}</div></li>`)).join('')}${Rs.inspection ? `<li class="ppCite ppInspRest">
 <ol class="ppInspList ppInspLocked" start="${Rs.inspection.items.length + 1}" aria-hidden="true">${Array.from({ length: Rs.inspection.total - Rs.inspection.items.length }, (_, i) => `<li><i style="--w:${[64, 48, 72, 56, 40][i % 5]}%"></i><i style="--w:${[22, 30, 26][i % 3]}%"></i></li>`).join('')}</ol>
 <p class="ppInspNote">${esc(Rs.inspection.lockedLine)}</p></li>` : ''}</ol>
 ${bookBox}
@@ -188,7 +186,10 @@ const cellState = (v, max) => (v === max ? 'lit' : v > 0 ? 'dim' : 'dark');
 // every factor and social cell is held until the full audit: the page carries no cell's state, only a blurred placeholder; the ARI score stays readable
 const HELD = true;
 const cellOf = (c, pts, tr, total) => (c.score ? total : HELD ? 'held' : c.tracked ? tr[c.id].state : cellState(pts[c.id], c.max));
-const mapRows = [...field.map((a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked, a.score)) })), { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked, me.score)) }];
+const meMapRow = { name: P.name, sub: P.teamLine, me: true, pts: mapCols.map((c) => cellOf(c, d.current, d.tracked, me.score)) };
+const fieldMapRow = (a) => ({ name: a.name, pts: mapCols.map((c) => cellOf(c, a.points, a.tracked, a.score)) });
+// with a release row the person sits in ranked place here too, as on the standings chart
+const mapRows = myRow ? ranked.map((a) => (a === myRow ? meMapRow : fieldMapRow(a))) : [...field.map(fieldMapRow), meMapRow];
 const pointWords = { lit: 'full points', dim: 'part of the points', dark: 'no points' };
 const map = !M ? '' : `
 <section class="ppSec ppMap" id="field-map" aria-labelledby="ppMapH">
@@ -198,14 +199,14 @@ const map = !M ? '' : `
 <p class="ppLegendNote">${esc(M.legend.tracked)}</p>` : ''}
 <figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.heading)}">
 <div class="ariMapHost"></div>
-<script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows }).replace(/</g, '\\u003c')}</script>
+<script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows, ...(myRow ? { inRank: true } : {}) }).replace(/</g, '\\u003c')}</script>
 </figure>
 <div class="ppMapWrap" id="ppMapTable" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
 <thead><tr><th scope="col">Agent or team</th>${mapCols.map((c) => `<th scope="col"><span class="ppMarkWord">${esc(c.label)}</span></th>`).join('')}</tr></thead>
-<tbody>${mapRows.map((r, ri) => `${r.me ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td>${v === 'held' ? `<i class="ppCell is-held" aria-hidden="true"><i style="--w:${[64, 48, 72, 56, 40][(ri + i) % 5]}%"></i></i>` : `<i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i>`}</td>`}`).join('')}</tr>`).join('')}</tbody>
+<tbody>${mapRows.map((r, ri) => `${r.me && !myRow ? `<tr class="ppMapSep" aria-hidden="true"><td colspan="${mapCols.length + 1}"></td></tr>` : ''}<tr${r.me ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.me ? `<span class="ppMapTeam">${esc(r.sub)}</span>` : ''}</th>${r.pts.map((v, i) => `${mapCols[i].score ? `<td class="ppMapScore">${v}</td>` : `<td>${v === 'held' ? `<i class="ppCell is-held" aria-hidden="true"><i style="--w:${[64, 48, 72, 56, 40][(ri + i) % 5]}%"></i></i>` : `<i class="ppCell is-${v}">${mapCols[i].tracked ? `<span>${stateWords[v]}</span>` : `<span class="sr">${pointWords[v]}</span>`}</i>`}</td>`}`).join('')}</tr>`).join('')}</tbody>
 </table>
 </div>
 ${bookBox}

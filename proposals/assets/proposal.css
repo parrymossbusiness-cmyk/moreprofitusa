@@ -621,7 +621,3 @@ ul.ppInspCounts li::marker{color:var(--pp-gold)}
 /* the close with the plan left off: the review meeting ask stands alone */
 .ppCloseAskOnly .ppCloseIn{grid-template-columns:minmax(0,1fr)}
 .ppCloseAskOnly .ppAskBox{max-width:560px}
-
-/* the standings footnotes: the marks beside a name and the plain line under the chart that explains them */
-.ppMark{font-size:.75em;margin-left:2px;color:var(--pp-soft)}
-.ppStandNotes{margin:var(--s-4) 0 0;max-width:var(--pp-measure);font-size:var(--t-sm);line-height:1.5;color:var(--pp-soft)}

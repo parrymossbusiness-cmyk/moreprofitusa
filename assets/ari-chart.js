@@ -110,7 +110,8 @@
     if (!src || !host) return;
     const data = JSON.parse(src.textContent);
     const cols = data.cols;
-    const field = data.rows.filter((r) => !r.me), mine = data.rows.filter((r) => r.me);
+    // inRank keeps the person's row in its ranked place; otherwise it is set apart below the field
+    const field = data.inRank ? data.rows : data.rows.filter((r) => !r.me), mine = data.inRank ? [] : data.rows.filter((r) => r.me);
     host.innerHTML = '';
     const scroll = document.createElement('div');
     scroll.className = 'ariMapScroll';
