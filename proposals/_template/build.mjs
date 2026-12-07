@@ -108,7 +108,7 @@ const fig = (e) => {
 const Rs = d.research;
 const S = d.solutions;
 const bookBox = !S ? '' : `<div class="ppLockCta"><p>${esc(S.lockedLine)}</p>
-<a class="ppBtn" href="mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}">${esc(S.button)}</a></div>`;
+<a class="ppBtn" href="${S.bookUrl ? esc(S.bookUrl) : `mailto:${esc(d.terms.email)}?subject=${encodeURIComponent(S.emailSubject)}`}">${esc(S.button)}</a></div>`;
 
 const C = d.content;
 // the navy buyer box as a feature: paragraphs of plain text, any of which can carry a pull-quote block ({ quote, cite }) mid-paragraph
