@@ -10,8 +10,9 @@
     const host = fig.querySelector('.ariPlot');
     if (!src || !host) return;
     const data = JSON.parse(src.textContent);
-    const field = data.rows.filter((r) => !r.me);
-    const mine = data.rows.filter((r) => r.me);
+    // inRank keeps the person's row in its ranked place; otherwise it is set apart below the field
+    const field = data.inRank ? data.rows : data.rows.filter((r) => !r.me);
+    const mine = data.inRank ? [] : data.rows.filter((r) => r.me);
     const render = () => {
       const W = Math.round(host.clientWidth);
       if (!W) return;
@@ -34,7 +35,7 @@
         .attr('viewBox', `0 0 ${W} ${H}`).attr('width', W).attr('height', H).attr('focusable', 'false');
 
       // the band behind the person's own row, as in the table it stands in for
-      svg.selectAll('rect.ariMeBand').data(mine.length ? rows.filter((r) => r.me) : []).join('rect')
+      svg.selectAll('rect.ariMeBand').data(rows.filter((r) => r.me)).join('rect')
         .attr('class', 'ariMeBand').attr('x', -bleed).attr('y', (r) => r.y).attr('width', W + 2 * bleed).attr('height', rowH).attr('rx', 2);
 
       // gridlines and their values, every quarter of the scale

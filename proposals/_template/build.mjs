@@ -8,7 +8,13 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rubric as R, standings as field } from '../../ari/_tools/release.mjs';
+import * as REL from '../../ari/_tools/release.mjs';
+// the East Bay and Richmond releases carry no footnote marks, so these two are optional
+const { rubric: R, standings: ranked } = REL;
+const noteMark = REL.noteMark || (() => '');
+const notesUsed = REL.notesUsed || [];
+// the release carries the page's own subject as a ranked row; the field is everyone else
+const field = ranked.filter((a) => !a.subject);
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dir = resolve(process.argv[2] || '.');
@@ -24,7 +30,13 @@ const P = d.prospect;
 const [engCol, ...lineCols] = R.columns;
 d.rubric = { max: R.max, engines: { label: engCol.label, max: engCol.max, rule: engCol.rule }, lines: lineCols.map(({ id, label, max, rule, options }) => ({ id, label, max, rule, options })) };
 for (const c of R.columns) if (!(c.id in d.current)) throw new Error(`current is missing ${c.id}`);
-d.standings = [...field.map((a) => ({ name: a.name, score: a.score })), { name: P.name, score: R.columns.reduce((s, c) => s + d.current[c.id], 0), prospect: true }];
+const myScore = R.columns.reduce((s, c) => s + d.current[c.id], 0);
+const myRow = ranked.find((a) => a.subject && a.subject === relative(join(here, '..', '..'), dir));
+if (myRow && (myRow.score !== myScore || R.columns.some((c) => myRow.points[c.id] !== d.current[c.id]))) throw new Error(`current does not match the release row for ${page}`);
+// with a release row the person stands in their ranked place; without one, below the field
+d.standings = myRow
+  ? ranked.map((a) => (a === myRow ? { name: P.name, score: myScore, prospect: true } : { name: a.name, mark: noteMark(a), score: a.score }))
+  : [...field.map((a) => ({ name: a.name, mark: noteMark(a), score: a.score })), { name: P.name, score: myScore, prospect: true }];
 const others = d.standings.filter((r) => !r.prospect);
 const me = d.standings.find((r) => r.prospect);
 const N = d.test.answers;
@@ -63,7 +75,7 @@ const hero = `
 </section>`;
 
 // ---------- 2. Standings ----------
-const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b>${r.score}</b></td></tr>`;
+const row = (r) => `<tr${r.prospect ? ' class="ppMe"' : ''}><th scope="row">${esc(r.name)}${r.mark ? `<sup class="ppMark">${esc(r.mark)}</sup>` : ''}${r.prospect ? ` <span class="ppYou">${esc(P.teamLine)}</span>` : ''}</th><td class="ppBarCell"><span class="ppBar"><span class="ppFill" style="--s:${r.score / d.rubric.max}"></span></span></td><td class="ppScore"><b>${r.score}</b></td></tr>`;
 const standings = `
 <section class="ppSec ppStand" id="standings" aria-labelledby="ppStandH">
 <div class="wrap">
@@ -71,16 +83,17 @@ const standings = `
 <p>${esc(d.standingsHead.sub)}</p></div>
 <figure class="ariFig" data-ari-chart data-ari-replaces="#ppStandTable" data-ari-label="ARI Score out of ${d.rubric.max}, ${esc(d.edition.release)}">
 <div class="ariPlot" aria-hidden="true"></div>
-<script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name, score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })) }).replace(/</g, '\\u003c')}</script>
+<script type="application/json">${JSON.stringify({ max: d.rubric.max, rows: d.standings.map((r) => ({ name: r.name + (r.mark ? ` ${r.mark}` : ''), score: r.score, ...(r.prospect ? { me: true, sub: P.teamLine } : {}) })), ...(myRow ? { inRank: true } : {}) }).replace(/</g, '\\u003c')}</script>
 </figure>
 <div class="ppTableWrap" id="ppStandTable" data-standings>
 <table class="ppTable">
 <caption class="sr">The ${esc(d.edition.release)}, by ${esc(d.edition.scoreName)}, with ${esc(P.name)}</caption>
 <thead><tr><th scope="col">Agent or team</th><th scope="col" class="ppBarHead">${esc(d.edition.release)}</th><th scope="col">${esc(d.edition.scoreName)}</th></tr></thead>
-<tbody>${others.map(row).join('')}</tbody>
-<tfoot>${row(me)}</tfoot>
+${myRow ? `<tbody>${d.standings.map(row).join('')}</tbody>` : `<tbody>${others.map(row).join('')}</tbody>
+<tfoot>${row(me)}</tfoot>`}
 </table>
-</div>
+</div>${myRow && notesUsed.length ? `
+<p class="ppStandNotes">${notesUsed.map((n) => `${esc(n.mark)} ${esc(n.text)}`).join(' ')}</p>` : ''}
 </div>
 </section>`;
 

@@ -179,7 +179,16 @@
           "state": "lit",
           "found": "Ruth Krishnan, San Francisco Real Estate page, posting November 2026"
         }
-      }
+      },
+      "adopted": {
+        "engines": 35,
+        "google": 20,
+        "citations": 15,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 5
+      },
+      "note": "krishnan"
     },
     {
       "id": "lazier",
@@ -231,6 +240,14 @@
           "state": "lit",
           "found": "Danielle Lazier + Associates page, posting November 2026"
         }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 15,
+        "citations": 15,
+        "flagship": 15,
+        "top": 10,
+        "youtube": 5
       }
     },
     {
@@ -283,267 +300,14 @@
           "state": "lit",
           "found": "Bellings Brothers Real Estate Team page, posting November 2026"
         }
-      }
-    },
-    {
-      "id": "kim",
-      "name": "Michelle Kim",
-      "rest": ", Mosaik Real Estate",
-      "named": {
-        "t": "Gemini",
-        "c": "",
-        "chatgpt": false,
-        "gemini": true,
-        "perplexity": false,
-        "everyAnswer": false
       },
-      "site": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "portal": {
-        "t": "No",
-        "tier": "none"
-      },
-      "profiles": "lit",
-      "google": {
-        "t": "78 to 79 at 5.0",
-        "c": "",
-        "reviews": 78
-      },
-      "youtube": {
-        "t": "Dormant",
-        "c": "n",
-        "tier": "small"
-      },
-      "top": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "tracked": {
-        "instagram": {
-          "state": "lit",
-          "found": "@mosaikrealestate, Mosaik Real Estate, founder Michelle Kim, posting December 2026"
-        },
-        "tiktok": {
-          "state": "dim",
-          "found": "@mosaikrealestatesf, Mosaik tagline, last post January 2025"
-        },
-        "facebook": {
-          "state": "lit",
-          "found": "Mosaik Real Estate page, posting November 2026"
-        }
-      }
-    },
-    {
-      "id": "ward",
-      "name": "Neal Ward",
-      "rest": " (Compass)",
-      "named": {
-        "t": "ChatGPT, Gemini",
-        "c": "",
-        "chatgpt": true,
-        "gemini": true,
-        "perplexity": false,
-        "everyAnswer": false
-      },
-      "site": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "portal": {
-        "t": "No",
-        "tier": "none"
-      },
-      "profiles": "lit",
-      "google": {
-        "t": "Effectively absent",
-        "c": "n",
-        "reviews": null
-      },
-      "youtube": {
-        "t": "No",
-        "c": "n",
-        "tier": "none"
-      },
-      "top": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "tracked": {
-        "instagram": {
-          "state": "lit",
-          "found": "@nealwardproperties, Neal Ward Properties, posting December 2026"
-        },
-        "tiktok": {
-          "state": "dark",
-          "found": "No account found under Neal Ward or Neal Ward Properties; @nealward has no bio tying it to him"
-        },
-        "facebook": {
-          "state": "lit",
-          "found": "Neal Ward Properties page, posting November 2026"
-        }
-      }
-    },
-    {
-      "id": "montgomery",
-      "name": "Todd Montgomery",
-      "rest": ", Montgomery + Lee (Compass)",
-      "named": {
-        "t": "ChatGPT",
-        "c": "",
-        "chatgpt": true,
-        "gemini": false,
-        "perplexity": false,
-        "everyAnswer": false
-      },
-      "site": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "portal": {
-        "t": "Niche",
-        "tier": "half"
-      },
-      "profiles": "lit",
-      "google": {
-        "t": "Unclaimed, 12",
-        "c": "",
-        "reviews": 12,
-        "unclaimed": true
-      },
-      "youtube": {
-        "t": "No",
-        "c": "n",
-        "tier": "none"
-      },
-      "top": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "tracked": {
-        "instagram": {
-          "state": "lit",
-          "found": "@montgomeryleesf, Montgomery & Lee San Francisco, posting December 2026"
-        },
-        "tiktok": {
-          "state": "dim",
-          "found": "@montgomeryleesf, Montgomery + Lee, last post May 2020"
-        },
-        "facebook": {
-          "state": "lit",
-          "found": "Montgomery & Lee Team page, posting November 2026"
-        }
-      }
-    },
-    {
-      "id": "gullicksen",
-      "name": "Gullicksen Group",
-      "rest": " (Corcoran Icon)",
-      "named": {
-        "t": "ChatGPT",
-        "c": "",
-        "chatgpt": true,
-        "gemini": false,
-        "perplexity": false,
-        "everyAnswer": false
-      },
-      "site": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "portal": {
-        "t": "No",
-        "tier": "none"
-      },
-      "profiles": "lit",
-      "google": {
-        "t": "113 at 5.0",
-        "c": "",
-        "reviews": 113
-      },
-      "youtube": {
-        "t": "No",
-        "c": "n",
-        "tier": "none"
-      },
-      "top": {
-        "t": "No",
-        "c": "n",
-        "yes": false
-      },
-      "tracked": {
-        "instagram": {
-          "state": "dim",
-          "found": "@gullicksengroup, The Gullicksen Group, last post November 2024"
-        },
-        "tiktok": {
-          "state": "dark",
-          "found": "No account found under Tim Gullicksen or the Gullicksen Group"
-        },
-        "facebook": {
-          "state": "dark",
-          "found": "The Gullicksen Group page is no longer available"
-        }
-      }
-    },
-    {
-      "id": "goodman",
-      "name": "Carrie Goodman",
-      "rest": " (Sotheby's)",
-      "named": {
-        "t": "Gemini",
-        "c": "",
-        "chatgpt": false,
-        "gemini": true,
-        "perplexity": false,
-        "everyAnswer": false
-      },
-      "site": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "portal": {
-        "t": "No",
-        "tier": "none"
-      },
-      "profiles": "lit",
-      "google": {
-        "t": "Not verified",
-        "c": "n",
-        "reviews": null
-      },
-      "youtube": {
-        "t": "Yes, small",
-        "c": "y",
-        "tier": "small"
-      },
-      "top": {
-        "t": "Yes",
-        "c": "y",
-        "yes": true
-      },
-      "tracked": {
-        "instagram": {
-          "state": "lit",
-          "found": "@carriegsf, Carrie Goodman, San Francisco Real Estate, posting November 2026"
-        },
-        "tiktok": {
-          "state": "dim",
-          "found": "@carriegsf, one video, June 2021"
-        },
-        "facebook": {
-          "state": "lit",
-          "found": "Carrie Goodman (CarrieGSF), posting November 2026"
-        }
+      "adopted": {
+        "engines": 8,
+        "google": 15,
+        "citations": 15,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 5
       }
     },
     {
@@ -596,6 +360,346 @@
           "state": "dim",
           "found": "Calvin Kam, Top San Francisco Realtor page, last post August 2026"
         }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 15,
+        "citations": 10,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 0
+      }
+    },
+    {
+      "id": "kim",
+      "name": "Michelle Kim",
+      "rest": ", Mosaik Real Estate",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "78 to 79 at 5.0",
+        "c": "",
+        "reviews": 78
+      },
+      "youtube": {
+        "t": "Dormant",
+        "c": "n",
+        "tier": "small"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@mosaikrealestate, Mosaik Real Estate, founder Michelle Kim, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@mosaikrealestatesf, Mosaik tagline, last post January 2025"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Mosaik Real Estate page, posting November 2026"
+        }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 10,
+        "citations": 13,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 0
+      }
+    },
+    {
+      "id": "ward",
+      "name": "Neal Ward",
+      "rest": " (Compass)",
+      "named": {
+        "t": "ChatGPT, Gemini",
+        "c": "",
+        "chatgpt": true,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Effectively absent",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@nealwardproperties, Neal Ward Properties, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Neal Ward or Neal Ward Properties; @nealward has no bio tying it to him"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Neal Ward Properties page, posting November 2026"
+        }
+      },
+      "adopted": {
+        "engines": 16,
+        "google": 5,
+        "citations": 10,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 0
+      },
+      "note": "gbp"
+    },
+    {
+      "id": "montgomery",
+      "name": "Todd Montgomery",
+      "rest": ", Montgomery + Lee (Compass)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "Niche",
+        "tier": "half"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Unclaimed, 12",
+        "c": "",
+        "reviews": 12,
+        "unclaimed": true
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@montgomeryleesf, Montgomery & Lee San Francisco, posting December 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@montgomeryleesf, Montgomery + Lee, last post May 2020"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Montgomery & Lee Team page, posting November 2026"
+        }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 5,
+        "citations": 15,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 0
+      },
+      "note": "gbp"
+    },
+    {
+      "id": "gullicksen",
+      "name": "Gullicksen Group",
+      "rest": " (Corcoran Icon)",
+      "named": {
+        "t": "ChatGPT",
+        "c": "",
+        "chatgpt": true,
+        "gemini": false,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "113 at 5.0",
+        "c": "",
+        "reviews": 113
+      },
+      "youtube": {
+        "t": "No",
+        "c": "n",
+        "tier": "none"
+      },
+      "top": {
+        "t": "No",
+        "c": "n",
+        "yes": false
+      },
+      "tracked": {
+        "instagram": {
+          "state": "dim",
+          "found": "@gullicksengroup, The Gullicksen Group, last post November 2024"
+        },
+        "tiktok": {
+          "state": "dark",
+          "found": "No account found under Tim Gullicksen or the Gullicksen Group"
+        },
+        "facebook": {
+          "state": "dark",
+          "found": "The Gullicksen Group page is no longer available"
+        }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 15,
+        "citations": 15,
+        "flagship": 5,
+        "top": 0,
+        "youtube": 0
+      }
+    },
+    {
+      "id": "goodman",
+      "name": "Carrie Goodman",
+      "rest": " (Sotheby's)",
+      "named": {
+        "t": "Gemini",
+        "c": "",
+        "chatgpt": false,
+        "gemini": true,
+        "perplexity": false,
+        "everyAnswer": false
+      },
+      "site": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "portal": {
+        "t": "No",
+        "tier": "none"
+      },
+      "profiles": "lit",
+      "google": {
+        "t": "Not verified",
+        "c": "n",
+        "reviews": null
+      },
+      "youtube": {
+        "t": "Yes, small",
+        "c": "y",
+        "tier": "small"
+      },
+      "top": {
+        "t": "Yes",
+        "c": "y",
+        "yes": true
+      },
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@carriegsf, Carrie Goodman, San Francisco Real Estate, posting November 2026"
+        },
+        "tiktok": {
+          "state": "dim",
+          "found": "@carriegsf, one video, June 2021"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Carrie Goodman (CarrieGSF), posting November 2026"
+        }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 0,
+        "citations": 10,
+        "flagship": 5,
+        "top": 10,
+        "youtube": 5
+      },
+      "note": "gbp"
+    },
+    {
+      "id": "solaegui",
+      "name": "John Solaegui",
+      "rest": ", Haven Group (Compass)",
+      "subject": "ari/john-solaegui",
+      "tracked": {
+        "instagram": {
+          "state": "lit",
+          "found": "@havengroupsf, 45K followers, posting December 2026"
+        },
+        "tiktok": {
+          "state": "lit",
+          "found": "@havengroupsf under the Haven Group brand, 297 videos and 3,697 followers"
+        },
+        "facebook": {
+          "state": "lit",
+          "found": "Haven Group SF page, posting December 2026"
+        }
+      },
+      "adopted": {
+        "engines": 0,
+        "google": 10,
+        "citations": 13,
+        "flagship": 5,
+        "top": 0,
+        "youtube": 3
       }
     },
     {
@@ -648,6 +752,14 @@
           "state": "dark",
           "found": "No account found that could be tied to her"
         }
+      },
+      "adopted": {
+        "engines": 8,
+        "google": 0,
+        "citations": 10,
+        "flagship": 5,
+        "top": 0,
+        "youtube": 0
       }
     }
   ],
@@ -713,5 +825,16 @@
     ],
     "points": 0,
     "rule": "Tracked channels carry no points. Each is checked under both the agent's own name and the agency or team brand the agent owns, never the name alone. Active means a post in the 90 days before the check; dormant means an account that is present with no post in that window; none means no account was found under the name or the brand."
-  }
+  },
+  "adoptedNotes": {
+    "krishnan": {
+      "mark": "*",
+      "text": "Ruth Krishnan’s flagship site score is not yet verified. If her site’s schema checks out at the full 15, her ceiling is 100."
+    },
+    "gbp": {
+      "mark": "†",
+      "text": "For Neal Ward, Todd Montgomery and Carrie Goodman, the Google profile score uses the December 4 review counts, where the live Google Maps reading does not match."
+    }
+  },
+  "adoptedRubric": "The ARI scores in this release are on the adopted rubric. Each factor split is set in the adopted field, and every total is their sum."
 }

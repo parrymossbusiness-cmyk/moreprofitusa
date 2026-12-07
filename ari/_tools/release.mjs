@@ -14,7 +14,14 @@ export const rubric = release.rubric;
 const col = Object.fromEntries(rubric.columns.map((c) => [c.id, c]));
 
 const tierPts = { yes: 10, half: 5, none: 0 };
+// The scores print the adopted rubric: each agent's factor splits are set in its adopted field, and the total is their sum.
 export const points = (a) => {
+  const p = { ...a.adopted };
+  for (const c of rubric.columns) if (!(p[c.id] >= 0 && p[c.id] <= c.max)) throw new Error(`${a.name}: ${c.id} ${p[c.id]}`);
+  return p;
+};
+// The earlier column scoring from the audited cells, kept only to prove the cells reproduce the totals first published from them.
+const computed = (a) => {
   // Named by the engines, across the nine core answers (three questions on three engines). The published six answer
   // bands (both engines 25, one 12) rescaled in the same proportions: three engines 25, two 16, one 8, rounded down as 12.5 was.
   const named = ['chatgpt', 'gemini', 'perplexity'].filter((e) => a.named[e]).length;
@@ -33,21 +40,24 @@ export const total = (p) => Object.values(p).reduce((s, v) => s + v, 0);
 
 // The Edition 1 rubric, kept only to prove the data reproduces the totals first published from it.
 const edition1 = (a) => {
-  const p = points(a);
+  const p = computed(a);
   const two = (a.named.chatgpt ? 1 : 0) + (a.named.gemini ? 1 : 0);
   return (two === 2 ? 25 : two === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0) + p.google + p.flagship + p.top + tierPts[a.portal.tier] + { active: 10, small: 5, none: 0 }[a.youtube.tier];
 };
 const published1 = { krishnan: 100, lazier: 67, bellings: 62, kim: 52, ward: 50, montgomery: 42, gullicksen: 42, goodman: 42, kam: 37, schindler: 27 };
-const sixAnswer = (a) => { const p = points(a); const two = (a.named.chatgpt ? 1 : 0) + (a.named.gemini ? 1 : 0); return total(p) - p.engines + (two === 2 ? 25 : two === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0); };
+const sixAnswer = (a) => { const p = computed(a); const two = (a.named.chatgpt ? 1 : 0) + (a.named.gemini ? 1 : 0); return total(p) - p.engines + (two === 2 ? 25 : two === 1 ? 12 : 0) + (a.named.everyAnswer ? 10 : 0); };
 const published6 = { krishnan: 100, lazier: 67, bellings: 62, kim: 55, ward: 55, montgomery: 47, gullicksen: 47, goodman: 45, kam: 42, schindler: 32 };
-for (const a of release.agents) if (sixAnswer(a) !== published6[a.id]) throw new Error(`data for ${a.name} does not reproduce its six answer total`);
-for (const a of release.agents) if (edition1(a) !== published1[a.id]) throw new Error(`data for ${a.name} does not reproduce its Edition 1 total`);
+const audited = release.agents.filter((a) => a.id in published6);
+for (const a of audited) if (sixAnswer(a) !== published6[a.id]) throw new Error(`data for ${a.name} does not reproduce its six answer total`);
+for (const a of audited) if (edition1(a) !== published1[a.id]) throw new Error(`data for ${a.name} does not reproduce its Edition 1 total`);
 
 // Sorted by score, ties kept in the order of the report.
 export const standings = release.agents
   .map((a, i) => ({ ...a, points: points(a), score: total(points(a)), i }))
   .sort((x, y) => y.score - x.score || x.i - y.i);
 
+export const noteMark = (a) => (a.note ? release.adoptedNotes[a.note].mark : '');
+export const notesUsed = [...new Set(release.agents.map((a) => a.note).filter(Boolean))].map((k) => release.adoptedNotes[k]);
 export const citationsCell = (a) => {
   const prof = a.profiles === 'lit';
   const t = a.portal.tier === 'yes' ? (prof ? 'Portal and profiles' : 'Portal')
@@ -70,13 +80,17 @@ function writeGuide() {
   const stPath = join(root, 'scorecard/guide/standings/index.html');
   let st = readFileSync(stPath, 'utf8');
   const head = `<thead><tr><th scope="col">Agent / team</th>${cols.map((c) => `<th scope="col">${esc(c.head)}</th>`).join('')}<th scope="col" class="gScoreH">${scoreName}</th></tr></thead>`;
-  const body = `<tbody>${standings.map((a) => `<tr><th scope="row"><a href="/scorecard/guide/agents/#${a.id}">${esc(a.name)}</a><span class="gRest">${esc(a.rest)}</span></th>${cols.map((c) => { const x = cells(a)[c.id]; return `<td class="${x.c}" data-col="${esc(c.head)}"><b class="gBlur" aria-hidden="true" style="--w:${[64, 48, 80, 40, 56][(a.score + c.max) % 5]}%"></b></td>`; }).join('')}<td class="gScore" data-col="${scoreName}"><b>${a.score}</b><span>of ${rubric.max}</span></td></tr>`).join('')}</tbody>`;
+  const body = `<tbody>${standings.map((a) => `<tr><th scope="row">${a.subject ? esc(a.name) : `<a href="/scorecard/guide/agents/#${a.id}">${esc(a.name)}</a>`}${noteMark(a) ? `<sup class="gMark">${noteMark(a)}</sup>` : ''}<span class="gRest">${esc(a.rest)}</span></th>${cols.map((c) => { const v = a.points[c.id]; const x = { c: v === c.max ? 'y' : v === 0 ? 'n' : '' }; return `<td class="${x.c}" data-col="${esc(c.head)}"><b class="gBlur" aria-hidden="true" style="--w:${[64, 48, 80, 40, 56][(a.score + c.max) % 5]}%"></b></td>`; }).join('')}<td class="gScore" data-col="${scoreName}"><b>${a.score}</b><span>of ${rubric.max}</span></td></tr>`).join('')}</tbody>`;
   st = swap(st, /<thead>[\s\S]*?<\/thead>/, head, 'standings thead');
+  // the footnotes behind the marks on the standings, written after the table
+  const fn = notesUsed.length ? `<p class="gNote" id="standings-notes">${notesUsed.map((n) => `${n.mark} ${esc(n.text)}`).join(' ')}</p>\n` : '';
+  st = st.replace(/<p class="gNote" id="standings-notes">[^\n]*<\/p>\n/, '');
+  st = swap(st, /(<p class="gScroll" aria-hidden="true">[^\n]*<\/p>\n)/, (m) => m + fn, 'table scroll note');
   st = swap(st, /<tbody>[\s\S]*?<\/tbody>/, body, 'standings tbody');
   // the D3 chart of the same totals, with share controls, above the table
   const pageUrl = 'https://moreprofitusa.com/scorecard/guide/standings/';
   const shareText = 'The AI Recommendation Index, San Francisco, December 2026 release: who the AI engines name, and why.';
-  const chartJson = JSON.stringify({ max: rubric.max, rows: standings.map((a) => ({ name: a.name, score: a.score })) }).replace(/</g, '\\u003c');
+  const chartJson = JSON.stringify({ max: rubric.max, rows: standings.map((a) => ({ name: a.name + (noteMark(a) ? ` ${noteMark(a)}` : ''), score: a.score })) }).replace(/</g, '\\u003c');
   const ic = {
     link: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a1 1 0 1 1 1.4 1.4l-3 3a1 1 0 0 1-1.4 0zM8.5 19.6a4 4 0 0 1-2.8-6.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2 2 0 0 0 2.8 2.8l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a4 4 0 0 1-2.8 1.2zm7.1-6.1a1 1 0 0 1-.7-1.7l2.1-2.1a2 2 0 0 0-2.8-2.8l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a4 4 0 0 1 5.6 5.6l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg>',
     x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>',
@@ -103,7 +117,7 @@ function writeGuide() {
   // agent chips
   const agPath = join(root, 'scorecard/guide/agents/index.html');
   let ag = readFileSync(agPath, 'utf8');
-  for (const a of standings) {
+  for (const a of standings.filter((x) => !x.subject)) {
     const chips = `<ul class="gChips" aria-label="Standings row"><li class="gChipScore"><span>${scoreName}</span><b>${a.score} of ${rubric.max}</b></li>${cols.map((c) => { const x = cells(a)[c.id]; return `<li><span>${esc(c.head)}</span><b class="${x.c}">${esc(x.t)}</b></li>`; }).join('')}</ul>`;
     const re = new RegExp(`(<section class="gAgent" id="${a.id}"[\\s\\S]*?)<ul class="gChips"[\\s\\S]*?<\\/ul>`);
     ag = swap(ag, re, (_, pre) => pre + chips, `chips for ${a.id}`);
