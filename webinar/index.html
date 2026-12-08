@@ -28,7 +28,6 @@
 .wbEyebrow{color:var(--pp-gold);font:800 var(--t-sm)/1.4 var(--pp-body);letter-spacing:.14em;text-transform:uppercase;margin:0}
 .wbTitle{margin:0;font:900 var(--t-xl)/1.05 var(--pp-display);color:var(--pp-card);letter-spacing:-.015em;max-width:20ch}
 .wbDate{font:900 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-gold);margin:0}
-.wbHosts{font:700 var(--t-md)/1.4 var(--pp-body);color:var(--pp-on-navy);margin:0}
 .wbHostsRow{display:grid;gap:var(--s-3)}
 .wbHostsLabel{color:var(--pp-gold);font:800 var(--t-sm)/1.4 var(--pp-body);letter-spacing:.14em;text-transform:uppercase;margin:0}
 .wbHostsPhotos{display:flex;gap:var(--s-5);flex-wrap:wrap}
@@ -46,6 +45,19 @@
 .sfFormErr{color:#b00020;font-weight:600;margin-top:12px}
 .wbDoneDate{font:700 var(--t-md)/1.4 var(--pp-body);color:var(--pp-navy);margin:0 0 var(--s-2)}
 .wbDone p{color:var(--pp-soft);font-size:var(--t-md);line-height:1.5;max-width:72ch;margin:0}
+@media (max-width:640px){
+  .ppHero{padding:8px 0 16px}
+  .ppHeroIn{gap:8px}
+  .wbEyebrow{font-size:14px}
+  .wbTitle{font-size:26px}
+  .wbDate{font-size:19px}
+  .wbHostsRow{gap:8px}
+  .wbHostsLabel{font-size:14px}
+  .wbHostsPhotos{gap:16px}
+  .wbHost img{width:72px;height:72px}
+  .wbHost figcaption{font-size:15px;margin-top:6px}
+  .ppHeroIntro{font-size:17px;line-height:1.45}
+}
 </style>
 </head>
 <body class="pp">
@@ -74,7 +86,6 @@
 <p class="wbEyebrow">Live webinar</p>
 <h1 id="ppHeroH" class="wbTitle" data-webinar="title">Trusted Recommendations 2027</h1>
 <p class="wbDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific, 1 hour</p>
-<p class="wbHosts" data-webinar="hosts">With Parry Moss and Otis White Jr.</p>
 <div class="wbHostsRow">
 <p class="wbHostsLabel">Your hosts</p>
 <div class="wbHostsPhotos">
