@@ -683,3 +683,5 @@ html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
 @media (max-width:640px){.pp:has(.ppHeroNote) .ppHeroNote{margin-top:0;padding-top:var(--s-1)}}
 /* the release intro one step smaller on the phone, on pages whose hero carries the names footnote; desktop stays at --t-md */
 @media (max-width:640px){.pp:has(.ppHeroNote) .ppStageHead .ppSlateLine{font-size:var(--t-xs)}}
+/* the longer standings sentence stays on the first desktop screen at 1440x900: the film box on pages with the names footnote tops out at 400px */
+@media (min-width:641px){.js.film .pp:has(.ppHeroNote) .ppStage.isFilm{height:clamp(380px,calc(100svh - 66px - 150px),400px)}}

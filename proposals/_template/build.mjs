@@ -201,6 +201,7 @@ ${B.screens.map((x, i) => `<div class="ppScreen"><div class="wrap ppScreenIn">
 
 // ---------- 3d. Inside The ARI: every agent's points on every factor of the scorecard ----------
 const M = d.fieldMap;
+// the map's figure label and its table's region label can be held apart from the visible heading with fieldMap.label
 const mapCols = R.columns.map((c) => ({ id: c.id, label: { engines: 'Named by AI', google: 'Google Business Profile', citations: 'Citations, LinkedIn', flagship: 'Flagship site', top: 'Search', youtube: 'YouTube' }[c.id], lines: { engines: ['Named by', 'AI'], google: ['Business', 'Profile'], citations: [], flagship: ['Flagship site'], top: ['Search'], youtube: [] }[c.id], max: c.max }));
 const trackCols = [['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['facebook', 'Facebook']].map(([id, label]) => ({ id, label, lines: [], max: null, tracked: true }));
 const stateWords = { lit: 'Active', dim: 'Dormant', dark: 'None' };
@@ -220,11 +221,11 @@ const map = !M ? '' : `
 <div class="ppHead"><h2 id="ppMapH">${esc(M.heading)}</h2><p>${esc(M.sub)}</p></div>
 ${M.legend.hide ? '' : `<ul class="ppLegend">${['lit', 'dim', 'dark'].map((k) => `<li><i class="ppCell is-${k}" aria-hidden="true"></i>${esc(M.legend[k])}</li>`).join('')}</ul>`}${M.legend.tracked ? `
 <p class="ppLegendNote">${esc(M.legend.tracked)}</p>` : ''}
-<figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.heading)}">
+<figure class="ariMapFig" data-ari-map data-ari-replaces="#ppMapTable" data-ari-label="${esc(M.label || M.heading)}">
 <div class="ariMapHost"></div>
 <script type="application/json">${JSON.stringify({ cols: mapCols, rows: mapRows, ...(myRow ? { inRank: true } : {}), ...(M.fit ? { fit: true } : {}) }).replace(/</g, '\\u003c')}</script>
 </figure>
-<div class="ppMapWrap" id="ppMapTable" tabindex="0" role="region" aria-label="${esc(M.heading)}, scrolls sideways on small screens">
+<div class="ppMapWrap" id="ppMapTable" tabindex="0" role="region" aria-label="${esc(M.label || M.heading)}, scrolls sideways on small screens">
 <table class="ppMapT">
 <caption class="sr">${esc(M.sub)}</caption>
 <colgroup><col class="ppColName">${mapCols.map(() => '<col>').join('')}</colgroup>
