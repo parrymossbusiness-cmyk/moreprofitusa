@@ -29,6 +29,13 @@
 .wbTitle{margin:0;font:900 var(--t-xl)/1.05 var(--pp-display);color:var(--pp-card);letter-spacing:-.015em;max-width:20ch}
 .wbDate{font:900 var(--t-lg)/1.2 var(--pp-display);color:var(--pp-gold);margin:0}
 .wbHosts{font:700 var(--t-md)/1.4 var(--pp-body);color:var(--pp-on-navy);margin:0}
+.wbHostsRow{display:grid;gap:var(--s-3)}
+.wbHostsLabel{color:var(--pp-gold);font:800 var(--t-sm)/1.4 var(--pp-body);letter-spacing:.14em;text-transform:uppercase;margin:0}
+.wbHostsPhotos{display:flex;gap:var(--s-5);flex-wrap:wrap}
+.wbHost{margin:0;text-align:center}
+.wbHost img{display:block;width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid var(--pp-gold);box-shadow:0 0 0 4px rgba(222,181,64,.18)}
+.wbHost img.wbHostParry{object-position:center 25%}
+.wbHost figcaption{font:700 18px/1.4 var(--pp-body);color:var(--pp-on-navy);margin:var(--s-2) 0 0}
 .ppHeroIntro{font:600 var(--t-md)/1.5 var(--pp-body);color:var(--pp-on-navy);max-width:62ch;margin:0}
 .ppPlay{list-style:none;padding:0;margin:0;display:grid;gap:var(--s-6)}
 .ppPlay h3{font:800 var(--t-lg)/1.25 var(--pp-display);color:var(--pp-navy);margin:0 0 var(--s-2)}
@@ -68,6 +75,13 @@
 <h1 id="ppHeroH" class="wbTitle" data-webinar="title">Trusted Recommendations 2027</h1>
 <p class="wbDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific, 1 hour</p>
 <p class="wbHosts" data-webinar="hosts">With Parry Moss and Otis White Jr.</p>
+<div class="wbHostsRow">
+<p class="wbHostsLabel">Your hosts</p>
+<div class="wbHostsPhotos">
+<figure class="wbHost"><img class="wbHostParry" src="/images/parry-moss-headshot.jpg" alt="Parry Moss" width="112" height="112"><figcaption>Parry Moss</figcaption></figure>
+<figure class="wbHost"><img src="/images/otis-white-portrait.jpg" alt="Otis White Jr." width="112" height="112"><figcaption>Otis White Jr.</figcaption></figure>
+</div>
+</div>
 <p class="ppHeroIntro">Join us live. Everyone who joins receives their own custom strategy for 2027.</p>
 </div>
 </section>
