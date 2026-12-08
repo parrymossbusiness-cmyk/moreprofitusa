@@ -49,7 +49,7 @@
   .ppHero{padding:8px 0 16px}
   .ppHeroIn{gap:8px}
   .wbEyebrow{font-size:14px}
-  .wbTitle{font-size:26px}
+  .wbTitle{font-size:19px;max-width:none}
   .wbDate{font-size:19px}
   .wbHostsRow{gap:8px}
   .wbHostsLabel{font-size:14px}
@@ -57,6 +57,11 @@
   .wbHost img{width:72px;height:72px}
   .wbHost figcaption{font-size:15px;margin-top:6px}
   .ppHeroIntro{font-size:17px;line-height:1.45}
+  .top .wrap{padding:0 10px;gap:8px}
+  .top .logo{flex:none;font-size:15px;gap:6px}
+  .logoSeal{width:32px;height:32px}
+  .nav{order:2;width:auto;margin-left:auto;display:flex}
+  .nav .btn{min-height:40px;padding:0 12px;font-size:13px}
 }
 </style>
 </head>
@@ -64,28 +69,15 @@
 <a class="ppSkip" href="#webinar-hero">Skip to the page</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="/" aria-label="More Profit USA home"><img class="logoSeal" src="/assets/logo-03-seal-pi.png" alt="" width="40" height="40">MORE PROFIT <span>USA</span></a>
-<nav class="nav" aria-label="Main"><a class="btn ghost small" href="/guides/">Free Guides</a><a class="btn small" href="#signup">Register for webinar</a></nav>
-<button class="menuBtn" type="button" aria-controls="menu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Menu</span></button>
+<nav class="nav" aria-label="Main"><a class="btn small" href="#signup">Register for webinar</a></nav>
 </div></header>
-<div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
-<div class="menuTop"><a class="logo" href="/">MORE PROFIT <span>USA</span></a><button class="menuClose" type="button">CLOSE</button></div>
-<nav class="menuLinks" aria-label="Menu">
-<a href="/about/">ABOUT</a>
-<a href="/guides/">FREE GUIDES</a>
-<button class="menuSub" type="button" aria-expanded="false" aria-controls="menuServices">SERVICES <span aria-hidden="true">+</span></button>
-<div class="menuSubList" id="menuServices" hidden><a href="/real-estate/">REAL ESTATE</a><a href="/med-spas/">MED SPAS</a></div>
-<a href="/case-studies/">CASE STUDIES</a>
-<a href="#contact">CONTACT</a>
-</nav>
-<div class="menuFoot"><a class="social" href="https://www.linkedin.com/in/parry-moss-344b76/" aria-label="Parry Moss on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11z"/></svg></a><a class="pill" href="#signup">Register for webinar</a></div>
-</div>
 <main id="top">
 
 <section class="ppHero" id="webinar-hero" aria-labelledby="ppHeroH">
 <div class="wrap ppHeroIn">
 <p class="wbEyebrow">Live webinar</p>
 <h1 id="ppHeroH" class="wbTitle" data-webinar="title">Trusted Recommendations 2027</h1>
-<p class="wbDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific, 1 hour</p>
+<p class="wbDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific</p>
 <div class="wbHostsRow">
 <p class="wbHostsLabel">Your hosts</p>
 <div class="wbHostsPhotos">
@@ -170,7 +162,7 @@
 <p class="sfFormErr" id="wbFormErr" hidden>Something went wrong. Please try again, or email parry@moreprofitusa.com.</p>
 </form>
 <div class="wbDone" id="wbDone" hidden>
-<p class="wbDoneDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific, 1 hour</p>
+<p class="wbDoneDate" data-webinar="datetime">December 16, 2026, 4:00 PM Pacific</p>
 <p>You're in. Check your email for your calendar invite and a confirmation with the link to join.</p>
 </div>
 </div>
@@ -209,12 +201,11 @@ const WEBINAR = {
   title: 'Trusted Recommendations 2027',
   date: 'December 16, 2026',
   time: '4:00 PM Pacific',
-  length: '1 hour',
   hosts: 'Parry Moss and Otis White Jr'
 };
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwxOVvfsDAjKKeWHuhhDO1d9mXczhOnuLoDQtpz0o53lSbhLvQntnkNJ_zUFFVsfAGg/exec';
 (function(){
-  var datetime = WEBINAR.date + ', ' + WEBINAR.time + ', ' + WEBINAR.length;
+  var datetime = WEBINAR.date + ', ' + WEBINAR.time;
   document.querySelectorAll('[data-webinar="title"]').forEach(function(el){ el.textContent = WEBINAR.title; });
   document.querySelectorAll('[data-webinar="datetime"]').forEach(function(el){ el.textContent = datetime; });
   document.querySelectorAll('[data-webinar="hosts"]').forEach(function(el){ el.textContent = 'With ' + WEBINAR.hosts + '.'; });
