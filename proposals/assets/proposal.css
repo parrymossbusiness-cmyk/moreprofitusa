@@ -681,3 +681,5 @@ html:not(.film) .ppHeroNote{padding:0 calc(var(--s-4) + 96px) 0 0}
 /* the film's last line and the footnote under it: clear space between the gold names heading and the footnote */
 @media (min-width:641px){.js.film .pp:has(.ppHeroNote) .isFilm .ppTally{padding-top:20px;gap:var(--s-4)}.js.film .pp:has(.ppHeroNote) .isFilm .ppEnd{padding-top:var(--s-3)}}
 @media (max-width:640px){.pp:has(.ppHeroNote) .ppHeroNote{margin-top:0;padding-top:var(--s-1)}}
+/* the release intro one step smaller on the phone, on pages whose hero carries the names footnote; desktop stays at --t-md */
+@media (max-width:640px){.pp:has(.ppHeroNote) .ppStageHead .ppSlateLine{font-size:var(--t-xs)}}
