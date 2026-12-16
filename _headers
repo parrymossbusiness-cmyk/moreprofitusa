@@ -43,3 +43,6 @@
 
 /archive/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/checklist-2027/*
+  X-Robots-Tag: noindex, nofollow, noarchive
