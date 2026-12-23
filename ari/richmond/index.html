@@ -42,13 +42,11 @@
 .sfBookNote{color:var(--pp-soft);font-size:var(--t-base);margin:12px 0 0}
 .ppMotto{font:900 clamp(30px,4.2vw,52px)/1.05 var(--pp-display);letter-spacing:-.02em;color:var(--pp-card);margin:0}
 .ppMotto span{color:var(--pp-gold)}
-.ppProof{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin:0 0 var(--s-7)}
+.ppProof{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5);margin:0}
 .ppProof>div{background:var(--pp-navy);padding:var(--s-6)}
 .ppProof h3{font:900 var(--t-xl)/1.1 var(--pp-display);color:var(--pp-gold);margin:0}
 .ppProof .ppProofN{font:900 clamp(48px,7vw,84px)/1 var(--pp-display);color:var(--pp-card);margin:var(--s-4) 0 var(--s-3)}
 .ppProof p{color:var(--pp-on-navy);font-size:var(--t-md);line-height:1.45;margin:0}
-.ppBoth{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-5)}
-.ppBoth b{display:block;color:var(--pp-gold-deep);font-weight:800;font-size:var(--t-base);margin-bottom:2px}
 /* five questions a row, one row per AI tool, and a stage tall enough to hold them clear of the footnote */
 @media (min-width:641px){
 .js.film .pp:has(.ppHeroNote) .ppStage.isFilm{height:auto;min-height:0}
@@ -58,7 +56,7 @@
 .pp:has(.ppHeroNote) .ppSlot b,.pp:has(.ppHeroNote) .ppSlot span{display:block}
 .pp:has(.ppHeroNote) .ppHeroNote{padding-top:var(--s-5)}
 }
-@media (max-width:640px){.ppProof,.ppBoth{grid-template-columns:1fr;gap:var(--s-4)}.ppProof>div{padding:var(--s-5)}}
+@media (max-width:640px){.ppProof{grid-template-columns:1fr;gap:var(--s-4)}.ppProof>div{padding:var(--s-5)}}
 @media (min-width:641px) and (max-width:900px){.js.film .pp:has(.ppHeroNote) .isFilm .ppScenes{height:296px}}
 </style>
 </head>
@@ -157,13 +155,6 @@
 <div><h3>Trusted by clients</h3><p class="ppProofN">652</p><p>Google reviews across the top 10 agents. All 10 are rated 4.9 stars or higher.</p></div>
 <div><h3>Recommended by AI</h3><p class="ppProofN">10 of 10</p><p>were named by ChatGPT, Gemini or Google AI Mode when we asked who to hire in Richmond.</p></div>
 </div>
-<ol class="ppPlay">
-<li><h3>A Google profile with real reviews</h3><div class="ppBoth"><p><b>Clients</b>All 10 leaders have a Google Business Profile. Seven of them have more than 50 reviews. That is proof from people who already hired them.</p><p><b>AI</b>AI can read the same profile and the same reviews. They help it see that you are real, active and well rated.</p></div></li>
-<li><h3>A website of their own</h3><div class="ppBoth"><p><b>Clients</b>All 10 have their own website. It is where a client goes to see who you are before they call.</p><p><b>AI</b>Your website is the one place where you decide what AI reads about you. It stays yours if you change brokerages.</p></div></li>
-<li><h3>Pages about Richmond</h3><div class="ppBoth"><p><b>Clients</b>Eight of the 10 have Richmond pages on their own site. Bill Davis has 17, on neighborhoods, prices and daily life. Clients can see he knows the city.</p><p><b>AI</b>Those pages answer the questions people ask AI about Richmond. They give AI a reason to connect your name to the city.</p></div></li>
-<li><h3>They show up when people search</h3><div class="ppBoth"><p><b>Clients</b>Six of the 10 came up on page one of Google in our Richmond searches. Clients keep seeing the same names, and those names start to feel familiar.</p><p><b>AI</b>AI tools can search the web to build an answer. Marco Rodriguez came up in all five of our Google searches, and AI named him in every answer we collected.</p></div></li>
-<li><h3>The same message everywhere</h3><div class="ppBoth"><p><b>Clients</b>Say who you help and where you work, in the same words, on your website, Google, LinkedIn, Instagram and Zillow. A client who checks two or three of them should find the same person each time.</p><p><b>AI</b>When those places match, AI gets one clear answer about who you are. When they do not match, it has to guess.</p></div></li>
-</ol>
 </div>
 </section>
 
